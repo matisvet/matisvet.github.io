@@ -10,7 +10,6 @@ const galleries={}
 const deckNames={'P':'Převody jednotek','U':'Úhly'}
 function gallery(box,prefix){
   const grid=box.querySelector('.card-list')
-  grid.className='gallery'
   const controls=document.createElement('div')
   controls.className='deckControls'
   grid.before(controls)
@@ -37,13 +36,14 @@ function gallery(box,prefix){
     next.disabled=page===total-1
     grid.replaceChildren()
     for(const c of visible){
-      const link=add(grid,'a','')
-      link.href='#'+c.id
-      const img=add(link,'img','')
-      img.loading='lazy'
-      img.src='karty/svg/'+c.id+'.svg'
-      img.alt=c.id+' · '+c.level+' · '+c.question
-      if(c.steps)add(link,'span','S postupem')
+      const tile=add(grid,'a','','tile')
+      tile.href='#'+c.id
+      const row=add(tile,'div','','row')
+      add(row,'b',c.steps?c.title:c.level)
+      add(row,'small','#'+c.id)
+      const bottom=add(tile,'div','','row')
+      add(bottom,'strong',c.question)
+      add(bottom,'i','↗')
     }
   }
   function change(n){page=n;show();box.scrollIntoView()}
@@ -105,11 +105,8 @@ function render() {
   const row=add(detail,'div','','row')
   add(row,'b',card.title)
   add(row,'small','#'+id)
-  const front=add(detail,'img','','front')
-  front.src='karty/svg/'+id+'.svg'
-  front.alt=card.question
-  if(card.steps){
   add(detail,'h1',card.question)
+  if(card.steps){
   add(detail,'h2','Postup řešení')
   const list=add(detail,'ol','')
   for (const [label,...lines] of card.steps) {
