@@ -1,3 +1,4 @@
+import {enter} from './play.js?v=31'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
@@ -38,13 +39,14 @@ function render() {
   const card=cards.get(id)
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
-  const routes=new Map([['hra','home'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
+  const routes=new Map([['hra','modes'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
   $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
   message.textContent=''
+  enter(id,cards)
   if(sheet) worksheet(id==='listy-uhly')
   window.scrollTo(0,0)
   if (!card) return
@@ -299,6 +301,6 @@ document.addEventListener('keydown', event => {
 
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !boardView.hidden) return
-  if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='hra'
+  if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
