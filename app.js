@@ -235,7 +235,7 @@ function render() {
   add(detail,'h1',card.question)
   if(card.steps)teach(detail,card,add)
   const actions=add(detail,'div','','cardActions')
-  add(actions,'a','Na domovskou obrazovku').href='#'
+  add(actions,'a','Zpět na fyzickou hru').href='#fyzicka'
   add(actions,'button','SKENOVAT').onclick=openScanner
   window.scrollTo(0,0)
 }
