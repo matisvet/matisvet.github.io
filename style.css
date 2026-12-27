@@ -186,12 +186,12 @@ body:has(#listy:not([hidden])) #paper,#listy :is(.back,nav,details,button){displ
 .sheet li{break-inside:avoid;padding:3mm 0 20mm;border-bottom:1px dotted #888;font-size:12pt}
 }
 
-#modes h1{font-size:clamp(25px,4vw,44px)}
-#modes nav{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
-#modes nav a{padding:30px 24px;border:0;background:#e6dcff;font-size:22px;border-radius:22px}
-#modes nav a:nth-child(2){background:#c9eedc}
-#modes nav a:last-child{background:#ffebb4}
-#modes small{display:block;color:#403b50;font-weight:500;line-height:1.55;font-size:16px;margin-top:12px}
+:is(#modes,#digital) h1{font-size:clamp(25px,4vw,44px)}
+:is(#modes,#digital) nav{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0}
+:is(#modes,#digital) nav a{padding:30px 24px;border:0;background:#e6dcff;font-size:22px;border-radius:22px}
+:is(#modes,#digital) nav a:nth-child(2){background:#c9eedc}
+
+:is(#modes,#digital) small{display:block;color:#403b50;font-weight:500;line-height:1.55;font-size:16px;margin-top:12px}
 #play{padding-bottom:4rem}
 #play h2{margin:0;font-size:clamp(18px,3vw,26px)}
 #play h3{line-height:1.4;margin:12px 0}
@@ -213,8 +213,8 @@ body:has(#listy:not([hidden])) #paper,#listy :is(.back,nav,details,button){displ
 .track{background:url(hraci-deska.svg?v=10) center/contain no-repeat;aspect-ratio:1;position:relative;container-type:inline-size;border-radius:4%;overflow:hidden}
 .track span{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:3.7%;aspect-ratio:1;display:grid;place-items:center;color:white;font-size:2.3cqw;font-weight:bold;box-shadow:0 0 0 1px white,0 2px 6px #0008}
 @media(max-width:740px){
-#modes nav,.arena{grid-template-columns:1fr}
-#modes nav a{padding:20px;font-size:20px}
+:is(#modes,#digital) nav,.arena{grid-template-columns:1fr}
+:is(#modes,#digital) nav a{padding:20px;font-size:20px}
 .track{width:min(100%,42svh);margin:auto}
 .scores div{padding:6px;font-size:13px}
 #play .row button{padding:9px;font-size:13px}
@@ -331,14 +331,14 @@ header img{width:31px}
 .dark body:has(#portal:not([hidden])){background:radial-gradient(#33304a .85px,transparent 1px) 0 0/24px 24px,#141322}
 .dark :is(p,small,.copy p){color:var(--muted)}
 .dark :is(header nav>*,.tools button,#finder,#finder button,.tile,#detail,.study details,.sheet,.quizGrid button,.playBox,.scores div,#play button:not(.primary),.playBox select){background:var(--panel);color:#faf8ff;border-color:var(--line)}
-.dark #portal nav a,.dark #modes nav a{color:white;--ink:#d8baff;background:linear-gradient(130deg,#46336b,#352954)}
-.dark #portal nav a:nth-child(2),.dark #modes nav a:nth-child(2){--ink:#8aedbd;background:linear-gradient(130deg,#164c40,#123b34)}
-.dark #portal nav a:nth-child(3),.dark #modes nav a:nth-child(3){--ink:#ffda80;background:linear-gradient(130deg,#634718,#47331a)}
+.dark #portal nav a,.dark :is(#modes,#digital) nav a{color:white;--ink:#d8baff;background:linear-gradient(130deg,#46336b,#352954)}
+.dark #portal nav a:nth-child(2),.dark :is(#modes,#digital) nav a:nth-child(2){--ink:#8aedbd;background:linear-gradient(130deg,#164c40,#123b34)}
+.dark #portal nav a:nth-child(3),.dark :is(#modes,#digital) nav a:nth-child(3){--ink:#ffda80;background:linear-gradient(130deg,#634718,#47331a)}
 .dark #portal nav a:nth-child(4){--ink:#ffb5ce;background:linear-gradient(130deg,#662e4b,#49223e)}
 .dark #portal nav a:nth-child(5){--ink:#a8daff;background:linear-gradient(130deg,#234b78,#1e3455)}
 .dark #portal nav a svg:last-child{background:#ffffff19}
 .dark #portal nav a svg [fill="white"]{fill:#211e36}
-.dark #portal nav small,.dark #modes small{color:#f2effa}
+.dark #portal nav small,.dark :is(#modes,#digital) small{color:#f2effa}
 .dark .welcome span{color:#c6a9ff}
 .dark .welcome span:last-child{color:#8aedbd}
 .dark .daily{border:1px solid #57477f}

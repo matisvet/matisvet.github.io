@@ -41,7 +41,7 @@ function title(text){
   el(row,'h2',text)
   button(row,model||state?'Ukončit hru':'Zpět',()=>{
     if(state&&state.phase!=='won'&&!confirm('Opravdu opustit hru?'))return
-    location.hash='hra'
+    location.hash='digital'
   })
 }
 function clear(){

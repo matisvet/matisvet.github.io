@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -77,13 +77,18 @@ try {
 <section id="modes" hidden>
 <div class="row"><h1>Jak chcete hrát?</h1><a class="back" href="#">Domů</a></div>
 <nav>
-<a href="#fyzicka"><span>Fyzická hra</span><small>Máme vlastní desku a kartičky. Chceme skenovat QR kódy.</small></a>
+<a href="#fyzicka"><span>Fyzická verze</span><small>Máme vlastní desku a kartičky. Chceme skenovat QR kódy.</small></a>
+<a href="#digital"><span>Online verze</span><small>Hrajte na jednom zařízení nebo se spojte přes kód místnosti.</small></a>
+</nav></section>
+<section id="digital" hidden>
+<div class="row"><h1>Online verze</h1><a class="back" href="#hra">Zpět</a></div>
+<nav>
 <a href="#local"><span>Na jednom zařízení</span><small>Střídáme se u jednoho telefonu nebo počítače.</small></a>
 <a href="#online"><span>Každý na svém zařízení</span><small>Vytvoříme místnost nebo zadáme kód od spoluhráče.</small></a>
 </nav></section>
 <section id="play" hidden></section>
 <section id="home" hidden>
-<div class="row"><h2>Fyzická hra</h2><a class="back" href="#hra">Změnit režim</a></div>
+<div class="row"><h2>Fyzická verze</h2><a class="back" href="#hra">Změnit režim</a></div>
 <div class="hero">
 <div class="art" aria-hidden="true">
 <img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt="">
@@ -129,5 +134,5 @@ try {
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=34" type="module"></script>
+<script src="app.js?v=35" type="module"></script>
 </html>

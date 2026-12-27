@@ -1,5 +1,5 @@
 import {tests} from './study.js?v=33'
-import {enter} from './play.js?v=31'
+import {enter} from './play.js?v=35'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
@@ -40,7 +40,7 @@ function render() {
   const card=cards.get(id)
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
-  const routes=new Map([['testy','testy'],['vzorce','vzorce'],['hra','modes'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
+  const routes=new Map([['testy','testy'],['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -304,6 +304,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !boardView.hidden || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
+  else if(location.hash==='#digital')location.hash='hra'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
 
@@ -392,7 +393,8 @@ function showHits(){
   }
   for(const a of document.querySelectorAll('#portal nav a'))hit(a.querySelector('span').firstChild.textContent,a.hash.slice(1),'Hlavní nabídka',a.querySelector('small').textContent)
   if(!term)return
-  hit('Skener QR kódů','fyzicka','Fyzická hra','kartičky')
+  hit('Online verze','digital','Desková hra','místnost')
+  hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
   hit('Úhly','uhly','Kartičky')
   hit('Převody jednotek','prevody','Kartičky')
   for(const card of cards.values()){
