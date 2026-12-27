@@ -19,9 +19,6 @@ async function read(path) {
 }
 function updateLayout() {
   $('#home').hidden=!detail.hidden && video.hidden
-  document.body.classList.toggle('scanning',!video.hidden)
-  $('#home').classList.toggle('compact',!video.hidden)
-  $('#home').classList.toggle('showing-detail',!detail.hidden)
 }
 function render() {
   const id=location.hash.slice(1)
@@ -136,11 +133,12 @@ codeInput.oninput = () => { message.textContent='' }
 function openCard(value, scanned=false) {
   const id=scanned ? value.trim().split('#').pop() : value
   if (!cards.has(id)) {
+    if (scanned) { scanStatus.textContent='Neznámý QR kód. Zkus jinou kartičku.'; return }
     message.textContent='Neznámá kartička. Zkontroluj její číslo.'
     return
   }
   message.textContent=''
-  if (scanned) playChime().catch(()=>{})
+  if (scanned) { stop(); playChime().catch(()=>{}) }
   if (scanned && !detail.hidden) location.replace('#'+id)
   else location.hash=id
   $('form').reset()
@@ -161,15 +159,27 @@ $('#printBtn').onclick=async()=>{
   }
   window.print()
 }
-let session=0
-function stop() {
+const scanner=$('#scanner')
+const scanStatus=$('#scanStatus')
+let session=0, facing='user'
+function releaseCamera() {
   session++
   video.srcObject?.getTracks().forEach(track=>track.stop())
   video.srcObject=null
+}
+function stop() {
+  releaseCamera()
   video.hidden=true
-  updateLayout()
-  $('.art img').hidden=false
-  $('#scan span').textContent='Spustit skener'
+  scanner.close()
+}
+scanner.oncancel=e=>{e.preventDefault();stop()}
+$('#cancelScan').onclick=stop
+$('#flip').onclick=()=>startCamera(facing==='user'?'environment':'user')
+$('#scan').onclick=()=>{
+  enableSound()
+  message.textContent=''
+  scanner.showModal()
+  startCamera('user')
 }
 async function decoder() {
   try {
@@ -196,55 +206,37 @@ async function decoder() {
     return window.jsQR(ctx.getImageData(0,0,width,height).data,width,height)?.data
   }
 }
-async function startCamera(current) {
-  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'user'}},audio:false})
-  const release=()=>stream.getTracks().forEach(track=>track.stop())
-  if (current!==session) return release()
-  const track=stream.getVideoTracks()[0]
-  const facing=track.getSettings().facingMode
-  if (facing ? facing!=='user' : /back|rear|environment|zadní/i.test(track.label)) {
-    release()
-    throw new DOMException('Kamera','OverconstrainedError')
-  }
-  return stream
-}
-
-$('#scan').onclick=async()=>{
-  if (!video.hidden) return stop()
-  enableSound()
-  const current=++session
-  message.textContent=''
+async function startCamera(mode) {
+  releaseCamera()
+  const current=session
+  facing=mode
+  $('#flip span').textContent=mode==='user'?'Zadní fotoaparát':'Přední fotoaparát'
+  scanStatus.textContent='Spouštím fotoaparát…'
   video.hidden=false
-  updateLayout()
-  window.scrollTo(0,0)
-  $('.art img').hidden=true
-  $('#scan span').textContent='Zastavit skener'
   try {
-    const stream=await startCamera(current)
-    if (!stream) return
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:mode}},audio:false})
     if (current!==session) return stream.getTracks().forEach(t=>t.stop())
     video.srcObject=stream
+    const actual=stream.getVideoTracks()[0].getSettings().facingMode
+    if (actual && actual!==mode) throw new DOMException('Kamera','OverconstrainedError')
     await video.play()
+    if (current!==session) return
     const detect=await decoder()
-    let lastValue, lastSeen=0
+    if (current!==session) return
+    scanStatus.textContent=''
     while (current===session) {
       const value=await detect()
       if (current!==session) return
-      if (value) {
-        const now=performance.now()
-        if (value!==lastValue || now-lastSeen>1200) openCard(value,true)
-        lastValue=value
-        lastSeen=now
-      }
+      if (value) openCard(value,true)
       await new Promise(resolve=>setTimeout(resolve,150))
     }
   } catch (error) {
     if (current!==session) return
-    message.textContent=['OverconstrainedError','NotFoundError'].includes(error.name)
-      ? 'Přední kamera není dostupná. Zadej celé číslo kartičky.'
-      : video.srcObject ? 'Čtečka není dostupná. Zadej číslo kartičky.' :
-      'Kamera není dostupná. Zkontroluj HTTPS a povolení kamery nebo zadej číslo.'
-    stop()
+    scanStatus.textContent=['OverconstrainedError','NotFoundError'].includes(error.name)
+      ? 'Tento fotoaparát není dostupný. Zkus druhý.'
+      : video.srcObject ? 'Čtečka není dostupná. Zadej číslo kartičky ručně.' :
+      'Povol přístup k fotoaparátu nebo zadej číslo kartičky ručně.'
+    releaseCamera()
   }
 }
 window.addEventListener('pagehide',stop)

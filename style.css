@@ -56,24 +56,17 @@ article{break-inside:avoid;border:1px dashed gray;text-align:center;height:83mm;
 article img{width:39mm;display:block;margin:auto}
 article strong{display:block;margin:4mm 0}
 }
-.compact .hero{max-width:680px;margin:0 auto 16px;flex-direction:row;padding:12px;gap:14px;border-radius:20px}
-.compact .art{width:min(32%,145px)}
-.compact .copy{flex:1}
-.compact .copy>:not(#scan),.showing-detail h2,.showing-detail .card-list{display:none}
-.compact #scan{font-size:16px;padding:8px;gap:6px}
-.compact [role=alert]{max-width:680px;margin:0 auto 12px}
-.compact .copy{min-width:0}
-@media screen{
-  body.scanning{--preview-height:clamp(136px,24svh,164px);padding-top:calc(var(--preview-height) + 20px)}
-  .scanning header{padding:10px 0 16px;max-width:680px}
-  .compact .hero{position:fixed;z-index:5;top:10px;left:0;right:0;width:calc(100% - 36px);height:var(--preview-height);box-shadow:0 3px 14px #26233c1a}
-  .compact .art{height:100%;aspect-ratio:auto}
-  .compact #scan{height:48px}
-  @media(max-height:480px) and (min-width:540px){
-    body.scanning{--preview-height:94px}
-    .compact .copy{display:flex;align-items:center;gap:8px}
-  }
-}
+body:has(#scanner[open]){overflow:hidden}
+#scanner{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#11101b;color:white;overflow:hidden}
+#scanner[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.live{position:relative;overflow:hidden}
+.live video{inset:0;object-fit:cover;border-radius:0}
+#scanStatus:not(:empty){position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;background:#11101bde;padding:12px 18px;border-radius:16px}
+.scanActions{display:flex;justify-content:center;gap:10px;padding:14px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.scanActions button{flex:1;max-width:260px;min-height:50px;padding:10px 6px;font-size:clamp(14px,3.8vw,16px);gap:6px;border-color:#aaa5bd}
+#flip{background:#e5dcff;color:#26233c;border-color:transparent}
+#flip svg{flex:none;width:19px}
+@media(max-width:370px){#flip svg{display:none}}
 
 #boardView:not([hidden]){position:fixed;inset:0;z-index:9999;background:#15212b;display:grid;place-items:center;margin:0;padding:0}
 #boardView img{position:absolute;width:100%;height:100%;max-width:none;object-fit:contain;inset:0}
