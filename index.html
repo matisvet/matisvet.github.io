@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -76,9 +76,18 @@ try {
 <button id="printSheet">Vytisknout zadání</button></section>
 <section id="modes" hidden>
 <div class="row"><h1>Jak chcete hrát?</h1><a class="back" href="#">Domů</a></div>
-<nav>
-<a href="#fyzicka"><span>Fyzická verze</span><small>Máme vlastní desku a kartičky. Chceme skenovat QR kódy.</small></a>
-<a href="#digital"><span>Online verze</span><small>Hrajte na jednom zařízení nebo se spojte přes kód místnosti.</small></a>
+<nav aria-label="Verze deskové hry">
+<a href="#fyzicka">
+<span class="modeText">Fyzická verze<small>Máte desku a kartičky? Naskenujte QR kód nebo zadejte číslo kartičky.</small><span class="modeLink">Ke kartičkám <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
+<span class="modeArt art" aria-hidden="true"><img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt=""><span class="plus">+</span><span class="pi">π</span></span>
+</a>
+<a href="#digital">
+<span class="modeText">Online verze<small>Střídejte se na jednom zařízení nebo se připojte ke společné hře přes kód místnosti.</small><span class="modeLink">Vybrat způsob hry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
+<span class="modeArt devices" aria-hidden="true">
+<span class="laptop"><img src="hraci-deska.svg?v=10" alt=""></span>
+<span class="phone"><img src="hraci-deska.svg?v=10" alt=""></span>
+<svg viewBox="0 0 42 42"><path d="M4 15Q21 0 38 15M10 22Q21 12 32 22M16 29Q21 25 26 29"/><circle cx="21" cy="36" r="1"/></svg>
+</span></a>
 </nav></section>
 <section id="digital" hidden>
 <div class="row"><h1>Online verze</h1><a class="back" href="#hra">Zpět</a></div>
