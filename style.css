@@ -545,3 +545,8 @@ header #printBtn{font-size:12px;padding:8px}
 .dark #detail :is(.guide strong,summary){color:#dac5ff}
 .dark #detail .walkthrough li{border-color:#554969}
 .dark #detail .answer{background:#183f33;color:#c3ffdc}
+
+#detail .lessonToggle{width:100%;border:0;border-radius:15px;background:#6440b8;color:white;font:inherit;font-weight:700;line-height:1.4;padding:15px;cursor:pointer}
+#detail .lessonToggle:hover{background:#53349e}
+#detail .lessonFilm:not([hidden]){position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;transform:none;border-radius:16px;margin-top:12px;background:#113d39}
+#detail .lessonFilm[hidden]{display:none}

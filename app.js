@@ -3,7 +3,7 @@ import {enter} from './play.js?v=35'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
-const video = $('video')
+const video = $('#scanner video')
 const detail = $('#detail')
 const cards = new Map()
 const galleries={}
@@ -210,6 +210,7 @@ function teach(detail,card,add){
 }
 
 function render() {
+  detail.querySelector('video')?.pause()
   const id=location.hash.slice(1)
   const card=cards.get(id)
   if (!video.hidden) stop()
@@ -233,6 +234,35 @@ function render() {
   addLevel(row,card)
   add(row,'small','#'+id)
   add(detail,'h1',card.question)
+  if(id==='P-004'){
+    const toggle=add(detail,'button','▶  Přehrát vysvětlení na tabuli · 44 s','lessonToggle')
+    const film=add(detail,'video','','lessonFilm')
+    film.id='lessonFilm'
+    film.controls=true
+    film.playsInline=true
+    film.preload='none'
+    film.poster='P-004-poster.jpg'
+    film.src='P-004.mp4'
+    film.hidden=true
+    film.setAttribute('aria-label','Jak převést 85 centimetrů na milimetry')
+    const track=add(film,'track','')
+    track.kind='captions'
+    track.srclang='cs'
+    track.label='Čeština'
+    track.src='P-004.vtt'
+    toggle.setAttribute('aria-controls',film.id)
+    toggle.setAttribute('aria-expanded','false')
+    toggle.onclick=()=>{
+      film.hidden=!film.hidden
+      toggle.setAttribute('aria-expanded',String(!film.hidden))
+      toggle.textContent=film.hidden?'▶  Přehrát vysvětlení na tabuli · 44 s':'Skrýt video'
+      if(film.hidden)film.pause()
+      else {
+        film.play().catch(()=>{})
+        film.scrollIntoView({block:'nearest'})
+      }
+    }
+  }
   if(card.steps)teach(detail,card,add)
   const actions=add(detail,'div','','cardActions')
   add(actions,'a','Zpět na fyzickou hru').href='#fyzicka'
@@ -377,6 +407,7 @@ $('#cancelScan').onclick=stop
 $('#flip').onclick=()=>startCamera(facing==='user'?'environment':'user')
 $('#scan').onclick=openScanner
 function openScanner(){
+  detail.querySelector('video')?.pause()
   enableSound()
   message.textContent=''
   scanner.showModal()
