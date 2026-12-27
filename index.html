@@ -7,14 +7,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=24">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav></header>
 <main>
 <section id="home">
 <div class="hero">
-<div class="art"><img src="card.svg" alt=""><video hidden muted playsinline></video></div>
+<div class="art"><img src="card.svg" alt=""><video hidden muted playsinline></video><button id="mirror" type="button" aria-label="Zrcadlit náhled" title="Zrcadlit náhled" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8 6 2 18h6zM16 6l6 12h-6z"/></svg></button></div>
 <div class="copy">
 <h1>Načti kartičku</h1>
 <p>Naskenuj QR kód a prohlédni si řešení příkladu krok za krokem.</p>
@@ -48,5 +48,5 @@
 </main>
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=23" type="module"></script>
+<script src="app.js?v=24" type="module"></script>
 </html>

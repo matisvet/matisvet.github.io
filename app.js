@@ -60,8 +60,34 @@ function render() {
   add(detail,'a',angle ? '← Úhly' : '← Převody jednotek','primary').href=angle ? '#uhly' : '#prevody'
   window.scrollTo(0,0)
 }
+const mirror=$('#mirror')
+mirror.onclick=()=>mirror.setAttribute('aria-pressed',String(video.classList.toggle('mirrored')))
+
+// Native media playback on mobile. Unlock the same element on the scan gesture.
+const rate=24000
+const samples=9600
+const wav=new ArrayBuffer(44+samples*2)
+const view=new DataView(wav)
+for(const [offset,label] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']]){
+  for(let i=0;i<label.length;i++) view.setUint8(offset+i,label.charCodeAt(i))
+}
+for(const [offset,value] of [[4,36+samples*2],[16,16],[24,rate],[28,rate*2],[40,samples*2]]) view.setUint32(offset,value,true)
+for(const [offset,value] of [[20,1],[22,1],[32,2],[34,16]]) view.setUint16(offset,value,true)
+for(let i=0;i<samples;i++){
+  const t=i/rate
+  const x=t<0.15?t:t-0.15
+  const gain=Math.min(1,x/0.006)*Math.exp(-15*x)*Math.min(1,(0.4-t)/0.02)
+  view.setInt16(44+2*i,27000*gain*Math.sin(2*Math.PI*(t<0.15?880:1320)*x),true)
+}
+const chime=new Audio(URL.createObjectURL(new Blob([wav],{type:'audio/wav'})))
+chime.preload='auto'
 let audio
 function enableSound() {
+  chime.muted=true
+  chime.play().then(()=>{
+    if(chime.muted){ chime.pause(); chime.currentTime=0; chime.muted=false }
+  }).catch(()=>{chime.muted=false})
+
   // Mobilní prohlížeče povolují zvuk po interakci uživatele.
   const Context=window.AudioContext || window.webkitAudioContext
   if (!Context) return
@@ -78,6 +104,15 @@ function enableSound() {
 }
 
 async function playChime() {
+  try {
+    chime.muted=false
+    chime.currentTime=0
+    await chime.play()
+    return
+  } catch {
+    // Fall back to Web Audio if media playback is blocked.
+  }
+
   if (audio && audio.state!=='running') await audio.resume()
   if (audio?.state!=='running') return
   const now=audio.currentTime
