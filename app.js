@@ -8,6 +8,9 @@ const detail = $('#detail')
 const cards = new Map()
 const galleries={}
 const deckNames={'P':'Převody jednotek','U':'Úhly'}
+function addLevel(row,card){
+  add(row,'b',card.level,'difficulty').dataset.level=card.level
+}
 function gallery(box,prefix){
   const grid=box.querySelector('.card-list')
   const controls=document.createElement('div')
@@ -32,7 +35,7 @@ function gallery(box,prefix){
       tile.href='#'+c.id
       tile.onclick=()=>{lastTile=tile}
       const row=add(tile,'div','','row')
-      add(row,'b',c.steps?c.title:c.level)
+      addLevel(row,c)
       add(row,'small','#'+c.id)
       const bottom=add(tile,'div','','row')
       add(bottom,'strong',c.question)
@@ -92,7 +95,7 @@ function render() {
   if (!card) { detail.replaceChildren();return }
   detail.replaceChildren()
   const row=add(detail,'div','','row')
-  add(row,'b',card.title)
+  addLevel(row,card)
   add(row,'small','#'+id)
   add(detail,'h1',card.question)
   if(card.steps){

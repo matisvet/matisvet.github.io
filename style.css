@@ -29,9 +29,10 @@ h2{margin:38px 0 18px;letter-spacing:-.8px}
 .tile,#detail{background:white;border:1px solid #dedde2;border-radius:21px;padding:21px}
 .tile{transition:transform .15s}
 .tile:hover,nav a:hover,button:hover{transform:translateY(-2px);box-shadow:0 3px #26233c}
-b{background:#dcf7ae;padding:6px 11px;font-size:14px;border-radius:9px}
-.tile:nth-child(3n+2) b{background:#ffe0c8}
-.tile:nth-child(3n) b{background:#d6eaff}
+.difficulty{padding:6px 11px;font-size:14px;border-radius:9px;font-weight:800}
+.difficulty[data-level="LEHKÁ"]{background:#dcf7ae;color:#225415}
+.difficulty[data-level="STŘEDNÍ"]{background:#ffbf78;color:#713400}
+.difficulty[data-level="TĚŽKÁ"]{background:#ffaaaa;color:#821422}
 small{color:#706d81;font-weight:bold}
 strong{font-size:26px;letter-spacing:-.8px}
 .tile .row:last-child{margin-top:25px}
