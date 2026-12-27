@@ -53,8 +53,7 @@ function render() {
   }
   add(detail,'h2','Výsledek')
   add(detail,'output',card.result)
-  const angle=id.startsWith('U-')
-  add(detail,'a',angle ? '← Úhly' : '← Převody jednotek','primary').href=angle ? '#uhly' : '#prevody'
+  add(detail,'a','Zpět na domovskou stránku','primary').href='#'
   window.scrollTo(0,0)
 }
 

@@ -38,7 +38,7 @@ strong{font-size:26px;letter-spacing:-.8px}
 i{font:23px Arial}
 #detail{max-width:680px;margin:0 auto 30px;padding:5%}
 #detail h1{margin-top:28px}
-#detail a{display:inline-flex;margin-top:30px;padding:0 16px}
+#detail a.primary{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:30px;padding:10px 12px;min-height:56px;height:auto;font-weight:700;line-height:1.25}
 code,output{display:block;padding:15px;background:#eee8ff;border-radius:12px;margin:10px 0 20px;font:bold 21px Arial}
 output{background:#dcf7ae}
 li{line-height:1.5}
