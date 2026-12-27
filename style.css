@@ -229,7 +229,7 @@ body:has(#listy:not([hidden])) #paper,#listy :is(.back,nav,details,button){displ
 .playBox select{font:inherit;color:inherit;border:1px solid #dedbe8;background:white;padding:8px;border-radius:10px;margin:6px 0 8px;display:block;width:100%}
 
 @media screen{
-body:has(#portal:not([hidden])){background:radial-gradient(#dcd9ed 0.8px,transparent 1px) 0 0/24px 24px,#faf9ff}
+body{background:radial-gradient(#dcd9ed 0.8px,transparent 1px) 0 0/24px 24px,#faf9ff}
 .welcome{display:flex;align-items:center;justify-content:center;gap:26px;margin:12px auto 34px}
 #portal .welcome h1{margin:0;text-align:center}
 .welcome span{font-size:48px;color:#9464d2;font-weight:800;transform:rotate(-18deg)}
@@ -328,7 +328,7 @@ header img{width:31px}
 }
 .dark{color-scheme:dark;--panel:#232239;--line:#474461;--muted:#d0cce2}
 .dark body{background:#141322;color:#faf8ff}
-.dark body:has(#portal:not([hidden])){background:radial-gradient(#33304a .85px,transparent 1px) 0 0/24px 24px,#141322}
+.dark body{background:radial-gradient(#33304a .85px,transparent 1px) 0 0/24px 24px,#141322}
 .dark :is(p,small,.copy p){color:var(--muted)}
 .dark :is(header nav>*,.tools button,#finder,#finder button,.tile,#detail,.study details,.sheet,.quizGrid button,.playBox,.scores div,#play button:not(.primary),.playBox select){background:var(--panel);color:#faf8ff;border-color:var(--line)}
 .dark #portal nav a,.dark #digital nav a{color:white;--ink:#d8baff;background:linear-gradient(130deg,#46336b,#352954)}
@@ -393,4 +393,45 @@ header img{width:31px}
 #modes small{font-size:14px;margin:6px auto 14px}
 .modeLink{font-size:14px;padding:11px 16px;justify-content:center;width:100%}
 .laptop,.phone{border-width:3px}
+}
+
+@media screen{
+body{--math:#574492;--dots:#30205228}
+.dark body{--math:#d0c3ff;--dots:#e5deff2b}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--math);opacity:.11;mask:url(math-pattern.svg) center/510px 319px repeat}
+:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder){position:relative;isolation:isolate}
+:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(var(--dots) .85px,transparent 1.15px) center/19px 19px;
+ mask-image:linear-gradient(115deg,#0006,#000)
+}
+#finder{position:fixed}
+#portal nav a,#modes nav a,#digital nav a,.hero{--math:var(--accent,var(--ink,#574492))}
+.daily,#game .categories a{--dots:#fff4;--math:white}
+:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+ background-color:var(--math);opacity:.12;mask:url(math-pattern.svg) right -15px top -9px/380px 238px repeat
+}
+#portal nav a::before,#modes nav a::before{width:auto;height:auto;aspect-ratio:auto;box-shadow:none;border:0;transform:none;inset:0;border-radius:inherit;background:var(--math);opacity:.18}
+#portal nav a::before{mask-size:330px 206px;mask-position:right 19px top 0}
+#portal nav a:nth-child(even)::before,.tile:nth-child(even)::before{mask-position:70% 45%}
+#modes nav a::before{mask-size:495px 310px;mask-position:center}
+#portal nav a:nth-child(n+4)::before,#digital nav a::before{mask-position:80% 75%}
+:is(.tile,#detail,.playBox,.study details,.sheet,.quizGrid button)::before{opacity:.055}
+.art{background:none}
+@media(max-width:680px){
+body::before{mask-size:345px 216px;opacity:.085}
+#portal nav a::before,#modes nav a::before{mask-size:275px 172px;opacity:.12}
+}
+}
+
+@media screen{
+:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
+ mask-image:url(math-pattern.svg),linear-gradient(105deg,#0002 8%,#0004 35%,#000 67%);
+ mask-size:380px 238px,100% 100%;mask-composite:intersect
+}
+#modes nav a::before{mask-size:495px 310px,100% 100%}
+@media(max-width:680px){
+ #portal nav a::before,#modes nav a::before,.daily::before{mask-image:url(math-pattern.svg),linear-gradient(90deg,#000b,#0002 22%,#0002 68%,#000);mask-size:275px 172px,100% 100%}
+}
 }
