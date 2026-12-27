@@ -209,6 +209,7 @@ async function startCamera(mode) {
   releaseCamera()
   const current=session
   facing=mode
+  video.style.transform=mode==='user'?'scaleX(-1)':'none'
   $('#flip span').textContent=mode==='user'?'Zadní fotoaparát':'Přední fotoaparát'
   scanStatus.textContent='Spouštím fotoaparát…'
   video.hidden=false

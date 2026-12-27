@@ -1,4 +1,4 @@
-const version='matikarty-v27'
+const version='matikarty-v28'
 const fallback='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version)
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch(index,{cache:'reload'})
   const ids=await response.clone().json()
   await cache.put(index,response)
-  await cache.addAll(['./','index.html','hraci-deska.svg?v=10','app.js?v=27','style.css?v=27','card.svg','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
+  await cache.addAll(['./','index.html','hraci-deska.svg?v=10','app.js?v=28','style.css?v=27','card.svg','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
   await cache.add(new Request(fallback,{signal:AbortSignal.timeout?.(4000)})).catch(()=>{})
   await self.skipWaiting()
 })()))
