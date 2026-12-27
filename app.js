@@ -304,3 +304,57 @@ document.addEventListener('keydown', event => {
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
+
+function dailyChallenge(){
+  const today=new Date()
+  const day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000
+  let step=0
+  const fmt=n=>n.toLocaleString('cs-CZ')
+  function show(){
+    const seed=day+step
+    const a=3+(seed*13)%17, b=2+(seed*7)%11
+    const [question,result,unit,method]=[
+      ['Kolik minut je '+a+' h a '+b+' min?',a*60+b,' min',a+' × 60 + '+b],
+      ['Dva úhly trojúhelníku měří '+(a+30)+'° a '+(b+45)+'°. Kolik měří třetí?',105-a-b,'°','180° − '+(a+30)+'° − '+(b+45)+'°'],
+      ['Čtverec má stranu '+a+' cm. Jaký je jeho obsah?',a*a,' cm²',a+' × '+a],
+      ['Kolik je 25 % z '+(a*12)+'?',a*3,'',a*12+' ÷ 4'],
+      ['Kolik centimetrů je '+a+' m a '+b+' cm?',100*a+b,' cm',a+' × 100 + '+b],
+      ['Krychle má hranu '+b+' cm. Jaký má objem?',b**3,' cm³',b+' × '+b+' × '+b]
+    ][seed%6]
+    $('#dayName').textContent=step?'Procvičování':'Výzva dne'
+    $('.dayTitle time').textContent=step?'Příklad '+(step+1):today.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})
+    $('#task').textContent=question
+    const options=$('#options'),feedback=$('#feedback'),methodBox=$('#method')
+    options.replaceChildren()
+    feedback.textContent=''
+    methodBox.textContent=method+' = '+fmt(result)+unit
+    function reveal(open){
+      methodBox.hidden=!open
+      $('#explain').textContent=open?'Skrýt postup':'Ukázat postup'
+      $('#explain').setAttribute('aria-expanded',String(open))
+    }
+    reveal(false)
+    $('#explain').onclick=()=>reveal(methodBox.hidden)
+    const gap=Math.max(2,Math.round(result/8))
+    const choices=[result-gap,result+gap]
+    choices.splice((a*2+b)%3,0,result)
+    for(const choice of choices){
+      const option=add(options,'button',fmt(choice)+unit)
+      option.onclick=()=>{
+        if(choice===result){
+          option.classList.add('right')
+          feedback.textContent='Správně!'
+          for(const btn of options.children)btn.disabled=true
+          reveal(true)
+        }else{
+          option.classList.add('wrong')
+          option.disabled=true
+          feedback.textContent='Zkus to ještě jednou nebo si odkryj postup.'
+        }
+      }
+    }
+  }
+  $('#another').onclick=()=>{step++;show()}
+  show()
+}
+dailyChallenge()

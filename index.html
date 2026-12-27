@@ -7,14 +7,38 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav></header>
 <main>
 <section id="portal">
-<h1>Co chceš dnes dělat?</h1>
+<div class="welcome"><span aria-hidden="true">÷</span><h1>Co chceš dnes dělat?</h1><span aria-hidden="true">π</span></div>
 <nav aria-label="Hlavní nabídka"><a href="#hra"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="6" width="21" height="21" rx="4" fill="white"/><path d="M10 12h.1M19 21h.1M14.5 16.5h.1" stroke-width="3"/><rect x="21" y="21" width="22" height="22" rx="4" fill="white"/><path d="M27 27h.1M37 27h.1M27 37h.1M37 37h.1" stroke-width="3"/></svg><span>Desková hra<small>Hraj s kartičkami, na jednom zařízení nebo online.</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><a href="#vypisky"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="white" d="M3 9Q14 5 24 12Q34 5 45 9V39Q34 35 24 42Q14 35 3 39Z"/><path d="M24 12V42M9 17l9 2M9 24l9 2M30 19l9-2M30 26l9-2"/></svg><span>Výpisky<small>Připomeň si pravidla a podívej se na příklady.</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><a href="#listy"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="37" rx="4" fill="white"/><rect x="16" y="3" width="16" height="9" rx="3" fill="white"/><path d="m14 21 3 3 5-6M27 22h7M14 32h6M27 32h7"/></svg><span>Pracovní listy<small>Procvič si učivo a zkontroluj si výsledky.</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></nav>
+<div class="daily">
+<div class="challenge">
+<div class="dayTitle"><span id="dayName">Výzva dne</span><time></time></div>
+<h2 id="task"></h2>
+<div id="options"></div>
+<div role="status" id="feedback"></div>
+<div class="check"><button id="explain" aria-expanded="false" aria-controls="method">Ukázat postup</button><button id="another">Další příklad</button></div>
+<div id="method" hidden></div>
+</div>
+<svg class="planet" aria-hidden="true" viewBox="0 0 310 210">
+<defs><linearGradient id="orb" x2=".8" y2="1"><stop stop-color="#eadbff"/><stop offset="1" stop-color="#9674ff"/></linearGradient><clipPath id="sphere"><circle cx="158" cy="106" r="73"/></clipPath></defs>
+<g transform="rotate(-20 158 106)">
+<ellipse cx="158" cy="106" rx="136" ry="31" stroke="#fff" stroke-width="4"/>
+<circle cx="158" cy="106" r="73" fill="url(#orb)" stroke="none"/>
+<g clip-path="url(#sphere)" stroke="#7544d2" stroke-width="1.6" opacity=".52">
+<ellipse cx="158" cy="106" rx="34" ry="73"/><ellipse cx="158" cy="106" rx="61" ry="73"/>
+<path d="M85 106h146M83 72Q158 90 233 72M83 43Q158 65 233 43M83 140Q158 122 233 140M83 169Q158 147 233 169"/>
+</g>
+<path d="M22 106a136 31 0 0 0 272 0" stroke="white" stroke-width="4"/>
+<circle cx="259" cy="127" r="10" fill="#ffce55" stroke="none"/>
+</g>
+<g fill="#e1ff96" stroke="none"><path d="M54 31l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM251 147l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="283" cy="101" r="3"/><circle cx="88" cy="188" r="3"/></g>
+<g font-size="26" fill="#fff" stroke="none" font-weight="700"><text transform="translate(207 23) rotate(12)">√</text><text transform="translate(26 108) rotate(-17)">×</text><text x="202" y="194">+</text></g></svg>
+</div>
 </section>
 <section id="vypisky" class="study" hidden>
 <div class="row"><h1>Výpisky</h1><a class="back" href="#">Domů</a></div>
@@ -87,5 +111,5 @@
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=31" type="module"></script>
+<script src="app.js?v=32" type="module"></script>
 </html>
