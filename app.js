@@ -156,7 +156,7 @@ function openCard(value, scanned=false) {
 }
 $('form').onsubmit=e=>{
   e.preventDefault()
-  openCard($('input').value)
+  openCard($('#number').value)
 }
 $('#printBtn').onclick=async()=>{
   const paper=$('#paper')
@@ -302,7 +302,7 @@ document.addEventListener('keydown', event => {
 })
 
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !boardView.hidden) return
+  if (event.key !== 'Escape' || !boardView.hidden || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
@@ -360,3 +360,64 @@ function dailyChallenge(){
   show()
 }
 dailyChallenge()
+
+const themeButton=$('#theme')
+function applyTheme(){
+  const dark=document.documentElement.classList.contains('dark')
+  themeButton.title=dark?'Světlý režim':'Tmavý režim'
+  themeButton.setAttribute('aria-pressed',String(dark))
+  $('meta[name=theme-color]').content=dark?'#141322':'#f8f8fc'
+}
+applyTheme()
+themeButton.onclick=()=>{
+  const dark=document.documentElement.classList.toggle('dark')
+  try{localStorage.setItem('ms-theme',dark?'dark':'light')}catch{}
+  applyTheme()
+}
+const finder=$('#finder'), query=$('#finder input')
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function showHits(){
+  const raw=query.value.trim(), term=fold(raw)
+  const hits=$('#hits')
+  hits.replaceChildren()
+  function hit(title,hash,category,extra='',action){
+    if(!fold(title+' '+category+' '+extra).includes(term))return
+    const a=add(hits,'a',title)
+    a.href='#'+hash
+    add(a,'small',category)
+    a.onclick=()=>{
+      finder.close()
+      if(action)requestAnimationFrame(action)
+    }
+  }
+  for(const a of document.querySelectorAll('#portal nav a'))hit(a.querySelector('span').firstChild.textContent,a.hash.slice(1),'Hlavní nabídka',a.querySelector('small').textContent)
+  if(!term)return
+  hit('Skener QR kódů','fyzicka','Fyzická hra','kartičky')
+  hit('Úhly','uhly','Kartičky')
+  hit('Převody jednotek','prevody','Kartičky')
+  for(const card of cards.values()){
+    if(raw===card.id||(!/\d/.test(raw)&&fold(card.title+' '+card.question).includes(term))){
+      hit(card.id+' · '+card.title,card.id,'Kartička',card.question)
+    }
+  }
+  const filter=$('#formulas input')
+  for(const d of formulaIndex){
+    hit(d.title,'vzorce','Vzorce',d.text,()=>{
+      filter.value=d.title
+      filter.dispatchEvent(new Event('input'))
+      const target=$('#formulas details')
+      if(target)target.open=true
+    })
+  }
+  if(!hits.children.length)add(hits,'p','Nic jsme nenašli. Zkus jiné slovo nebo celý kód kartičky.')
+}
+const formulaIndex=Array.from(document.querySelectorAll('#formulas details'),d=>({title:d.querySelector('summary').firstChild.textContent,text:d.textContent}))
+$('#searchBtn').onclick=()=>{
+  query.value=''
+  showHits()
+  finder.showModal()
+  query.focus()
+}
+$('#finder button').onclick=()=>finder.close()
+query.oninput=showHits
+query.onkeydown=e=>{if(e.key==='Enter')$('#hits a')?.click()}
