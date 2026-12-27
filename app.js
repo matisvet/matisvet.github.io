@@ -66,27 +66,32 @@ function enableSound() {
   const Context=window.AudioContext || window.webkitAudioContext
   if (!Context) return
   try {
-    audio ??= new Context()
+    if (!audio || audio.state==="closed") audio=new Context()
+    const pulse=audio.createBufferSource()
+    pulse.buffer=audio.createBuffer(1,1,audio.sampleRate)
+    pulse.connect(audio.destination)
+    pulse.start()
     audio.resume().catch(()=>{})
   } catch {
     // Skener funguje i bez zvuku.
   }
 }
 
-function playChime() {
+async function playChime() {
+  if (audio && audio.state!=='running') await audio.resume()
   if (audio?.state!=='running') return
   const now=audio.currentTime
-  for (const [frequency,delay,peak] of [[659.25,0,0.12],[987.77,0.095,0.09]]) {
+  for (const [frequency,delay,peak] of [[880,0,0.32],[1320,0.12,0.28]]) {
     const tone=audio.createOscillator()
     const gain=audio.createGain()
     const start=now+delay
     tone.frequency.value=frequency
     gain.gain.setValueAtTime(0,start)
     gain.gain.linearRampToValueAtTime(peak,start+0.009)
-    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.36)
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.30)
     tone.connect(gain).connect(audio.destination)
     tone.start(start)
-    tone.stop(start+0.37)
+    tone.stop(start+0.31)
   }
 }
 
@@ -102,7 +107,7 @@ function openCard(value, scanned=false) {
     return
   }
   message.textContent=''
-  if (scanned) playChime()
+  if (scanned) playChime().catch(()=>{})
   if (scanned && !detail.hidden) location.replace('#'+id)
   else location.hash=id
   $('form').reset()
