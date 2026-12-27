@@ -267,6 +267,10 @@ try {
     add(bottom,'strong',card.question)
     add(bottom,'i','↗')
   }
+  for(const [index,slot] of document.querySelectorAll('#game .categories small').entries()){
+    const n=[...cards.keys()].filter(id=>id.startsWith(['P-','U-','G-'][index])).length
+    slot.textContent=n===0?'Připravujeme':n+' '+(n===1?'kartička':n<5?'kartičky':'kartiček')
+  }
   window.addEventListener('hashchange',render)
   render()
 } catch(error) {
@@ -394,6 +398,7 @@ function showHits(){
   for(const a of document.querySelectorAll('#portal nav a'))hit(a.querySelector('span').firstChild.textContent,a.hash.slice(1),'Hlavní nabídka',a.querySelector('small').textContent)
   if(!term)return
   hit('Online verze','digital','Desková hra','místnost')
+  hit('Pravidla hry','fyzicka','Desková hra','bodování události',showRules)
   hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
   hit('Úhly','uhly','Kartičky')
   hit('Převody jednotek','prevody','Kartičky')
@@ -423,3 +428,17 @@ $('#searchBtn').onclick=()=>{
 $('#finder button').onclick=()=>finder.close()
 query.oninput=showHits
 query.onkeydown=e=>{if(e.key==='Enter')$('#hits a')?.click()}
+
+function showRules(){
+  const rules=$('#rules')
+  rules.tabIndex=-1
+  rules.focus({preventScroll:true})
+  rules.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+$('#ruleLink').onclick=showRules
+document.querySelectorAll('#players button').forEach((btn,i)=>{
+  btn.onclick=()=>{
+    for(const child of btn.parentElement.children)child.setAttribute('aria-pressed',String(btn===child))
+    $('#target').textContent=[35,25,20][i]+' bodů'
+  }
+})

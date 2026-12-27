@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -97,7 +97,7 @@ try {
 </nav></section>
 <section id="play" hidden></section>
 <section id="home" hidden>
-<div class="row"><h2>Fyzická verze</h2><a class="back" href="#hra">Změnit režim</a></div>
+<div class="row"><h2>Fyzická verze</h2><div class="physicalLinks"><button id="ruleLink">Pravidla hry</button><a class="back" href="#hra">Zpět</a></div></div>
 <div class="hero">
 <div class="art" aria-hidden="true">
 <img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt="">
@@ -114,9 +114,18 @@ try {
 </section>
 <section id="game" hidden>
 <h2>Kartičky podle kategorií</h2>
-<nav class="categories"><a href="#prevody"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>Převody jednotek</a>
-<a href="#uhly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3 3 20h19M13 20a10 10 0 0 0-3.64-7.72"/></svg>Úhly</a>
-<a href="#telesa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Geometrická tělesa</a></nav>
+<nav class="categories"><a href="#prevody"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg><span>Převody jednotek<small></small></span></a>
+<a href="#uhly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3 3 20h19M13 20a10 10 0 0 0-3.64-7.72"/></svg><span>Úhly<small></small></span></a>
+<a href="#telesa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>Geometrická tělesa<small></small></span></a></nav><section class="study" id="rules">
+<h2>Pravidla hry</h2>
+<div class="goal"><div><h3>Kolik vás hraje?</h3><div id="players"><button aria-pressed="true">2 hráči</button><button aria-pressed="false">3 hráči</button><button aria-pressed="false">4 hráči</button></div></div><div>Hrajete do <strong id="target" aria-live="polite">35 bodů</strong></div></div>
+<details><summary>Příprava hry</summary><p>• Každý si vezme figurku a bodovací značku stejné barvy. Figurky postavte na START u spodního okraje desky a značky na nulu na vnitřním okruhu.</p><p>• Zamíchejte každý ze čtyř balíčků zvlášť. Položte je lícem dolů na odpovídající místa. Připravte šestistěnnou kostku, papíry, tužky a telefon se čtečkou QR kódů.</p><p>• Každý jednou hodí. Začíná hráč s nejvyšším hodem. Při shodě házejí znovu jen ti s nejvyšším číslem. Hrajte po směru hodinových ručiček.</p></details>
+<details><summary>Průběh tahu</summary><p>1. Hoď kostkou. Posuň figurku po obvodu ve směru hodinových ručiček. Ze STARTU je první krok doleva na žluté pole. Počítej i šikmá pole. Na stejném poli může stát více figurek.</p><p>2. Řiď se polem, na kterém skončíš. Pole, přes která jen projdeš, vynech.</p><p>Žlutá · Převody jednotek</p><p>Zelená · Úhly</p><p>Modrá · Geometrické útvary a tělesa</p><p>Na barevném poli vytáhni vrchní kartu příslušné barvy a polož ji doprostřed stolu. Všichni začněte počítat současně. Kdo dopočítá, řekne „Mám!“ a výsledek si nechá pro sebe.</p><p>Vykřičník · Otoč kartu události, přečti ji nahlas a splň pokyn. Podrobnosti najdeš v části Karty událostí.</p><p>START · Při zastavení ani průchodu se nic neděje.</p></details>
+<details><summary>Kdo získá body?</summary><p>3. Jako hráč na tahu máš přednost. Až dopočítáš, naskenuj QR kód a porovnej svůj výsledek s řešením. Pokud je správný, boduješ ty, i když byl někdo rychlejší.</p><p>Pokud ses spletl, řešení neprozrazuj. Zkontroluj odpovědi ostatních v pořadí, v jakém dopočítali. Body získá jen první z nich se správným výsledkem.</p><table><thead><tr><th>Úloha</th><th>Na tahu</th><th>Další hráč</th></tr></thead><tbody><tr><th>Lehká</th><td>1 bod</td><td>1 bod</td></tr><tr><th>Střední</th><td>2 body</td><td>1 bod</td></tr><tr><th>Těžká</th><td>3 body</td><td>2 body</td></tr></tbody></table><p>Kdo boduje, posune svou značku. Správně vyřešenou úlohu vyřaďte ze hry. Pokud nikdo neodpověděl správně, vraťte ji dospod balíčku. Skóre neklesá pod nulu. Nad 35 bodů ho zapisujte na papír.</p></details>
+<details><summary>Karty událostí</summary><p>Pokud událost vyžaduje úlohu, kategorii vybírá hráč na tahu. Vezměte vrchní kartu zvoleného balíčku. Když událost uvádí vlastní bodovou odměnu nebo ztrátu, započítejte jen tu. Kartu události vrať dospod jejího balíčku. Za účast v cizí události nepřicházíš o svůj tah.</p><h3>Výhody</h3><details><summary>Šťastný den</summary><p>Přičti si 2 body.</p></details><details><summary>Druhá šance</summary><p>Okamžitě odehraj další tah včetně hodu kostkou. Pořád jste ve stejném kole.</p></details><details><summary>Vlastní volba</summary><p>Vyber si kategorii a řeš úlohu za běžný počet bodů.</p></details><details><summary>Dvojnásobek</summary><p>Za správné řešení získáš podle obtížnosti 2, 4 nebo 6 bodů. Za chybu získáš nulu.</p></details><h3>Komplikace</h3><details><summary>Chyba ve výpočtu</summary><p>Odečti si 1 bod.</p></details><details><summary>Zapomenutý vzorec</summary><p>Odečti si 2 body.</p></details><details><summary>Krok zpět</summary><p>Vrať se o tři pole proti směru hry. Splň pokyn cílového pole. Pokud je na něm vykřičník, otoč další událost.</p></details><h3>Souboje a další akce</h3><details><summary>Matematický souboj</summary><p>Vyber soupeře. Odkryjte úlohu oběma současně. Každý má jeden pokus. První správná odpověď s vysvětlením získá 2 body. Při současné správné odpovědi získáte oba 2 body. Pokud oba chybujete, nikdo neboduje.</p></details><details><summary>Společná výzva</summary><p>Všichni řeší stejnou úlohu samostatně. Až každý zapíše odpověď nebo se vzdá, odkryjte výsledky najednou. Každý se správným řešením získá 1 bod.</p></details><details><summary>Riskuj</summary><p>Za správnou odpověď získáš 3 body, za chybnou ztratíš 1 bod.</p></details><details><summary>Výměna pozic</summary><p>Vyměň si figurku s vybraným hráčem na desce. Bodovací značky zůstávají na místě. Ani jeden z vás neplní pokyn nového pole.</p></details><details><summary>Pomoc spoluhráče</summary><p>Vyber si partnera. Vyřešte úlohu společně. Za správné řešení získáte každý 1 bod.</p></details></details>
+<details><summary>Konec hry</summary><p>Kolo končí, když se všichni jednou vystřídají včetně případných tahů navíc. Jakmile někdo dosáhne cílového skóre nebo ho překročí, dohrajte právě probíhající kolo, i kdyby jeho skóre později kleslo. Po dohrání kola zkontrolujte skóre všech hráčů.</p><p>• Pokud má alespoň cílový počet bodů jediný hráč, vyhrává.</p><p>• Pokud má alespoň cílový počet bodů více hráčů, všichni se utkají v rozhodujícím souboji. Do souboje vstupují s nulou bodů bez ohledu na rozdíl ve skóre.</p><p>• Pokud už nikdo cílového skóre nedosahuje, vyhrává hráč s nejvíce body. Při shodě na prvním místě rozhodne mezi těmito hráči souboj.</p><p>Příklad · Ve hře tří hráčů získá Bára svůj 25. bod. Anna má 23 bodů a její tah ji teprve čeká. Správně odpoví na těžkou otázku a získá 3 body. Na konci kola má Bára 25 bodů, Anna 26 a třetí hráč méně než 25. Bára a Anna se proto utkají v rozhodujícím souboji.</p></details>
+<details><summary>Rozhodující souboj</summary><p>Vezměte po jedné kartě z každé kategorie – převody jednotek, úhly a geometrie. Odkrývejte je postupně v tomto pořadí. Všichni finalisté začínají počítat současně.</p><p>Kdo první správně vyřeší úlohu a vysvětlí postup, získá 1 bod do souboje bez ohledu na obtížnost. Každý má jeden pokus. Při současné správné odpovědi nebo pokud nikdo neuspěje, nahraďte kartu jinou ze stejné kategorie.</p><p>Vyhrává první hráč se dvěma body. Pokud po třech kartách mají tři hráči po bodu, rozhodne mezi nimi další úloha z převodů jednotek. První správné řešení vyhrává.</p><p>Příklad · Eliška a Filip skončili s 26 body. V převodech je rychlejší Eliška, v úhlech Filip. Za stavu 1 : 1 rozhodne geometrie. Kdyby Eliška vyhrála obě první úlohy, zvítězila by 2 : 0 už po druhé kartě.</p></details>
+</section>
 </section>
 <section id="uhly" hidden>
 <div class="row"><h2>Úhly</h2><a href="#fyzicka" aria-label="Zpět na deskovou hru">✕</a></div>
@@ -143,5 +152,5 @@ try {
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=35" type="module"></script>
+<script src="app.js?v=38" type="module"></script>
 </html>

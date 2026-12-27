@@ -435,3 +435,46 @@ body::before{mask-size:345px 216px;opacity:.085}
  #portal nav a::before,#modes nav a::before,.daily::before{mask-image:url(math-pattern.svg),linear-gradient(90deg,#000b,#0002 22%,#0002 68%,#000);mask-size:275px 172px,100% 100%}
 }
 }
+.physicalLinks,#players,.goal{display:flex;align-items:center;gap:12px}
+#ruleLink{background:#e8e1ff;color:#402882;border:none}
+#home .hero{padding-block:30px}
+#home .art{width:39%;margin:auto}
+#home [role=alert]:empty{display:none}
+#game{padding-top:32px;text-align:left}
+#game .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 34px}
+#game .categories a{padding:21px 16px;justify-content:start;gap:14px;border-radius:20px}
+#game .categories svg{width:40px;height:40px;padding:8px;background:#ffffff28;border-radius:12px;flex:none}
+#game .categories small{color:white;display:block;font-weight:550;font-size:14px;margin-top:5px;-webkit-text-stroke:0}
+#rules{max-width:none;scroll-margin-top:20px;outline:none}
+#rules .goal{margin-top:16px;border-radius:20px;padding:20px 24px;justify-content:space-between;background:#e9e3ff;color:#302552}
+#rules h3{margin:0 0 12px;font-size:17px}
+#players button{padding:10px 14px;border:0;background:#ffffffb8}
+#players button[aria-pressed=true]{background:#432f82;color:white}
+#target{display:block;font-size:29px;font-weight:800}
+#rules table{border-collapse:collapse;width:100%;text-align:left}
+#rules th,#rules td{padding:12px 6px;border-bottom:1px solid #9486b451}
+#rules details details{margin:8px 0;padding:14px 16px}
+#rules details details summary{font-size:16px}
+#rules details h3{margin-top:22px}
+.dark #rules .goal{background:#352e55;color:white}
+.dark #players button{background:#211b37}
+.dark #players button[aria-pressed=true]{background:#dacaff;color:#211b37}
+@media(max-width:820px){
+ #game .categories{grid-template-columns:1fr;gap:10px}
+ #game .categories a{padding:13px 18px}
+ #game .categories small{margin-top:2px}
+ #home .art{width:min(50%,180px)}
+ #home .hero{padding-block:18px}
+ #home .row h2,#game h2{font-size:20px}
+ .physicalLinks{font-size:14px;gap:9px}
+ #ruleLink{padding:10px;font-size:13px}
+}
+@media(max-width:520px){
+ #rules .goal{align-items:flex-start;flex-direction:column;padding:17px}
+ #players{gap:7px}
+ #players button{padding:10px;font-size:14px}
+ #target{display:inline;font-size:20px}
+ #rules details{padding:16px}
+ #rules table{font-size:14px}
+ #home .row{flex-wrap:wrap;gap:9px}
+}
