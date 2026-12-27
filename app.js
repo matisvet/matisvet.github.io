@@ -17,28 +17,36 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
-function updateLayout() {
-  $('#home').hidden=!detail.hidden && video.hidden
+function worksheet(angles) {
+  const box=$('#listy')
+  const prefix=angles?'U-':'P-'
+  box.querySelector('h2').textContent=angles?'Úhly':'Převody jednotek'
+  for(const a of box.querySelectorAll('nav a')) a.setAttribute('aria-current',String(a.hash===location.hash))
+  const [tasks,answers]=box.querySelectorAll('ol')
+  tasks.replaceChildren()
+  answers.replaceChildren()
+  box.querySelector('details').open=false
+  for(const card of cards.values()) if(card.id.startsWith(prefix)){
+    add(tasks,'li',card.question)
+    const li=add(answers,'li',card.result+' ')
+    add(li,'a','Postup').href='#'+card.id
+  }
 }
+$('#printSheet').onclick=()=>window.print()
 function render() {
   const id=location.hash.slice(1)
   const card=cards.get(id)
-  detail.hidden=!card
-  updateLayout()
-  message.textContent=id && !card ? 'Kartičku s tímto číslem tu nemáme.' : ''
-  const unitsOpen=id==='prevody'
-  document.querySelector('#uhly').hidden=id!=='uhly'
-  document.querySelector('#telesa').hidden=id!=='telesa'
-  const gameOpen=id==='hra'
-  const inMenu=gameOpen || unitsOpen || id==='uhly' || id==='telesa'
-  if (inMenu && !video.hidden) stop()
-  document.querySelector('#game').hidden=!gameOpen
-  document.querySelector('#units').hidden=!unitsOpen
-  if (inMenu) {
-    message.textContent=''
-    document.querySelector('#home').hidden=true
-    window.scrollTo(0,0)
+  if (!video.hidden) stop()
+  const sheet=id==='listy'||id==='listy-uhly'
+  const routes=new Map([['hra','home'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
+  const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
+  for(const section of document.querySelectorAll('main>section')){
+    section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
+  $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
+  message.textContent=''
+  if(sheet) worksheet(id==='listy-uhly')
+  window.scrollTo(0,0)
   if (!card) return
   detail.replaceChildren()
   const row=add(detail,'div','','row')
@@ -292,5 +300,5 @@ document.addEventListener('keydown', event => {
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !boardView.hidden) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='hra'
-  else if (location.hash === '#hra') location.hash=''
+  else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
