@@ -59,10 +59,9 @@ article strong{display:block;margin:4mm 0}
 .compact .hero{max-width:680px;margin:0 auto 16px;flex-direction:row;padding:12px;gap:14px;border-radius:20px}
 .compact .art{width:min(32%,145px)}
 .compact .copy{flex:1}
-.compact .copy>:not(#scan):not(#camera),.showing-detail h2,.showing-detail .card-list{display:none}
+.compact .copy>:not(#scan),.showing-detail h2,.showing-detail .card-list{display:none}
 .compact #scan{font-size:16px;padding:8px;gap:6px}
 .compact [role=alert]{max-width:680px;margin:0 auto 12px}
-#camera{width:100%;margin-top:10px;padding:9px;border:1px solid #827996;border-radius:10px;background:white;font-size:16px}
 .compact .copy{min-width:0}
 @media screen{
   body.scanning{--preview-height:clamp(136px,24svh,164px);padding-top:calc(var(--preview-height) + 20px)}
@@ -73,7 +72,6 @@ article strong{display:block;margin:4mm 0}
   @media(max-height:480px) and (min-width:540px){
     body.scanning{--preview-height:94px}
     .compact .copy{display:flex;align-items:center;gap:8px}
-    .compact #camera{margin:0;min-width:0}
   }
 }
 
@@ -99,7 +97,3 @@ body:has(#boardView:not([hidden])){overflow:hidden}
 #game a[href="#prevody"]{text-shadow:0 1px 2px #684800,0 0 1px #684800}
 #game a[href="#prevody"] svg{filter:drop-shadow(0 1px 1px #684800)}
 
-video.mirrored{transform:scaleX(-1)}
-#mirror{display:none;position:absolute;bottom:2px;right:2px;background:#26233ce6;color:white;width:38px;height:38px;padding:0;border:1px solid white;border-radius:50%}
-video:not([hidden])+#mirror{display:flex}
-#mirror[aria-pressed=true]{background:#5b34bc}

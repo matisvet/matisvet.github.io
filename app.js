@@ -60,8 +60,6 @@ function render() {
   add(detail,'a',angle ? '← Úhly' : '← Převody jednotek','primary').href=angle ? '#uhly' : '#prevody'
   window.scrollTo(0,0)
 }
-const mirror=$('#mirror')
-mirror.onclick=()=>mirror.setAttribute('aria-pressed',String(video.classList.toggle('mirrored')))
 
 // Native media playback on mobile. Unlock the same element on the scan gesture.
 const rate=24000
@@ -198,56 +196,19 @@ async function decoder() {
     return window.jsQR(ctx.getImageData(0,0,width,height).data,width,height)?.data
   }
 }
-const camera=$('#camera')
-const rear=/back|rear|environment|zadní/i
-const front=/front|user|přední|selfie|facetime/i
-
-async function listCameras(current) {
-  if (!navigator.mediaDevices?.enumerateDevices) return
-  const devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[])
-  if (current!==session) return
-  const selected=camera.value
-  camera.length=1
-  for (const device of devices.filter(d=>d.kind==='videoinput' && d.deviceId)) {
-    camera.add(new Option(device.label || 'Kamera '+camera.length,device.deviceId))
-  }
-  camera.value=selected
-  camera.hidden=camera.length<2
-}
-
 async function startCamera(current) {
-  const selected=camera.value
-  const request=video=>navigator.mediaDevices.getUserMedia({video})
-  let stream
-  try {
-    stream=await request(selected ? {deviceId:{exact:selected}} : {facingMode:{exact:'user'}})
-  } catch (error) {
-    if (current!==session) return
-    await listCameras(current)
-    throw error
-  }
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'user'}},audio:false})
   const release=()=>stream.getTracks().forEach(track=>track.stop())
   if (current!==session) return release()
   const track=stream.getVideoTracks()[0]
-  const settings=track.getSettings()
-  const wrongCamera=selected
-    ? settings.deviceId && settings.deviceId!==selected
-    : settings.facingMode==='environment' || rear.test(track.label)
-  if (wrongCamera) release()
-  else video.srcObject=stream
-  await listCameras(current)
-  if (current!==session) return release()
-  if (wrongCamera) throw new DOMException('Kamera','OverconstrainedError')
-  if (!selected && settings.facingMode!=='user' && !front.test(track.label)) {
-    message.textContent='Prohlížeč nepotvrdil orientaci kamery. Zkontroluj náhled.'
+  const facing=track.getSettings().facingMode
+  if (facing ? facing!=='user' : /back|rear|environment|zadní/i.test(track.label)) {
+    release()
+    throw new DOMException('Kamera','OverconstrainedError')
   }
   return stream
 }
 
-camera.onchange=()=>{
-  stop()
-  $('#scan').click()
-}
 $('#scan').onclick=async()=>{
   if (!video.hidden) return stop()
   enableSound()
@@ -280,7 +241,7 @@ $('#scan').onclick=async()=>{
   } catch (error) {
     if (current!==session) return
     message.textContent=['OverconstrainedError','NotFoundError'].includes(error.name)
-      ? 'Požadovaná kamera není dostupná. '+(camera.hidden?'Zadej číslo kartičky.':'Vyber kameru ze seznamu.')
+      ? 'Přední kamera není dostupná. Zadej celé číslo kartičky.'
       : video.srcObject ? 'Čtečka není dostupná. Zadej číslo kartičky.' :
       'Kamera není dostupná. Zkontroluj HTTPS a povolení kamery nebo zadej číslo.'
     stop()
