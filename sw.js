@@ -1,0 +1,28 @@
+const version='matikarty-v22'
+const fallback='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(version)
+  const index='karty/index.json'
+  const response=await fetch(index,{cache:'reload'})
+  const ids=await response.clone().json()
+  await cache.put(index,response)
+  await cache.addAll(['./','index.html','hraci-deska.svg?v=10','app.js?v=19','style.css?v=22','card.svg','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
+  await cache.add(new Request(fallback,{signal:AbortSignal.timeout?.(4000)})).catch(()=>{})
+  await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for (const key of await caches.keys()) if (key.startsWith('matikarty-') && key!==version) await caches.delete(key)
+  await self.clients.claim()
+})()))
+self.addEventListener('fetch',event=>{
+  const req=event.request
+  if (req.method!=='GET' || !(req.url.startsWith(self.registration.scope)||req.url===fallback)) return
+  event.respondWith((async()=>{
+    const cache=await caches.open(version)
+    const hit=await cache.match(req)
+    if (hit) return hit
+    const response=await fetch(req)
+    if (req.url===fallback && response.ok) await cache.put(req,response.clone())
+    return response
+  })())
+})

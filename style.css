@@ -1,0 +1,100 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#26233c;font:16px Arial,sans-serif}
+header,main{width:min(100% - 36px,990px);margin:auto}
+header,header a,button,form,.hero,.row{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{padding:30px 0}
+nav{display:flex;gap:10px}
+@media(max-width:540px){header{flex-direction:column;gap:14px}nav a,nav button{gap:5px}}
+a,button,input{color:inherit;text-decoration:none;font:inherit}
+header>a{font-size:25px;font-weight:900;letter-spacing:-1.3px;gap:10px}
+header img{border-radius:11px;transform:none}
+nav a,button{cursor:pointer;border:1.5px solid;border-radius:14px;padding:12px 17px;font-size:15px;font-weight:bold;background:transparent;gap:9px;justify-content:center}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:#e5dcff;border-radius:32px;overflow:hidden;padding:38px 6%;gap:5%;flex-direction:row-reverse}
+.art,.copy{width:47.5%}
+.art{background:radial-gradient(#c9b8ef 1px,transparent 1.5px) center/17px 17px;aspect-ratio:400/330;position:relative}
+.art img,video{position:absolute;width:100%;height:100%;object-fit:contain}
+video{transform:scaleX(-1);background:#26233c;border-radius:22px}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.055em;margin:0}
+p{line-height:1.5;font-size:18px;margin:12px 0 24px;color:#504965}
+.primary,form{width:100%;height:56px;border-radius:16px}
+.primary{background:#26233c;color:white;border:none;font-size:18px;gap:12px}
+.primary svg{color:#caff75;width:25px;height:25px}
+form{margin-top:12px;background:white;padding:5px 6px 5px 18px;height:52px}
+input{min-width:0;flex:1;border:none}
+form button{border:none;background:#eee8ff;width:41px;height:41px;font-size:24px}
+h2{margin:38px 0 18px;letter-spacing:-.8px}
+.card-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:35px}
+.tile,#detail{background:white;border:1px solid #dedde2;border-radius:21px;padding:21px}
+.tile{transition:transform .15s}
+.tile:hover,nav a:hover,button:hover{transform:translateY(-2px);box-shadow:0 3px #26233c}
+b{background:#dcf7ae;padding:6px 11px;font-size:14px;border-radius:9px}
+.tile:nth-child(3n+2) b{background:#ffe0c8}
+.tile:nth-child(3n) b{background:#d6eaff}
+small{color:#706d81;font-weight:bold}
+strong{font-size:26px;letter-spacing:-.8px}
+.tile .row:last-child{margin-top:25px}
+i{font:23px Arial}
+#detail{max-width:680px;margin:0 auto 30px;padding:5%}
+#detail h1{margin-top:28px}
+#detail a{display:inline-flex;margin-top:30px;padding:0 16px}
+code,output{display:block;padding:15px;background:#eee8ff;border-radius:12px;margin:10px 0 20px;font:bold 21px Arial}
+output{background:#dcf7ae}
+li{line-height:1.5}
+#paper,[hidden]{display:none}
+@media(max-width:740px){
+header{padding:21px 0}header>a{font-size:21px;gap:6px}header img{width:31px}nav a,header button{padding:9px;font-size:13px}
+.hero{flex-direction:column;padding:14px 20px 24px;text-align:center;border-radius:24px}
+.copy{width:100%}.art{width:min(100%,274px)}p{font-size:16px;margin:8px 0 17px}
+.card-list{grid-template-columns:1fr;gap:10px}.tile{padding:16px}.tile .row:last-child{margin-top:13px}h2{margin:24px 0 14px}
+}
+@media print{
+header,main{display:none}body{background:white}
+#paper{display:grid;grid-template-columns:1fr 1fr}
+article{break-inside:avoid;border:1px dashed gray;text-align:center;height:83mm;padding:6mm}
+article img{width:39mm;display:block;margin:auto}
+article strong{display:block;margin:4mm 0}
+}
+.compact .hero{max-width:680px;margin:0 auto 16px;flex-direction:row;padding:12px;gap:14px;border-radius:20px}
+.compact .art{width:min(32%,145px)}
+.compact .copy{flex:1}
+.compact .copy>:not(#scan):not(#camera),.showing-detail h2,.showing-detail .card-list{display:none}
+.compact #scan{font-size:16px;padding:8px;gap:6px}
+.compact [role=alert]{max-width:680px;margin:0 auto 12px}
+#camera{width:100%;margin-top:10px;padding:9px;border:1px solid #827996;border-radius:10px;background:white;font-size:16px}
+.compact .copy{min-width:0}
+@media screen{
+  body.scanning{--preview-height:clamp(136px,24svh,164px);padding-top:calc(var(--preview-height) + 20px)}
+  .scanning header{padding:10px 0 16px;max-width:680px}
+  .compact .hero{position:fixed;z-index:5;top:10px;left:0;right:0;width:calc(100% - 36px);height:var(--preview-height);box-shadow:0 3px 14px #26233c1a}
+  .compact .art{height:100%;aspect-ratio:auto}
+  .compact #scan{height:48px}
+  @media(max-height:480px) and (min-width:540px){
+    body.scanning{--preview-height:94px}
+    .compact .copy{display:flex;align-items:center;gap:8px}
+    .compact #camera{margin:0;min-width:0}
+  }
+}
+
+#boardView:not([hidden]){position:fixed;inset:0;z-index:9999;background:#15212b;display:grid;place-items:center;margin:0;padding:0}
+#boardView img{position:absolute;width:100%;height:100%;max-width:none;object-fit:contain;inset:0}
+#boardView button{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;background:#fff;color:#15212b;justify-content:center;padding:0;font:26px Arial;box-shadow:0 2px 12px #0003}
+@media(max-aspect-ratio: 11/10) and (min-aspect-ratio: 9/10){#boardView img{height:calc(100% - 56px);top:56px}}
+body:has(#boardView:not([hidden])){overflow:hidden}
+.categories{flex-wrap:wrap;margin:26px 0;justify-content:center}
+.categories a{display:flex;align-items:center}
+.showing-detail .categories{display:none}
+:is(#game,#units,#uhly,#telesa)>.row>a{font-size:20px;padding:12px}
+:is(#game,#units,#uhly,#telesa)>.row{margin:12px 0 22px}
+:is(#game,#units,#uhly,#telesa) h2{margin:0}
+
+.card-list .tile,#detail{min-width:0;overflow-wrap:anywhere}
+#game .categories a{border-color:transparent;color:white}
+#game a[href="#prevody"]{background:#E5B522}
+#game a[href="#uhly"]{background:#005B20}
+#game a[href="#telesa"]{background:#103F8C}
+#game .categories a{font-weight:800;font-size:16px;letter-spacing:.1px;-webkit-text-stroke:.25px currentColor}
+#game .categories svg{stroke-width:2.4}
+#game a[href="#prevody"]{text-shadow:0 1px 2px #684800,0 0 1px #684800}
+#game a[href="#prevody"] svg{filter:drop-shadow(0 1px 1px #684800)}
