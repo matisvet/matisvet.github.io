@@ -39,7 +39,7 @@ strong{font-size:26px;letter-spacing:-.8px}
 i{font:23px Arial}
 #detail{max-width:680px;margin:0 auto 30px;padding:5%}
 #detail h1{margin-top:28px}
-#detail a.primary{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:30px;padding:10px 12px;min-height:56px;height:auto;font-weight:700;line-height:1.25}
+
 code,output{display:block;padding:15px;background:#eee8ff;border-radius:12px;margin:10px 0 20px;font:bold 21px Arial}
 output{background:#dcf7ae}
 li{line-height:1.5}
@@ -347,7 +347,7 @@ header img{width:31px}
 .dark :is(form,#formulas input,#finder input,.playBox input){background:#19182a;border-color:#514b71;color:white}
 .dark input::placeholder{color:#bfbad2}
 .dark form button,.dark b{color:#252039}
-.dark #scan,.dark #detail a.primary,.dark #play button.primary,.dark #printSheet,.dark .study nav [aria-current=true],.dark #quiz .primary{background:#6944bd;box-shadow:none}
+.dark #scan,.dark #play button.primary,.dark #printSheet,.dark .study nav [aria-current=true],.dark #quiz .primary{background:#6944bd;box-shadow:none}
 .dark :is(code,.study .example,#hits a:hover,#hits a:focus-visible){background:#373151}
 .dark output{background:#234633;color:#c3ffd2}
 .dark :is(.back,.study details a,.study summary span,.dice){color:#c9b5ff}
@@ -485,8 +485,8 @@ body::before{mask-size:345px 216px;opacity:.085}
 .deckControls select{font:inherit;color:inherit;border:1px solid #9994aa;border-radius:12px;padding:12px;background:transparent}
 .dark :is(.deckControls) option{background:#232239}
 
-#detail .deckBack{display:block;text-align:center;padding:12px;margin:12px auto 0;color:#6245aa;font-weight:650}
-.dark #detail .deckBack{color:#d7caff}
+
+
 @media(max-width:740px){
 .deckControls select,.deckControls span{font-size:13px;padding:10px 6px}
 #units h2,#uhly h2{font-size:22px}
@@ -518,3 +518,9 @@ header #printBtn{font-size:12px;padding:8px}
 }
 
 @media screen{#detail h1{font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.28}#detail :is(h1,li,code,output){overflow-wrap:anywhere;white-space:normal}#detail code{line-height:1.55}}
+
+#detail .cardActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,16px);margin-top:24px}
+#detail .cardActions>*{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#6440b8;color:white;border:0;border-radius:16px;box-shadow:0 4px 0 #462887;min-height:60px;padding:12px 5px;font:inherit;font-weight:750;font-size:clamp(13px,3.8vw,17px);line-height:1.25;cursor:pointer}
+#detail .cardActions>*:hover{background:#5632a8}
+#detail .cardActions>*:active{transform:translateY(3px);box-shadow:0 1px 0 #462887}
+@media print{#detail .cardActions{display:none}}

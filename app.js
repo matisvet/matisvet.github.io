@@ -108,8 +108,9 @@ function render() {
   add(detail,'h2','Výsledek')
   add(detail,'output',card.result)
   }
-  add(detail,'a','Zpět do balíčku','deckBack').href=id.startsWith('P-')?'#prevody':'#uhly'
-  add(detail,'a','Zpět na domovskou stránku','primary').href='#'
+  const actions=add(detail,'div','','cardActions')
+  add(actions,'a','Na domovskou obrazovku').href='#'
+  add(actions,'button','SKENOVAT').onclick=openScanner
   window.scrollTo(0,0)
 }
 
@@ -198,7 +199,8 @@ function openCard(value, scanned=false) {
   }
   message.textContent=''
   if (scanned) { stop(); playChime().catch(()=>{}) }
-  if (scanned && !detail.hidden) location.replace('#'+id)
+  if (scanned && location.hash==='#'+id) window.scrollTo(0,0)
+  else if (scanned && !detail.hidden) location.replace('#'+id)
   else location.hash=id
   $('form').reset()
 }
@@ -247,7 +249,8 @@ function stop() {
 scanner.oncancel=e=>{e.preventDefault();stop()}
 $('#cancelScan').onclick=stop
 $('#flip').onclick=()=>startCamera(facing==='user'?'environment':'user')
-$('#scan').onclick=()=>{
+$('#scan').onclick=openScanner
+function openScanner(){
   enableSound()
   message.textContent=''
   scanner.showModal()
