@@ -67,7 +67,7 @@ function worksheet(angles) {
   tasks.replaceChildren()
   answers.replaceChildren()
   box.querySelector('details').open=false
-  for(const card of cards.values()) if(card.result && card.id.startsWith(prefix)){
+  for(const card of cards.values()) if(card.featured && card.id.startsWith(prefix)){
     add(tasks,'li',card.question)
     const li=add(answers,'li',card.result+' ')
     add(li,'a','Postup').href='#'+card.id
@@ -218,7 +218,7 @@ $('#printBtn').onclick=async()=>{
     return
   }
   for (const card of cards.values()) {
-    if(!card.steps)continue
+    if(!card.featured)continue
     const article=add(paper,'article','Matematický svět  •  '+card.title+'  #'+card.id)
     add(article,'strong',card.question)
     const img=add(article,'img','')
@@ -314,11 +314,12 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 try {
   const ids=JSON.parse(await read('karty/index.json'))
   const catalog=JSON.parse(await read('karty/catalog.json'))
-  for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]]})
+  const solutions=JSON.parse(await read('karty/solutions.json'))
+  for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]],...solutions[c.id]})
   for(const id of ids){
     const original=cards.get(id)
     const solution=parseCard(id,await read('karty/'+id+'.md'))
-    cards.set(id,{...original,...solution})
+    cards.set(id,{...original,...solution,featured:true})
   }
   galleries.units=gallery($('#units'),'P-')
   galleries.uhly=gallery($('#uhly'),'U-')
@@ -458,8 +459,8 @@ function showHits(){
   hit('Úhly','uhly','Kartičky')
   hit('Převody jednotek','prevody','Kartičky')
   for(const card of cards.values()){
-    if(raw===card.id||(!/\d/.test(raw)&&fold((card.steps?card.title:'')+' '+card.question).includes(term))){
-      hit(card.id+' · '+(card.steps?card.title:card.question),card.id,'Kartička',card.question)
+    if(raw===card.id||(!/\d/.test(raw)&&fold((card.featured?card.title:'')+' '+card.question).includes(term))){
+      hit(card.id+' · '+(card.featured?card.title:card.question),card.id,'Kartička',card.question)
     }
   }
   const filter=$('#formulas input')
