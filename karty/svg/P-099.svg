@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="65mm" height="100mm" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMid meet">
+  <title>Převody jednotek – přední strana</title>
+  <desc>Čistě vektorová karta. Nadpis, obtížnost a sériové číslo jsou editovatelné SVG texty. Grafické prvky jsou vektorové tvary bez rastrových obrázků.</desc>
+  <defs>
+    <linearGradient id="blue-main" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#E5B522" />
+      <stop offset="1" stop-color="#E5B522" />
+    </linearGradient>
+    <linearGradient id="blue-wave" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#E5B522" />
+      <stop offset="1" stop-color="#E5B522" />
+    </linearGradient>
+    <linearGradient id="light-wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1A8" />
+      <stop offset="1" stop-color="#FFE477" />
+    </linearGradient>
+    <style>
+      .white-label { font-family: Montserrat, sans-serif; font-weight: 750; fill: #ffffff; text-anchor: middle; }
+      .card-text { font-family: Montserrat, sans-serif; fill: #102d4b; }
+    </style>
+  </defs>
+  <g id="fixed-template" inkscape:groupmode="layer" inkscape:label="1 – Pevná vektorová předloha" data-locked="true">
+    <rect id="page-background" x="0" y="0" width="1024" height="1536" fill="#ffffff" />
+    <rect id="outer-frame" x="24.5" y="31" width="975" height="1474" rx="100" fill="#ffffff" stroke="none" />
+    <path id="upper-blue-field" transform="translate(-10 -7)" d="M134.5 38 H909.5 A100 100 0 0 1 1009.5 138 V278 C998 256 980 249 952 249 H92 C64 249 46 256 34.5 278 V138 A100 100 0 0 1 134.5 38 Z" fill="url(#blue-main)" />
+    <g id="corner-waves" inkscape:label="Jemné vlnovky" fill="none" stroke="#FFEB90" stroke-width="2.6" aria-hidden="true">
+      <path d="M25 500 C82 403 190 459 252 350
+               M25 532 C94 407 222 475 296 350
+               M25 570 C99 411 258 496 341 350
+               M25 615 C104 414 291 518 386 350
+               M25 668 C107 417 324 542 430 350
+               M25 730 C109 420 358 567 474 350"/>
+      <path d="M495 1410 C590 1000 884 1255 999 874
+               M555 1380 C651 1040 896 1254 999 941
+               M615 1350 C705 1080 909 1250 999 998
+               M675 1310 C754 1110 919 1247 999 1048
+               M735 1280 C800 1140 932 1244 999 1091
+               M795 1260 C843 1168 946 1240 999 1128"/>
+    </g>
+    <path id="difficulty-blue-field" transform="translate(-10 -7)" d="M91 257 H953 A58 58 0 0 1 1011 315 A48 48 0 0 1 963 363 H81 A48 48 0 0 1 33 315 A58 58 0 0 1 91 257 Z" fill="url(#blue-main)" />
+    <path id="header-separator" transform="translate(-10 -7)" d="M34 279 C47 257 66 250 94 250 H950 C978 250 997 257 1010 279" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+    <g id="measurement-icons" transform="translate(-4 -8) scale(3.2)"><g stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(23 55) rotate(-40)"><rect width="52" height="19" rx="3"/><path d="M7 1v6 M14 1v4 M21 1v6 M28 1v4 M35 1v6 M42 1v4"/></g>
+<g transform="translate(24 0)"><path d="M254 22V62 M234 32H274 M246 67Q246 62 254 62T262 67Z M229 50L237 32 245 50Z M229 50A8 7.5 0 0 0 245 50 M263 50L271 32 279 50Z M263 50A8 7.5 0 0 0 279 50"/>
+<circle cx="254" cy="32" r="2.6" fill="#E5B522"/>
+</g></g></g>
+    <g id="bottom-wave" inkscape:label="Spodní modrá vlna">
+      <path id="light-blue-wave" transform="translate(-10 45)" d="M33 1282 C43.667 1289.667 54.667 1298 65 1305 C75.333 1312 85 1318 95 1324 C105 1330 115 1335.667 125 1341 C135 1346.333 145 1351.5 155 1356 C165 1360.5 175 1364.167 185 1368 C195 1371.833 205 1375.833 215 1379 C225 1382.167 235 1384.667 245 1387 C255 1389.333 265 1391.333 275 1393 C285 1394.667 295 1396.167 305 1397 C315 1397.833 325 1398 335 1398 C345 1398 355 1397.833 365 1397 C375 1396.167 385 1394.667 395 1393 C405 1391.333 415 1389.5 425 1387 C435 1384.5 445 1381.5 455 1378 C465 1374.5 475 1370.333 485 1366 C495 1361.667 505 1357 515 1352 C525 1347 535 1341.833 545 1336 C555 1330.167 565 1323.333 575 1317 C585 1310.667 595 1304.5 605 1298 C615 1291.5 625 1284.333 635 1278 C645 1271.667 655 1265.833 665 1260 C675 1254.167 685 1248.333 695 1243 C705 1237.667 715 1232.667 725 1228 C735 1223.333 745 1219 755 1215 C765 1211 775 1207.167 785 1204 C795 1200.833 805 1198.333 815 1196 C825 1193.667 835 1191.5 845 1190 C855 1188.5 865 1187.667 875 1187 C885 1186.333 895 1185.667 905 1186 C915 1186.333 925 1187.333 935 1189 C945 1190.667 955 1193.167 965 1196 C975 1198.833 987.333 1203.667 995 1206 C1002.667 1208.333 1005.667 1208.667 1011 1210 L1011 1242 C1005.667 1240.333 1002.667 1239.5 995 1237 C987.333 1234.5 975 1229.667 965 1227 C955 1224.333 945 1222.5 935 1221 C925 1219.5 915 1218.333 905 1218 C895 1217.667 885 1218.333 875 1219 C865 1219.667 855 1220.667 845 1222 C835 1223.333 825 1224.833 815 1227 C805 1229.167 795 1232.167 785 1235 C775 1237.833 765 1240.5 755 1244 C745 1247.5 735 1251.833 725 1256 C715 1260.167 705 1264.333 695 1269 C685 1273.667 675 1278.667 665 1284 C655 1289.333 645 1295.333 635 1301 C625 1306.667 615 1312.333 605 1318 C595 1323.667 585 1329.333 575 1335 C565 1340.667 555 1346.667 545 1352 C535 1357.333 525 1362.333 515 1367 C505 1371.667 495 1376.167 485 1380 C475 1383.833 465 1386.833 455 1390 C445 1393.167 435 1396.5 425 1399 C415 1401.5 405 1403.333 395 1405 C385 1406.667 375 1408 365 1409 C355 1410 345 1410.5 335 1411 C325 1411.5 315 1412.167 305 1412 C295 1411.833 285 1410.667 275 1410 C265 1409.333 255 1409.167 245 1408 C235 1406.833 225 1404.833 215 1403 C205 1401.167 195 1399.333 185 1397 C175 1394.667 165 1392 155 1389 C145 1386 135 1382.833 125 1379 C115 1375.167 105 1370.667 95 1366 C85 1361.333 75.333 1356.333 65 1351 C54.667 1345.667 43.667 1339.667 33 1334 Z" fill="url(#light-wave)" />
+      <path id="dark-blue-wave" transform="translate(-10 45)" d="M33 1346 C43.667 1351.667 54.667 1357.667 65 1363 C75.333 1368.333 85 1373.333 95 1378 C105 1382.667 115 1387.167 125 1391 C135 1394.833 145 1398 155 1401 C165 1404 175 1406.667 185 1409 C195 1411.333 205 1413.167 215 1415 C225 1416.833 235 1418.833 245 1420 C255 1421.167 265 1421.333 275 1422 C285 1422.667 295 1423.833 305 1424 C315 1424.167 325 1423.5 335 1423 C345 1422.5 355 1422 365 1421 C375 1420 385 1418.667 395 1417 C405 1415.333 415 1413.5 425 1411 C435 1408.5 445 1405.167 455 1402 C465 1398.833 475 1395.833 485 1392 C495 1388.167 505 1383.667 515 1379 C525 1374.333 535 1369.333 545 1364 C555 1358.667 565 1352.667 575 1347 C585 1341.333 595 1335.667 605 1330 C615 1324.333 625 1318.667 635 1313 C645 1307.333 655 1301.333 665 1296 C675 1290.667 685 1285.667 695 1281 C705 1276.333 715 1272.167 725 1268 C735 1263.833 745 1259.5 755 1256 C765 1252.5 775 1249.833 785 1247 C795 1244.167 805 1241.167 815 1239 C825 1236.833 835 1235.333 845 1234 C855 1232.667 865 1231.667 875 1231 C885 1230.333 895 1229.667 905 1230 C915 1230.333 925 1231.5 935 1233 C945 1234.5 955 1236.333 965 1239 C975 1241.667 987.333 1246.5 995 1249 C1002.667 1251.5 1005.667 1252.333 1011 1254 L1009.5 1360 A100 100 0 0 1 909.5 1460 H134.5 A100 100 0 0 1 34.5 1360 Z" fill="url(#blue-wave)" />
+      <rect id="inner-white-gap" x="32.5" y="39" width="959" height="1458" rx="92" fill="none" stroke="#ffffff" stroke-width="16.5"/>
+  <rect id="outer-outline" x="24.5" y="31" width="975" height="1474" rx="100" fill="none" stroke="black" stroke-width="8.5" />
+    </g>
+  </g>
+  <g id="card-title" transform="translate(-10 -7)" inkscape:groupmode="layer" inkscape:label="2 – Nadpis (editovatelný text)">
+    <text id="title-line-1" class="white-label" x="522" y="100" dominant-baseline="central" font-size="62">PŘEVODY</text>
+    <text id="title-line-2" class="white-label" x="522" y="188" dominant-baseline="central" font-size="62">JEDNOTEK</text>
+  </g>
+  <g id="difficulty" transform="translate(-10 -7)" inkscape:groupmode="layer" inkscape:label="3 – Obtížnost">
+    <text id="difficulty-label" class="white-label" x="522" y="310" dominant-baseline="central" font-size="64">LEHKÁ</text>
+  </g>
+  <g id="content-group" inkscape:groupmode="layer" inkscape:label="4 – Zadání">
+    <text id="question-field" class="card-text" x="512" text-anchor="middle" style="font-size:66.69px;font-weight:700;line-height:1.25"><tspan x="512" y="765.6252">Vzorek váží 0,36 g.</tspan><tspan x="512" y="848.9877">Kolik je to miligramů?</tspan></text>
+  </g>
+  <g id="serial" transform="translate(-10 45)" inkscape:groupmode="layer" inkscape:label="5 – Sériové číslo">
+    <text id="serial-number" class="white-label" x="839" y="1355" dominant-baseline="central" font-size="80" text-anchor="middle">P-099</text>
+  </g>
+</svg>

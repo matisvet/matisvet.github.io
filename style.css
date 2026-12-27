@@ -478,3 +478,28 @@ body::before{mask-size:345px 216px;opacity:.085}
  #rules table{font-size:14px}
  #home .row{flex-wrap:wrap;gap:9px}
 }
+
+.deckControls,.pageControls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0}
+.pageControls{justify-content:center;margin:26px 0 42px}
+.deckControls select,.pageControls select{font:inherit;color:inherit;border:1px solid #9994aa;border-radius:12px;padding:12px;background:transparent}
+.dark :is(.deckControls,.pageControls) option{background:#232239}
+.pageControls button:disabled{opacity:.4;pointer-events:none}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gallery a{align-self:start;position:relative;display:block;border-radius:10%;transition:transform .15s}
+.gallery img,.front{display:block;width:100%;aspect-ratio:65/100;object-fit:contain;filter:drop-shadow(0 5px 5px #22135214)}
+.gallery a:hover{transform:translateY(-3px)}
+.gallery a span{display:block;width:fit-content;margin:6px auto 0;white-space:nowrap;font-size:12px;background:#eeeaff;color:#382967;font-weight:700;padding:4px 8px;border-radius:15px}
+.front{max-width:320px;margin:16px auto}
+#detail .deckBack{display:block;text-align:center;padding:12px;margin:12px auto 0;color:#6245aa;font-weight:650}
+.dark #detail .deckBack{color:#d7caff}
+@media(max-width:740px){
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gallery a span{font-size:10px;padding:2px 6px}
+.pageControls button,.pageControls select,.deckControls select,.deckControls span{font-size:13px;padding:10px 6px}
+#units h2,#uhly h2{font-size:22px}
+header #printBtn{font-size:12px;padding:8px}
+}
+@media print{
+#paper.frontPrint{display:block;font-size:0}
+#paper.frontPrint img{display:inline-block;width:65mm;height:100mm;break-inside:avoid}
+}

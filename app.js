@@ -6,6 +6,53 @@ const message = $('[role=alert]')
 const video = $('video')
 const detail = $('#detail')
 const cards = new Map()
+const galleries={}
+const deckNames={'P':'Převody jednotek','U':'Úhly'}
+function gallery(box,prefix){
+  const grid=box.querySelector('.card-list')
+  grid.className='gallery'
+  const controls=document.createElement('div')
+  controls.className='deckControls'
+  grid.before(controls)
+  const filter=add(controls,'select','')
+  filter.setAttribute('aria-label','Obtížnost')
+  for(const label of ['Všechny obtížnosti','Lehká','Střední','Těžká'])filter.add(new Option(label,label.toUpperCase()))
+  const count=add(controls,'span','')
+  const pager=add(box,'div','','pageControls')
+  const prev=add(pager,'button','Předchozí')
+  const pages=add(pager,'select','')
+  pages.setAttribute('aria-label','Stránka kartiček')
+  const next=add(pager,'button','Další')
+  let page=0,visible=[]
+  function show(){
+    const items=[...cards.values()].filter(c=>c.id.startsWith(prefix)&&(!filter.selectedIndex||c.level===filter.value))
+    const total=Math.ceil(items.length/12)
+    page=Math.min(Math.max(0,page),total-1)
+    visible=items.slice(page*12,page*12+12)
+    count.textContent=(page*12+1)+'–'+(page*12+visible.length)+' z '+items.length
+    pages.replaceChildren()
+    for(let i=0;i<total;i++)pages.add(new Option((i+1)+' / '+total,i))
+    pages.selectedIndex=page
+    prev.disabled=!page
+    next.disabled=page===total-1
+    grid.replaceChildren()
+    for(const c of visible){
+      const link=add(grid,'a','')
+      link.href='#'+c.id
+      const img=add(link,'img','')
+      img.loading='lazy'
+      img.src='karty/svg/'+c.id+'.svg'
+      img.alt=c.id+' · '+c.level+' · '+c.question
+      if(c.steps)add(link,'span','S postupem')
+    }
+  }
+  function change(n){page=n;show();box.scrollIntoView()}
+  filter.onchange=()=>change(0)
+  pages.onchange=()=>change(pages.selectedIndex)
+  prev.onclick=()=>change(page-1)
+  next.onclick=()=>change(page+1)
+  return {show,items:()=>visible}
+}
 const fallback = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
 function add(parent,tag,text,cls='') {
   const node=document.createElement(tag)
@@ -28,7 +75,7 @@ function worksheet(angles) {
   tasks.replaceChildren()
   answers.replaceChildren()
   box.querySelector('details').open=false
-  for(const card of cards.values()) if(card.id.startsWith(prefix)){
+  for(const card of cards.values()) if(card.result && card.id.startsWith(prefix)){
     add(tasks,'li',card.question)
     const li=add(answers,'li',card.result+' ')
     add(li,'a','Postup').href='#'+card.id
@@ -46,16 +93,22 @@ function render() {
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
   $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
+  $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk stránky':'Tisk 12 kartiček s postupem'
   message.textContent=''
   enter(id,cards)
   if(id==="testy")tests(cards)
   if(sheet) worksheet(id==='listy-uhly')
   window.scrollTo(0,0)
-  if (!card) return
+  if(page==='units'||page==='uhly')galleries[page].show()
+  if (!card) { detail.replaceChildren();return }
   detail.replaceChildren()
   const row=add(detail,'div','','row')
   add(row,'b',card.title)
   add(row,'small','#'+id)
+  const front=add(detail,'img','','front')
+  front.src='karty/svg/'+id+'.svg'
+  front.alt=card.question
+  if(card.steps){
   add(detail,'h1',card.question)
   add(detail,'h2','Postup řešení')
   const list=add(detail,'ol','')
@@ -65,6 +118,8 @@ function render() {
   }
   add(detail,'h2','Výsledek')
   add(detail,'output',card.result)
+  }
+  add(detail,'a','Zpět do balíčku','deckBack').href=id.startsWith('P-')?'#prevody':'#uhly'
   add(detail,'a','Zpět na domovskou stránku','primary').href='#'
   window.scrollTo(0,0)
 }
@@ -161,7 +216,20 @@ $('form').onsubmit=e=>{
 $('#printBtn').onclick=async()=>{
   const paper=$('#paper')
   paper.replaceChildren()
+  const key=location.hash.slice(1)
+  const selected=cards.has(key)?[cards.get(key)]:galleries[key==='prevody'?'units':key]?.items()
+  paper.classList.toggle('frontPrint',!!selected)
+  if(selected){
+    for(const c of selected){
+      const img=add(paper,'img','')
+      img.src='karty/svg/'+c.id+'.svg'
+    }
+    await Promise.all([...paper.children].map(img=>img.decode()))
+    window.print()
+    return
+  }
   for (const card of cards.values()) {
+    if(!card.steps)continue
     const article=add(paper,'article','Matematický svět  •  '+card.title+'  #'+card.id)
     add(article,'strong',card.question)
     const img=add(article,'img','')
@@ -256,17 +324,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()})
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error)
 try {
   const ids=JSON.parse(await read('karty/index.json'))
-  for (const card of await Promise.all(ids.map(async id=>parseCard(id,await read('karty/'+id+'.md'))))) {
-    cards.set(card.id,card)
-    const tile=add($(card.id.startsWith('U-') ? '#anglesList' : '#list'),'a','','tile')
-    tile.href='#'+card.id
-    const row=add(tile,'div','','row')
-    add(row,'b',card.title)
-    add(row,'small','#'+card.id)
-    const bottom=add(tile,'div','','row')
-    add(bottom,'strong',card.question)
-    add(bottom,'i','↗')
+  const catalog=JSON.parse(await read('karty/catalog.json'))
+  for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]]})
+  for(const id of ids){
+    const original=cards.get(id)
+    const solution=parseCard(id,await read('karty/'+id+'.md'))
+    cards.set(id,{...original,...solution})
   }
+  galleries.units=gallery($('#units'),'P-')
+  galleries.uhly=gallery($('#uhly'),'U-')
   for(const [index,slot] of document.querySelectorAll('#game .categories small').entries()){
     const n=[...cards.keys()].filter(id=>id.startsWith(['P-','U-','G-'][index])).length
     slot.textContent=n===0?'Připravujeme':n+' '+(n===1?'kartička':n<5?'kartičky':'kartiček')
@@ -403,8 +469,8 @@ function showHits(){
   hit('Úhly','uhly','Kartičky')
   hit('Převody jednotek','prevody','Kartičky')
   for(const card of cards.values()){
-    if(raw===card.id||(!/\d/.test(raw)&&fold(card.title+' '+card.question).includes(term))){
-      hit(card.id+' · '+card.title,card.id,'Kartička',card.question)
+    if(raw===card.id||(!/\d/.test(raw)&&fold((card.steps?card.title:'')+' '+card.question).includes(term))){
+      hit(card.id+' · '+(card.steps?card.title:card.question),card.id,'Kartička',card.question)
     }
   }
   const filter=$('#formulas input')
