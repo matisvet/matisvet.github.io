@@ -106,7 +106,7 @@ try {
 <div class="copy">
 <h1>Načti kartičku</h1>
 <p>Naskenuj QR kód nebo otevři zadání podle čísla. U každé kartičky najdeš postup krok za krokem i výsledek.</p>
-<button class="primary" id="scan"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg><span>Spustit skener</span></button>
+<button class="primary" id="scan" disabled><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg><span>Spustit skener</span></button>
 <label for="number">Nebo zadej číslo kartičky</label><form><input id="number" required pattern="[PUG]-[0-9]{3}" title="Zadej celé číslo kartičky, například U-001 nebo P-001." autocapitalize="characters" placeholder="Např. U-001 nebo P-001" aria-label="Číslo kartičky"><button aria-label="Otevřít řešení">→</button></form>
 </div></div>
 <p role="alert"></p>
@@ -152,5 +152,5 @@ try {
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=43" type="module"></script>
+<script src="app.js?v=44" type="module"></script>
 </html>

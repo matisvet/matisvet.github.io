@@ -186,9 +186,13 @@ codeInput.oninvalid = () => {
 }
 codeInput.oninput = () => { message.textContent='' }
 function openCard(value, scanned=false) {
-  const id=scanned ? value.trim().split('#').pop() : value
+  let id=value
+  if (scanned) {
+    try { id=decodeURIComponent(value.trim()).split('#').pop().trim().toUpperCase() }
+    catch { id='' }
+  }
   if (!cards.has(id)) {
-    if (scanned) { scanStatus.textContent='Neznámý QR kód. Zkus jinou kartičku.'; return }
+    if (scanned) { scanStatus.textContent=/^[PUG]-[0-9]{3}$/.test(id) ? 'Kartička '+id+' není v načtené sadě.' : 'QR kód neobsahuje celé číslo kartičky, například U-007.'; return }
     message.textContent='Neznámá kartička. Zkontroluj její číslo.'
     return
   }
@@ -313,8 +317,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()})
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error)
 try {
   const ids=JSON.parse(await read('karty/index.json'))
-  const catalog=JSON.parse(await read('karty/catalog.json'))
-  const solutions=JSON.parse(await read('karty/solutions.json'))
+  const catalog=JSON.parse(await read('karty/catalog.json?v=44'))
+  const solutions=JSON.parse(await read('karty/solutions.json?v=44'))
   for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]],...solutions[c.id]})
   for(const id of ids){
     const original=cards.get(id)
@@ -327,6 +331,7 @@ try {
     const n=[...cards.keys()].filter(id=>id.startsWith(['P-','U-','G-'][index])).length
     slot.textContent=n===0?'Připravujeme':n+' '+(n===1?'kartička':n<5?'kartičky':'kartiček')
   }
+  $('#scan').disabled=false
   window.addEventListener('hashchange',render)
   render()
 } catch(error) {
