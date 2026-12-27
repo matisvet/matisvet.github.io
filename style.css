@@ -90,3 +90,56 @@ body:has(#boardView:not([hidden])){overflow:hidden}
 #game a[href="#prevody"]{text-shadow:0 1px 2px #684800,0 0 1px #684800}
 #game a[href="#prevody"] svg{filter:drop-shadow(0 1px 1px #684800)}
 
+
+@font-face{font-family:Montserrat;src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@media screen{
+body{font-family:Montserrat,Arial,sans-serif;background:#f8f8fc;color:#201c39}
+header,main{width:min(100% - 40px,1060px)}
+header{padding:32px 0}
+header>a{font-weight:800;letter-spacing:-1px}
+header img{box-shadow:0 2px 9px #24134814;width:44px}
+header nav>*{display:flex;align-items:center;background:white;border-color:#e1dfec;font-size:14px}
+.hero{background:radial-gradient(ellipse at 78% 45%,#f8f4ff 0,transparent 46%),linear-gradient(115deg,#ece6ff,#d6c6ff);padding:56px 6%;border-radius:34px;gap:4%}
+.copy{width:47%}
+.copy h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1.12}
+.copy p{font-size:17px;font-weight:500;max-width:39ch}
+.copy label{display:block;font-size:14px;font-weight:650;margin-top:24px}
+.copy form{margin-top:8px;border:1px solid #d5caed}
+.copy form:focus-within{box-shadow:0 0 0 3px #8e74df}
+input{outline:none;background:transparent;font-size:16px}
+form button{font-family:Arial;border-radius:12px}
+#scan{background:#302457;font-weight:700;box-shadow:0 5px 0 #c4b5e9}
+.art{width:49%;aspect-ratio:1.25;background:radial-gradient(#9b80d665 1px,transparent 1.5px) center/18px 18px}
+.art img{width:42%;height:auto;left:29%;top:9%;filter:drop-shadow(0 10px 7px #20123f35);transform-origin:50% 90%}
+.art .gold{transform:translateX(-30%) rotate(-24deg)}
+.art .blue{transform:translateX(30%) rotate(24deg)}
+.art .green{transform:translateY(-3%) rotate(-4deg)}
+.art span{position:absolute;font:bold 44px Arial;color:#8363c9;transform:rotate(12deg)}
+.art .plus{left:10%;top:0}
+.art .times{bottom:0;right:9%;color:#6744ae}
+.art .pi{right:7%;top:-2%;font-family:Georgia}
+#home .categories{margin:20px 0 40px}
+#home .categories a{display:flex;width:100%;background:white;border:1px solid #e6e2f1;justify-content:flex-start;padding:21px 3%;gap:16px;border-radius:22px;font-size:19px;letter-spacing:-.4px}
+#home .categories svg:first-child{width:52px;height:52px;background:#eee7ff;color:#6044a4;padding:12px;border-radius:15px;flex:none}
+#home .categories small{display:block;font-weight:500;font-size:14px;margin-top:4px;letter-spacing:0}
+#home .categories svg:last-child{margin-left:auto;flex:none}
+.tile,nav a,button{transition:box-shadow .16s,transform .16s}
+.tile:hover,nav a:hover,button:hover{box-shadow:0 6px 16px #28174a18}
+@media(max-width:740px){
+header,main{width:calc(100% - 28px)}
+header{padding:18px 0;gap:12px;flex-direction:column}
+header img{width:36px}
+header nav>*{font-size:13px;padding:9px 12px}
+.hero{padding:14px 20px 23px;gap:10px;border-radius:25px}
+.art{width:min(63%,213px)}
+.art span{font-size:24px}
+.copy{width:100%}
+.copy p{font-size:15px;margin:9px auto 17px}
+.copy label{margin-top:19px;font-size:13px}
+#home .categories{margin:14px 0 26px}
+#home .categories a{padding:16px 14px;gap:10px;font-size:17px}
+#home .categories small{font-size:12px}
+#home .categories svg:first-child{width:42px;height:42px;padding:9px}
+}
+}

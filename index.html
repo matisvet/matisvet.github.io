@@ -2,27 +2,30 @@
 <html lang="cs">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#f8f8fc">
 <title>Matematický svět</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=29">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav></header>
 <main>
 <section id="home">
 <div class="hero">
-<div class="art"><img src="card.svg" alt=""></div>
+<div class="art" aria-hidden="true">
+<img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt="">
+<span class="plus">+</span><span class="times">×</span><span class="pi">π</span>
+</div>
 <div class="copy">
 <h1>Načti kartičku</h1>
 <p>Naskenuj QR kód a prohlédni si řešení příkladu krok za krokem.</p>
 <button class="primary" id="scan"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg><span>Spustit skener</span></button>
-<form><input required pattern="[PUG]-[0-9]{3}" title="Zadej celé číslo kartičky, například U-001 nebo P-001." autocapitalize="characters" placeholder="Např. U-001 nebo P-001" aria-label="Číslo kartičky"><button aria-label="Otevřít řešení">→</button></form>
+<label for="number">Nebo zadej číslo kartičky</label><form><input id="number" required pattern="[PUG]-[0-9]{3}" title="Zadej celé číslo kartičky, například U-001 nebo P-001." autocapitalize="characters" placeholder="Např. U-001 nebo P-001" aria-label="Číslo kartičky"><button aria-label="Otevřít řešení">→</button></form>
 </div></div>
 <p role="alert"></p>
-<nav class="categories"><a href="#hra"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M7 7h.1M12 12h.1M17 17h.1"/></svg>Desková hra</a></nav>
+<nav class="categories"><a href="#hra"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M7 7h.1M12 12h.1M17 17h.1"/></svg><span>Desková hra<small>Procházet kartičky podle kategorií</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></nav>
 </section>
 <section id="game" hidden>
 <div class="row"><h2>Desková hra</h2><a href="#" aria-label="Zavřít deskovou hru">✕</a></div>
@@ -43,7 +46,7 @@
 <div id="list" class="card-list"></div>
 </section>
 <section id="detail" hidden></section>
-<small style="display:block;text-align:center;margin:15px">Matematický svět</small>
+
 </main>
 <dialog id="scanner" aria-label="Skener QR kódů">
   <div class="live"><video hidden muted playsinline></video><span id="scanStatus" role="status"></span></div>
