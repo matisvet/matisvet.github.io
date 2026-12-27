@@ -235,27 +235,27 @@ function render() {
   add(row,'small','#'+id)
   add(detail,'h1',card.question)
   if(id==='P-004'){
-    const toggle=add(detail,'button','▶  Přehrát vysvětlení na tabuli · 44 s','lessonToggle')
+    const toggle=add(detail,'button','▶  Přehrát vysvětlení na tabuli · 38 s','lessonToggle')
     const film=add(detail,'video','','lessonFilm')
     film.id='lessonFilm'
     film.controls=true
     film.playsInline=true
     film.preload='none'
-    film.poster='P-004-poster.jpg'
-    film.src='P-004.mp4'
+    film.poster='P-004-poster.jpg?v=49'
+    film.src='P-004.mp4?v=49'
     film.hidden=true
     film.setAttribute('aria-label','Jak převést 85 centimetrů na milimetry')
     const track=add(film,'track','')
     track.kind='captions'
     track.srclang='cs'
     track.label='Čeština'
-    track.src='P-004.vtt'
+    track.src='P-004.vtt?v=49'
     toggle.setAttribute('aria-controls',film.id)
     toggle.setAttribute('aria-expanded','false')
     toggle.onclick=()=>{
       film.hidden=!film.hidden
       toggle.setAttribute('aria-expanded',String(!film.hidden))
-      toggle.textContent=film.hidden?'▶  Přehrát vysvětlení na tabuli · 44 s':'Skrýt video'
+      toggle.textContent=film.hidden?'▶  Přehrát vysvětlení na tabuli · 38 s':'Skrýt video'
       if(film.hidden)film.pause()
       else {
         film.play().catch(()=>{})
