@@ -17,27 +17,20 @@ function gallery(box,prefix){
   filter.setAttribute('aria-label','Obtížnost')
   for(const label of ['Všechny obtížnosti','Lehká','Střední','Těžká'])filter.add(new Option(label,label.toUpperCase()))
   const count=add(controls,'span','')
-  const pager=add(box,'div','','pageControls')
-  const prev=add(pager,'button','Předchozí')
-  const pages=add(pager,'select','')
-  pages.setAttribute('aria-label','Stránka kartiček')
-  const next=add(pager,'button','Další')
-  let page=0,visible=[]
+  let visible=[],lastTile=null
   function show(){
-    const items=[...cards.values()].filter(c=>c.id.startsWith(prefix)&&(!filter.selectedIndex||c.level===filter.value))
-    const total=Math.ceil(items.length/12)
-    page=Math.min(Math.max(0,page),total-1)
-    visible=items.slice(page*12,page*12+12)
-    count.textContent=(page*12+1)+'–'+(page*12+visible.length)+' z '+items.length
-    pages.replaceChildren()
-    for(let i=0;i<total;i++)pages.add(new Option((i+1)+' / '+total,i))
-    pages.selectedIndex=page
-    prev.disabled=!page
-    next.disabled=page===total-1
+    if(visible.length){
+      if(lastTile)lastTile.scrollIntoView({block:'center'})
+      lastTile=null
+      return
+    }
+    visible=[...cards.values()].filter(c=>c.id.startsWith(prefix)&&(!filter.selectedIndex||c.level===filter.value))
+    count.textContent=visible.length+' kartiček'
     grid.replaceChildren()
     for(const c of visible){
       const tile=add(grid,'a','','tile')
       tile.href='#'+c.id
+      tile.onclick=()=>{lastTile=tile}
       const row=add(tile,'div','','row')
       add(row,'b',c.steps?c.title:c.level)
       add(row,'small','#'+c.id)
@@ -46,11 +39,7 @@ function gallery(box,prefix){
       add(bottom,'i','↗')
     }
   }
-  function change(n){page=n;show();box.scrollIntoView()}
-  filter.onchange=()=>change(0)
-  pages.onchange=()=>change(pages.selectedIndex)
-  prev.onclick=()=>change(page-1)
-  next.onclick=()=>change(page+1)
+  filter.onchange=()=>{visible=[];lastTile=null;show()}
   return {show,items:()=>visible}
 }
 const fallback = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
@@ -93,7 +82,7 @@ function render() {
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
   $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
-  $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk stránky':'Tisk 12 kartiček s postupem'
+  $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
   message.textContent=''
   enter(id,cards)
   if(id==="testy")tests(cards)

@@ -47,7 +47,7 @@ li{line-height:1.5}
 header{padding:21px 0}header>a{font-size:21px;gap:6px}header img{width:31px}nav a,header button{padding:9px;font-size:13px}
 .hero{flex-direction:column;padding:14px 20px 24px;text-align:center;border-radius:24px}
 .copy{width:100%}.art{width:min(100%,274px)}p{font-size:16px;margin:8px 0 17px}
-.card-list{grid-template-columns:1fr;gap:10px}.tile{padding:16px}.tile .row:last-child{margin-top:13px}h2{margin:24px 0 14px}
+.card-list{gap:8px}.tile{padding:16px}.tile .row:last-child{margin-top:13px}h2{margin:24px 0 14px}
 }
 @media print{
 header,main{display:none}body{background:white}
@@ -479,19 +479,39 @@ body::before{mask-size:345px 216px;opacity:.085}
  #home .row{flex-wrap:wrap;gap:9px}
 }
 
-.deckControls,.pageControls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0}
-.pageControls{justify-content:center;margin:26px 0 42px}
-.deckControls select,.pageControls select{font:inherit;color:inherit;border:1px solid #9994aa;border-radius:12px;padding:12px;background:transparent}
-.dark :is(.deckControls,.pageControls) option{background:#232239}
-.pageControls button:disabled{opacity:.4;pointer-events:none}
+.deckControls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0}
+
+.deckControls select{font:inherit;color:inherit;border:1px solid #9994aa;border-radius:12px;padding:12px;background:transparent}
+.dark :is(.deckControls) option{background:#232239}
+
 #detail .deckBack{display:block;text-align:center;padding:12px;margin:12px auto 0;color:#6245aa;font-weight:650}
 .dark #detail .deckBack{color:#d7caff}
 @media(max-width:740px){
-.pageControls button,.pageControls select,.deckControls select,.deckControls span{font-size:13px;padding:10px 6px}
+.deckControls select,.deckControls span{font-size:13px;padding:10px 6px}
 #units h2,#uhly h2{font-size:22px}
 header #printBtn{font-size:12px;padding:8px}
 }
 @media print{
 #paper.frontPrint{display:block;font-size:0}
 #paper.frontPrint img{display:inline-block;width:65mm;height:100mm;break-inside:avoid}
+}
+
+.card-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-list .tile small{white-space:nowrap}
+.card-list .tile strong{min-width:0;line-height:1.35;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.4px}
+.card-list .tile .row{gap:6px}
+@media(max-width:850px){
+.card-list .tile{padding:10px;border-radius:14px}
+.card-list .tile .row:first-child{flex-direction:column-reverse;align-items:flex-start}
+.card-list .tile b{font-size:11px;padding:4px 6px}
+.card-list .tile i{display:none}
+.card-list .tile strong{font-size:15px;letter-spacing:0}
+}
+@media(max-width:550px){
+.card-list{gap:6px}
+.card-list .tile{padding:9px 6px}
+.card-list .tile small{font-size:12px}
+.card-list .tile b{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.card-list .tile .row:last-child{margin-top:7px}
+.card-list .tile strong{font-size:13px;hyphens:auto}
 }
