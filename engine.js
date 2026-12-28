@@ -185,6 +185,10 @@ export function game(names,track,bank,selected=[0,1,2]){
     s.serial++
     return true
   }
-  return {s,act}
+  function respond(correct){
+    if(s.phase!=='answer')return false
+    return act(1,'answer',correct?drawn.result:'',s.serial)
+  }
+  return {s,act,respond}
 }
 

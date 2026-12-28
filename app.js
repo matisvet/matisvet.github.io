@@ -1,5 +1,5 @@
 import {showLesson} from './teach.js?v=71'
-import {enter} from './play.js?v=89'
+import {enter} from './play.js?v=90'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
@@ -55,12 +55,12 @@ async function read(path) {
   return response.text()
 }
 function render() {
-  if(['#online','#digital'].includes(location.hash))history.replaceState(null,'','#local')
+  if(location.hash==='#online')history.replaceState(null,'','#digital')
   if(/^#(?:vypisky|listy|vzorce)(?:-|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
   const id=location.hash.slice(1)
   const card=cards.get(id)
   if (!video.hidden) stop()
-  const routes=new Map([['hra','modes'],['fyzicka','home'],['local','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa']])
+  const routes=new Map([['hra','modes'],['fyzicka','home'],['digital','digital'],['solo','play'],['local','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa']])
   const page=card?'detail':routes.get(id)||'modes'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -322,7 +322,7 @@ try {
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
-  else if(location.hash==='#fyzicka')location.hash='hra'
+  else if(['#digital','#fyzicka'].includes(location.hash))location.hash='hra'
 })
 
 const themeButton=$('#theme')
@@ -355,7 +355,8 @@ function showHits(query=$('#finder input'),hits=$('#hits')){
     }
   }
   hit('Fyzická verze','fyzicka','Desková hra','kartičky')
-  hit('Online verze','local','Desková hra','na jednom zařízení hráči kategorie')
+  hit('Proti počítači','solo','Online verze','sám soupeř')
+  hit('Na jednom zařízení','local','Online verze','hráči kategorie')
   if(!term)return
   hit('Pravidla hry','fyzicka','Desková hra','bodování události',showRules)
   {

@@ -1,4 +1,4 @@
-﻿import {game,questions,categories,colors} from './engine.js?v=88'
+﻿import {game,questions,categories,colors} from './engine.js?v=90'
 const root=document.querySelector('#play')
 let model,state,track,bank,localPlayer
 const scoreTrack=[[0,182],[-35.676,182],[-71.351,182],[-106.766,178.885],[-139.042,164.135],[-164.135,139.042],[-178.885,106.766],[-182,71.351],[-182,35.676],[-182,0],[-182,-35.676],[-182,-71.351],[-178.885,-106.766],[-164.135,-139.042],[-139.042,-164.135],[-106.766,-178.885],[-71.351,-182],[-35.676,-182],[0,-182],[35.676,-182],[71.351,-182],[106.766,-178.885],[139.042,-164.135],[164.135,-139.042],[178.885,-106.766],[182,-71.351],[182,-35.676],[182,0],[182,35.676],[182,71.351],[178.885,106.766],[164.135,139.042],[139.042,164.135],[106.766,178.885],[71.351,182],[35.676,182]]
@@ -40,10 +40,11 @@ function title(text){
   el(heading,'h2',text)
   button(row,model||state?'Ukončit hru':'Zpět',()=>{
     if(state&&state.phase!=='won'&&!confirm('Opravdu opustit hru?'))return
-    location.hash='hra'
+    location.hash='digital'
   })
 }
 function clear(){
+  clearTimeout(botTimer)
   model=state=localPlayer=null
   palette=[]
   names=[]
@@ -77,10 +78,65 @@ function categoryPicker(parent){
   }
   refresh()
 }
+let solo=false,level=1,botTimer
+const opponents=[
+  {name:'Začátečník',accuracy:[.62,.45,.28],delay:7000,info:'Dává ti víc času a častěji chybuje.'},
+  {name:'Pokročilý',accuracy:[.84,.70,.53],delay:4200,info:'U těžších příkladů občas zaváhá.'},
+  {name:'Expert',accuracy:[.97,.91,.81],delay:2300,info:'Odpovídá rychle a málokdy se splete.'}
+]
+function soloSetup(box){
+  const nick=input(box,'Tvoje přezdívka','Hráč')
+  const field=el(box,'label','Barva tvé figurky')
+  const color=pickColor(field,0)
+  const area=el(box,'fieldset','','topicPicker')
+  el(area,'legend','Obtížnost soupeře')
+  const choices=el(area,'div','','topicChoices botLevels')
+  const buttons=opponents.map((op,i)=>{
+    const choice=button(choices,'',()=>{level=i;refresh()})
+    const caption=el(choice,'span',op.name)
+    el(caption,'small',op.info)
+    return choice
+  })
+  function refresh(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(level===i)))}
+  refresh()
+  categoryPicker(box)
+  button(box,'Začít hru',()=>{
+    names=[nick.value.trim()||'Hráč','Počítač']
+    palette=[colors[color.selectedIndex],colors[(color.selectedIndex+1)%colors.length]]
+    start()
+  },'primary')
+}
+function automate(s,panel,send){
+  const opponent=opponents[level]
+  const status=text=>el(panel,'p',text,'topicList')
+  if(s.phase==='answer'&&s.active.includes(1)&&!s.done.includes(1)){
+    const msg=status('Počítač počítá…')
+    msg.setAttribute('role','status')
+    const d=s.q.d
+    const delay=opponent.delay*(.8+Math.random()*.4)*(1+.25*(d-1))
+    botTimer=setTimeout(()=>{
+      if(state!==s||s.phase!=='answer')return
+      if(model.respond(Math.random()<opponent.accuracy[d-1])){
+        if(s.phase==='result')draw()
+        else msg.textContent='Počítač už odpověděl. Dokonči svůj výpočet.'
+      }
+    },delay)
+    return !s.active.includes(0)
+  }
+  if(s.turn!==1||!['roll','partner','choose'].includes(s.phase))return false
+  const cmd=s.phase
+  status(cmd==='roll'?'Počítač hází kostkou…':cmd==='choose'?'Počítač vybírá téma…':'Počítač vybírá hráče…')
+  botTimer=setTimeout(()=>{
+    if(state===s&&s.phase===cmd)send(cmd,cmd==='choose'?s.topics[Math.floor(Math.random()*s.topics.length)]:0)
+  },950)
+  return true
+}
 function setup(){
   clear()
-  title('Na jednom zařízení')
+  title(solo?'Proti počítači':'Na jednom zařízení')
   const box=el(root,'div','','playBox gameSetup')
+  if(solo)soloSetup(box)
+  else{
   el(box,'p','Hrajte ve dvou až čtyřech. Každý si vybere jinou barvu figurky. Třetího a čtvrtého hráče přidáš vyplněním jména.')
   const team=el(box,'div','','teamGrid')
   const picks=[]
@@ -98,10 +154,12 @@ function setup(){
     names=fields.map((f,i)=>f.value.trim()||(i<2?'Hráč '+(i+1):'')).filter(Boolean)
     start()
   },'primary')
+  }
   const help=el(box,'details')
   el(help,'summary','Jak se hraje?')
   el(help,'p','Nejvyšší úvodní hod určí začínajícího hráče. Na barevném poli řešíte stejný příklad. Hráč na tahu má přednost a získá 1 až 3 body. Když chybuje, boduje první další správná odpověď za 1, 1 nebo 2 body. Na vykřičníku platí pokyn události.')
-  el(help,'p','Při hře na jednom zařízení vyber své jméno a zadej odpověď. V souboji vysvětlete postup spoluhráčům nahlas. Hra kontroluje výsledek. Po dosažení 35, 25 nebo 20 bodů podle počtu hráčů dohrajte kolo. Při více finalistech rozhodují dvě správné odpovědi.')
+  if(solo)el(help,'p','Počítač hraje sám. Když se zobrazí pole pro odpověď, počítej i během jeho tahu. V souboji rozhoduje rychlost. Cílem je získat 35 bodů a dohrát kolo. Při shodě rozhodne souboj na dvě vítězství.')
+  else el(help,'p','Při hře na jednom zařízení vyber své jméno a zadej odpověď. V souboji vysvětlete postup spoluhráčům nahlas. Hra kontroluje výsledek. Po dosažení 35, 25 nebo 20 bodů podle počtu hráčů dohrajte kolo. Při více finalistech rozhodují dvě správné odpovědi.')
 }
 function start(){
   if(names.length<2||names.length>4)return
@@ -113,7 +171,13 @@ function start(){
 function draw(){
   const s=state
   const send=(cmd,v,i=s.turn)=>{
-    if(model.act(i,cmd,v,s.serial))draw()
+    if(state!==s||!model.act(i,cmd,v,s.serial))return
+    if(solo&&cmd==='answer'&&s.phase==='answer'){
+      panel.querySelectorAll('input,button').forEach(node=>node.disabled=true)
+      el(panel,'small','Odpověď je uložená. Počkej na soupeře.')
+      return
+    }
+    draw()
   }
   const lastRoll=root.dataset.roll
   title(s.phase==='won'?'Konec hry':'Kolo '+s.round+' · '+(s.finalists?'Souboj':'Cíl '+s.target+' b.'))
@@ -139,6 +203,7 @@ function draw(){
     marker.title=p.name+' · '+p.score+' b.'
   })
   const phase=s.phase
+  if(solo&&phase==='start')el(panel,'small','Soupeř · '+opponents[level].name)
   if(phase==='start')el(panel,'p',s.topics.map(k=>categories[k]).join(' · '),'topicList')
   if(phase==='start'&&s.topics.join(',')!=='0,1,2')el(panel,'small','Na barevných políčkách se vybraná témata střídají v náhodném pořadí bez ohledu na barvu.')
   el(panel,'h3',phase==='won'?'Vyhrává '+names[s.turn]+'!':s.finalists?'Rozhodující souboj':phase==='start'?'Kdo začne?':'Na tahu je '+names[s.turn])
@@ -164,9 +229,10 @@ function draw(){
       el(d,'summary','Postup řešení')
       el(d,'p',q.hint)
     }else{
+      if(solo&&automate(s,panel,send))return
       if(s.event===7||s.finalists)el(panel,'p','Vysvětli postup nahlas. Rozhoduje první správný výsledek.')
-      if(s.event===11)el(panel,'p','Počítejte spolu. Odpověď zadá hráč na tahu.')
-      const remaining=s.active.filter(i=>!s.done.includes(i))
+      if(!solo&&s.event===11)el(panel,'p','Počítejte spolu. Odpověď zadá hráč na tahu.')
+      const remaining=s.active.filter(i=>(!solo||i===0)&&!s.done.includes(i))
       if(!remaining.includes(localPlayer))localPlayer=undefined
       if(remaining.length>1&&localPlayer===undefined){
         el(panel,'p','Kdo má výsledek?')
@@ -177,7 +243,7 @@ function draw(){
       const field=input(panel,names[i]+' · výsledek '+q.unit,q.unit==='° ′ ″'?'Stupně minuty vteřiny':'Bez jednotky')
       field.className='answer'
       field.maxLength=60
-      field.type='password'
+      if(!solo)field.type='password'
       if(q.unit!=='° ′ ″' && !q.text.includes('ostrý'))field.inputMode='decimal'
       function submit(v){localPlayer=undefined;send('answer',v,i)}
       const ok=button(panel,'Odeslat odpověď',()=>{if(field.value.trim())submit(field.value.trim())},'primary')
@@ -186,6 +252,7 @@ function draw(){
       return
     }
   }
+  if(solo&&automate(s,panel,send))return
   if(phase==='start'||phase==='roll')button(panel,phase==='start'?'Losovat pořadí':'Hodit kostkou',()=>send('roll'),'primary')
   if(phase==='partner'){
     el(panel,'p',s.event===11?'Vyber partnera.':'Vyber soupeře.')
@@ -198,7 +265,8 @@ function draw(){
   if(phase==='result')button(panel,'Pokračovat',()=>send('next'),'primary')
 }
 export function enter(id,cards){
-  if(id!=='local'){clear();return}
+  solo=id==='solo'
+  if(!solo&&id!=='local'){clear();return}
   bank=questions(cards)
   track=[[181.353,46,0],[254.235,46,2],[327.118,46,1],[400,46,3],[472.882,46,0],[545.765,46,2],[618.647,46,1],[691.529,57.453,0],[742.547,108.471,1],[754,181.353,3],[754,254.235,2],[754,327.118,1],[754,400,0],[754,472.882,1],[754,545.765,2],[754,618.647,3],[742.547,691.529,1],[691.529,742.547,2],[618.647,754,0],[545.765,754,2],[472.882,754,0],[400,754,4],[327.118,754,0],[254.235,754,1],[181.353,754,2],[108.471,742.547,1],[57.453,691.529,0],[46,618.647,3],[46,545.765,2],[46,472.882,0],[46,400,1],[46,327.118,0],[46,254.235,2],[46,181.353,3],[57.453,108.471,1],[108.471,57.453,2]]
   setup()
