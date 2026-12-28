@@ -1,0 +1,22 @@
+.junior{overflow-wrap:anywhere}
+.junior .exMath,.junior figure{background:var(--soft);border-radius:16px;padding:16px;margin:12px 0;font-weight:600}
+.junior figure{text-align:center;font-size:14px}
+.junior svg{display:block;width:100%;max-width:380px;margin:0 auto 8px}
+.junior label{display:block;font-weight:700;color:var(--accent)}
+.junior input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+.junior .practice{padding:18px 0;border-top:1px solid var(--edge)}
+.junior .practice div{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.junior input:not([type=range]){padding:10px;font:inherit;min-width:0;flex:1 1 92px;width:100%;border-radius:12px;border:1px solid var(--accent);background:var(--paper);color:inherit}
+.junior summary{cursor:pointer;color:var(--accent);font-weight:bold;margin:8px 0}
+.junior output{display:block;font-weight:600}
+.junior .solved output{color:#107452}
+.dark .junior .solved output{color:#84ebce}
+@media print{
+.junior .lenPage:before{content:attr(data-title)}
+.junior figure,.junior .exMath{padding:9px;margin:7px 0}
+.junior svg{max-width:275px}
+.junior .lenPage{font:11pt/1.35 Arial}
+.junior .lenPage h3{font-size:12pt}
+.junior .lenPage p{margin:4px 0}
+.junior .lenPage section{background:white;color:#211d37}
+}
