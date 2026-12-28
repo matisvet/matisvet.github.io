@@ -9,7 +9,7 @@ const questions=[
  ['Ze stuhy dlouhé 3 m odstřihneš 45 cm. Kolik metrů zbude?','m','2.55','Nejdřív převeď 45 cm na metry. Pak tuto část odečti od 3 m.','45 cm = 0,45 m. 3 − 0,45 = 2,55']
 ]
 // Move the decimal point in text to keep every digit exact.
-function shift(value,n=0){
+export function shift(value,n=0){
  const clean=value.trim().replace(/(\d)[ \u00a0\u202f](?=\d{3}(?:[ \u00a0\u202f.,]|$))/g,'$1').replace(',','.')
  if(!/^(?:\d{1,12}(?:\.\d{1,9})?|\.\d{1,9})$/.test(clean))return null
  const [a,b='']=clean.split('.')
@@ -113,6 +113,9 @@ export function setupPractice(get,units,powers,questions){
  value.oninput=from.onchange=to.onchange=calc
  swap.onclick=()=>{const a=from.value;from.value=to.value;to.value=a;calc()}
  calc()
+ setupQuiz(get,questions)
+}
+export function setupQuiz(get,questions){
  const quiz=get('#lenQuiz'),done=new Set()
  let current=0
  function exercise(){

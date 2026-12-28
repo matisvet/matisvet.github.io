@@ -1,4 +1,4 @@
-import {schoolRoute} from './school.js?v=80'
+import {schoolRoute} from './school.js?v=81'
 import {showLesson} from './teach.js?v=71'
 import {enter} from './play.js?v=67'
 import {parseCard,makeQR} from './cards.mjs?v=18'

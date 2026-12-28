@@ -1,5 +1,6 @@
-import {massLesson} from './mass.js?v=80'
-import {lengthLesson} from './length.js?v=80'
+import {unitLesson} from './conversions.js?v=81'
+import {massLesson} from './mass.js?v=81'
+import {lengthLesson} from './length.js?v=81'
 // Pořadí je orientační. ZŠ: https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat/mat
 // SŠ: https://edu.gov.cz/wp-content/uploads/2021/09/001_RVP_GYM_uplne_zneni.pdf
 // Každá položka je společná pro přehled podle ročníku i podle tématu.
@@ -22,7 +23,7 @@ const basic=[
   [9,"Reálná čísla","Iracionální čísla|Číselné obory|Přibližné hodnoty"]
  ]],
  ['mereni','Měření a výpočty','cm',[
-  [6,"Převody jednotek","Délka|Hmotnost|Obsah|Objem a litry"],
+  [6,"Převody jednotek","Délka|Hmotnost|Čas|Obsah|Objem|Litry|Rychlost"],
   [6,"Čas","Jednotky času|Časové intervaly|Jízdní řády"],
   [6,"Obvod a obsah","Čtverec|Obdélník|Složené obrazce"],
   [6,"Povrch a objem krychle a kvádru","Jednotky povrchu a objemu|Výpočet povrchu|Výpočet objemu"],
@@ -277,7 +278,15 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
    for(const parent of parents){
     const chapter=parent+'-'+slug(name)
     page(chapter,name,parent,{entry,group,parents})
+    if(code==='zs'&&(name==='Čas'||name==='Rychlost, dráha a čas')){
+     const key=name==='Čas'?'cas':'rychlost'
+     page(chapter,name,parent,{lesson:main=>unitLesson(main,key),year:g})
+    }
     if(code==='zs'&&name==='Převody jednotek'){
+     for(const label of ['Čas','Obsah','Objem','Litry','Rychlost']){
+      const key=slug(label)
+      page(chapter+'-'+key,label,chapter,{lesson:main=>unitLesson(main,key),year:key==='rychlost'?7:6})
+     }
      page(chapter+'-delka','Délka',chapter,{lesson:lengthLesson})
      page(chapter+'-hmotnost','Hmotnost',chapter,{lesson:massLesson})
     }
@@ -314,7 +323,7 @@ export function schoolRoute(id){
  box.querySelector('.sectionPath').textContent=['Výpisky',back!=='vypisky'&&school,entry&&(examGrade?'Přijímačky po '+examGrade+'. třídě':pages.get(back).title)].filter(Boolean).join(' · ')
  box.querySelector('.back').href='#'+back
  if(data.lesson){
-  box.querySelector('.sectionPath').textContent='Výpisky · 6. třída · Převody jednotek'
+  box.querySelector('.sectionPath').textContent='Výpisky · '+(data.year||6)+'. třída · Převody jednotek'
   data.lesson(main)
   return root
  }
@@ -347,7 +356,7 @@ export function schoolRoute(id){
     node(link,'small','Otevřít →')
    }else node(list,'li',part)
   }
-  node(main,'p',pages.has(id+'-delka')?'Další výpisky připravujeme.':'Podrobné výpisky k těmto částem připravujeme.','schoolNote')
+  if(!pages.has(id+'-delka'))node(main,'p','Podrobné výpisky k těmto částem připravujeme.','schoolNote')
   if(examGrade){
    node(node(main,'div','','relatedChapters'),'a','← Všechny okruhy přijímaček').href='#'+back
    return root

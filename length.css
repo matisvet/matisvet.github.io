@@ -73,3 +73,18 @@ body:has(#vypisky-zs:not([hidden]) .lengthNotes) :is(#paper,.sectionHead,.screen
 #weightSum{font-size:15px;font-weight:650}
 @media(max-width:620px){.weights{grid-template-columns:repeat(2,1fr)}}
 @media print{.massNotes .lenPage:before{content:'Matematický svět   /   6. třída   /   Převody jednotek   /   Hmotnost'}}
+
+.conversionNotes .visual81{border-radius:14px;background:#faf9ff;padding:6px}
+.conversionNotes .visual81 svg{width:100%;max-width:480px;margin:auto;height:auto}
+.conversionNotes .drive81{margin:8px auto 0}
+.conversionNotes #lenCalc div{overflow-wrap:anywhere}
+.conversionNotes .lenInputs select{width:92px}
+@media(max-width:380px){.conversionNotes .lenInputs select{width:78px;font-size:15px}}
+@media print{
+.conversionNotes .lenPage:before{content:attr(data-title)}
+.conversionNotes .visual81 svg{max-width:368px}
+.conversionNotes .lenMath{font-size:13pt;padding:8px}
+.conversionNotes .lenPage{font-size:10.5pt}
+.conversionNotes aside{padding:9px;margin:9px 0}
+.conversionNotes section{padding:4px 0}
+}
