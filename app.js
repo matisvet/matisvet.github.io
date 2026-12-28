@@ -1,5 +1,5 @@
 import {showLesson} from './teach.js?v=71'
-import {enter} from './play.js?v=90'
+import {enter} from './play.js?v=91'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
@@ -61,6 +61,7 @@ function render() {
   const card=cards.get(id)
   if (!video.hidden) stop()
   const routes=new Map([['hra','modes'],['fyzicka','home'],['digital','digital'],['solo','play'],['local','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa']])
+  if(/^trida(-[0-9]{6})?$/.test(id))routes.set(id,'play')
   const page=card?'detail':routes.get(id)||'modes'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -355,6 +356,7 @@ function showHits(query=$('#finder input'),hits=$('#hits')){
     }
   }
   hit('Fyzická verze','fyzicka','Desková hra','kartičky')
+  hit('Hra ve třídě','trida','Online verze','tabule připojit kód místnost učitel')
   hit('Proti počítači','solo','Online verze','sám soupeř')
   hit('Na jednom zařízení','local','Online verze','hráči kategorie')
   if(!term)return

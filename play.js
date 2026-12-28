@@ -1,3 +1,5 @@
+import {classroom} from './classroom.js?v=91'
+let school
 ﻿import {game,questions,categories,colors} from './engine.js?v=90'
 const root=document.querySelector('#play')
 let model,state,track,bank,localPlayer
@@ -44,6 +46,9 @@ function title(text){
   })
 }
 function clear(){
+  school?.stop()
+  school=null
+  root.classList.remove("classMode")
   clearTimeout(botTimer)
   model=state=localPlayer=null
   palette=[]
@@ -181,6 +186,7 @@ function draw(){
   }
   const lastRoll=root.dataset.roll
   title(s.phase==='won'?'Konec hry':'Kolo '+s.round+' · '+(s.finalists?'Souboj':'Cíl '+s.target+' b.'))
+  if(school?.sync(s,root.querySelector('.sectionHead')))return
   const scores=el(root,'div','','scores')
   const layout=el(root,'div','','arena')
   const board=el(layout,'div','','track')
@@ -215,7 +221,7 @@ function draw(){
   }else root.dataset.roll=''
   if(s.log)el(panel,'p',s.log)
   if(phase==='won'){
-    button(panel,'Nová hra',()=>setup(),'primary')
+    button(panel,school?'Další partie':'Nová hra',()=>school?start():setup(),'primary')
     return
   }
   if(phase==='answer'||(phase==='result'&&s.q)){
@@ -229,6 +235,7 @@ function draw(){
       el(d,'summary','Postup řešení')
       el(d,'p',q.hint)
     }else{
+      if(school){school.responses(panel);return}
       if(solo&&automate(s,panel,send))return
       if(s.event===7||s.finalists)el(panel,'p','Vysvětli postup nahlas. Rozhoduje první správný výsledek.')
       if(!solo&&s.event===11)el(panel,'p','Počítejte spolu. Odpověď zadá hráč na tahu.')
@@ -266,8 +273,20 @@ function draw(){
 }
 export function enter(id,cards){
   solo=id==='solo'
-  if(!solo&&id!=='local'){clear();return}
+  clear()
+  const classroomRoute=/^trida(?:-([0-9]{6}))?$/.exec(id)
+  if(!solo&&id!=='local'&&!classroomRoute)return
   bank=questions(cards)
   track=[[181.353,46,0],[254.235,46,2],[327.118,46,1],[400,46,3],[472.882,46,0],[545.765,46,2],[618.647,46,1],[691.529,57.453,0],[742.547,108.471,1],[754,181.353,3],[754,254.235,2],[754,327.118,1],[754,400,0],[754,472.882,1],[754,545.765,2],[754,618.647,3],[742.547,691.529,1],[691.529,742.547,2],[618.647,754,0],[545.765,754,2],[472.882,754,0],[400,754,4],[327.118,754,0],[254.235,754,1],[181.353,754,2],[108.471,742.547,1],[57.453,691.529,0],[46,618.647,3],[46,545.765,2],[46,472.882,0],[46,400,1],[46,327.118,0],[46,254.235,2],[46,181.353,3],[57.453,108.471,1],[108.471,57.453,2]]
-  setup()
+  if(classroomRoute){
+    root.classList.add('classMode')
+    school=classroom({root,title,el,button,input,code:classroomRoute[1],
+      topics:box=>box?categoryPicker(box):selected,
+      start:players=>{names=players;palette=colors.slice(0,names.length);start()},
+      answer:(i,v)=>{
+        if(!model.act(i,'answer',v,state.serial))return false
+        draw()
+        return true
+      },redraw:draw})
+  }else setup()
 }
