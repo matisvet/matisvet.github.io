@@ -37,8 +37,10 @@ function input(parent,label,placeholder){
 }
 function title(text){
   root.replaceChildren()
-  const row=el(root,'div','','row')
-  el(row,'h2',text)
+  const row=el(root,'div','','row sectionHead purple compact')
+  const heading=el(row,'div')
+  el(heading,'span','Desková hra · Online verze','sectionPath')
+  el(heading,'h2',text)
   button(row,model||state?'Ukončit hru':'Zpět',()=>{
     if(state&&state.phase!=='won'&&!confirm('Opravdu opustit hru?'))return
     location.hash='digital'

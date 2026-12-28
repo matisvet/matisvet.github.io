@@ -1,4 +1,4 @@
-import {enter} from './play.js?v=35'
+import {enter} from './play.js?v=67'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')
@@ -202,6 +202,9 @@ function render() {
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
+  const heading=document.querySelector('#'+page+' .sectionHead')
+  const label=card?deckNames[id[0]]+' · '+id:heading?.firstElementChild.innerText.replace(/\n+/g,' · ')
+  document.title=page==='portal'?'Matematický svět':(page==='play'?'Desková hra · Online verze':label)+' | Matematický svět'
   $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
   $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
   message.textContent=''
@@ -210,6 +213,8 @@ function render() {
   if(page==='units'||page==='uhly')galleries[page].show()
   if (!card) { detail.replaceChildren();return }
   detail.replaceChildren()
+  const context=add(detail,'div','','sectionHead compact '+(id.startsWith('U')?'mint':'gold'))
+  add(context,'span','Desková hra · '+deckNames[id[0]],'cardSection')
   const row=add(detail,'div','','row')
   addLevel(row,card)
   add(row,'small','#'+id)
