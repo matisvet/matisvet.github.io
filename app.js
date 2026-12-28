@@ -1,4 +1,4 @@
-import {showLesson} from './teach.js?v=71'
+import {showLesson} from './teach.js?v=72'
 import {enter} from './play.js?v=93'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
@@ -88,9 +88,11 @@ function render() {
   if(id.startsWith('G-')){
     context.style.setProperty('--deck','#103F8C')
     context.style.setProperty('--wave','#C9E4FA')
-    const picture=add(lesson,'img','')
+    const preview=document.createElement('figure')
+    preview.style.textAlign='center'
+    const picture=add(preview,'img','')
     picture.style.cssText='display:block;width:min(100%,300px);height:auto;margin:16px auto'
-    const toggle=add(lesson,'button','')
+    const toggle=add(preview,'button','')
     let reverse=false
     function flip(){
       picture.src='karty/'+(reverse?'ruby':'svg')+'/'+id+'.svg'
@@ -99,17 +101,7 @@ function render() {
     }
     toggle.onclick=()=>{reverse=!reverse;flip()}
     flip()
-    add(lesson,'h2','Postup řešení')
-    const list=add(lesson,'ol','')
-    card.method.forEach((line,i)=>{
-      const item=add(list,'li','')
-      const heading=add(item,'h3','')
-      add(heading,'span',String(i+1))
-      heading.append(line)
-    })
-    const answer=add(lesson,'section','','solution')
-    add(answer,'h2','Výsledek')
-    add(answer,'strong',card.result)
+    showLesson(lesson,id,card,preview)
     add(lesson,'a','Zpět na geometrii').href='#telesa'
   }else showLesson(lesson,id,card.guide||card)
   const actions=add(detail,'div','','cardActions')
@@ -326,7 +318,7 @@ try {
   const ids=JSON.parse(await read('karty/index.json'))
   const catalog=JSON.parse(await read('karty/catalog.json?v=44'))
   const solutions=JSON.parse(await read('karty/guided.json?v=71'))
-  const geometry=JSON.parse(await read('karty/geometry.json?v=1'))
+  const geometry=JSON.parse(await read('karty/geometry.json?v=2'))
   for(const c of geometry)cards.set(c.id,{...c,title:deckNames.G})
   for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]],...solutions[c.id]})
   for(const id of ids){

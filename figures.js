@@ -48,6 +48,7 @@ function diagram(height,content,caption){
  return `<figure><svg role="img" aria-label="${caption}" viewBox="0 0 300 ${height}">${content}</svg><figcaption>${caption}</figcaption></figure>`
 }
 export function stepPicture(id,step){
+ if(id.startsWith('G-'))return geometryStep(id,step)
  switch(id+'-'+step){
  case 'U-003-1':
   return diagram(168,repeat(4,i=>`<path transform="rotate(${i*90} 150 84)" d="M150 84V8A76 76 0 0 1 226 84Z" fill="${i===0?green:'#dae5ff'}" stroke="white" stroke-width="2"/>`)+
@@ -187,4 +188,64 @@ export function helperPicture(title,lines){
   repeat(n,i=>rect(10+w*i,33,w-2,33,i<filled?green:pale))+
   line([10+w/2,67],[10+w/2,76],green)+
   label(Math.max(69,10+w/2),96,part,green,16),caption)
+}
+
+// Doplňující náčrty ukazují vždy jen vztah probíraný v aktuálním kroku.
+function geometryStep(id,step){
+ const n=Number(id.slice(2))
+ if([1,117,59,148].includes(n)&&step<=2){
+  const [cols,rows]=({1:[8,8],117:[15,15],59:[15,8],148:[16,9]})[n]
+  const u=Math.min(156/rows,232/cols), x=150-cols*u/2
+  return diagram(204,repeat(rows*cols,i=>rect(x+i%cols*u,23+Math.floor(i/cols)*u,u-1,u-1,
+    i<cols?green:step===1?pale:blue))+label(150,16,cols+' cm')+label(150,198,rows+' řad'),
+    step===1?'Zelená řada má '+cols+' čtverečků. Každý představuje 1 cm².':'Všech '+rows+' řad má po '+cols+' čtverečcích.')
+ }
+ if(n===2&&step===3){
+  return diagram(150,`<path d="M56 126V28H244" stroke="#bab4d6" stroke-width="3"/>
+   <path d="M56 92V28H120" stroke="${purple}" stroke-dasharray="6 4" stroke-width="4"/>
+   <path d="M56 92H120V28" stroke="${green}" stroke-width="4"/>`
+   +label(87,17,'2 cm',purple)+label(29,65,'2 cm',purple)+label(88,113,'2 cm',green)+label(151,65,'2 cm',green),
+   'Fialové úseky zmizí. Zelené úseky je nahradí a dohromady měří stejné 4 cm.')
+ }
+ if([4,22,44,72,100,177].includes(n)&&step===(n===44?2:1)){
+  return diagram(148,[[0,1],[1,1],[2,1],[3,1],[1,0],[1,2]].map(([x,y],i)=>
+   rect(56+x*47,4+y*47,45,45,i===1?green:blue)+label(78+x*47,32+y*47,i+1,'white')).join(''),
+   'Síť krychle tvoří šest stejně velkých čtverců. Zeleně je vyznačená jedna stěna.')
+ }
+ if(step===1&&[9,15,18,23,30,31,39,40,45,47,55,60,64,71,73,79,84,95,103,107,111,119,129,135,144,147,151,154,160,161,167,169,173,193,199,202,205,208].includes(n)){
+  return diagram(155,`<circle cx="150" cy="78" r="72" stroke="${blue}" stroke-width="2" fill="#e1edff"/>
+   <path d="M78 78H150" stroke="${purple}" stroke-width="4"/><path d="M150 78H222" stroke="${green}" stroke-width="4"/>
+   <circle cx="150" cy="78" r="4" fill="#24194d"/>`+label(113,66,'r',purple)+label(186,66,'r',green)+label(150,108,'d = 2r'),
+   'Každá barevná polovina je jeden poloměr. Společně tvoří průměr.')
+ }
+ if(step===1&&[5,20,101,123,168,186].includes(n)){
+  return diagram(166,`<path d="M30 136L150 12L270 136Z" fill="#e2ecff" stroke="${blue}" stroke-width="3"/>
+  <path d="M150 12V136h-16v-16h16" stroke="${green}" stroke-width="3"/>`
+  +label(90,157,'a / 2')+label(210,157,'a / 2')+label(164,90,'v',green),
+  'Zelená výška půlí základnu. Vlevo i vpravo vznikne pravoúhlý trojúhelník.')
+ }
+ if(step===1&&[12,29,43,53,54,77,80,115,127,136,146,163,166,187,195,206].includes(n)){
+  return diagram(160,`<path d="M58 14V130H258Z" fill="#e6f4f1"/><path d="M58 14V130H258M58 114h16v16" stroke="${green}" stroke-width="3"/>
+  <path d="M58 14L258 130" stroke="${purple}" stroke-width="4"/>`
+  +label(30,75,'a',green)+label(148,151,'b',green)+label(184,61,'c',purple),
+  'Zelené odvěsny svírají pravý úhel. Fialová přepona leží naproti němu. Platí a² + b² = c².')
+ }
+ if(step===1&&[19,34,118,141,185].includes(n)){
+  return diagram(174,`<path d="M12 85L150 8L288 85L150 162Z" stroke="${blue}" stroke-width="3" fill="#e2ecff"/>
+   <path d="M12 85H288M150 8V162M150 70h15v15" stroke="${green}" stroke-width="2.5"/>`
+   +label(85,77,'e / 2')+label(215,77,'e / 2')+label(174,120,'f / 2'),
+   'Úhlopříčky se půlí a protínají pod pravým úhlem.')
+ }
+ if(step===1&&[24,28,58,75,97,138,149,172,197].includes(n)){
+  return diagram(160,`<path d="M15 130L83 24H217L285 130Z" stroke="${blue}" stroke-width="3" fill="#e7edff"/>
+   <path d="M83 24V130M217 24V130" stroke="${green}" stroke-width="2" stroke-dasharray="5 3"/>
+   <path d="M49 77H251" stroke="${purple}" stroke-width="3"/>`
+   +label(150,16,'c')+label(150,150,'a')+label(150,66,'(a + c) / 2',purple)+label(97,110,'v',green),
+   'Fialová střední příčka má délku rovnou průměru základen. Zeleně je vyznačená výška.')
+ }
+ if(step===1&&[33,45,48,60,82,105,108,121,135,151,157,180,182,189,204,206].includes(n)){
+  return diagram(66,repeat(3,i=>rect(12+i*93,10,90,44,i===0?green:pale)+label(57+i*93,38,'⅓',i===0?'white':purple)),
+   'Zelený díl ukazuje třetinu objemu. Takovou část zabírá kužel ve válci nebo jehlan v hranolu se stejnou podstavou a výškou.')
+ }
+ return ''
 }

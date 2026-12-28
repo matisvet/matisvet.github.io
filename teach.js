@@ -1,5 +1,5 @@
 import {lessons} from './lessons.js'
-import {illustration,stepPicture,lessonPicture,helperPicture} from './figures.js?v=71'
+import {illustration,stepPicture,lessonPicture,helperPicture} from './figures.js?v=72'
 const element=(parent,tag,text='',cls='')=>{
  const n=document.createElement(tag)
  n.className=cls
@@ -8,7 +8,7 @@ const element=(parent,tag,text='',cls='')=>{
  return n
 }
 const fmt=t=>t.replace(/(\d) (?=\d{3}(?!\d)|(?:km\/h|m\/s|mm|dm|cm|km|kg|mg|ms|min|ha|ml|cl|dl|hl|m|s|h|t|l|g|a|%)($|[ ²³.,]))/g,'$1\u00a0')
-export function showLesson(box,id,card){
+export function showLesson(box,id,card,preview){
  const l=lessons[id]||card
  
  const text=(title,body,cls)=>{
@@ -20,7 +20,8 @@ export function showLesson(box,id,card){
  if(l.warning)text('Upřesnění zadání',l.warning,'memory')
  text('Co máme zjistit?',l.goal,'lessonGoal')
  const intro=text('Jak na to?',l.idea,'idea')
- intro.insertAdjacentHTML('beforeend',l.pic?lessonPicture(l.pic):illustration(id,fmt(l.caption)))
+ if(preview)intro.append(preview)
+ else intro.insertAdjacentHTML('beforeend',l.pic?lessonPicture(l.pic):illustration(id,fmt(l.caption)))
  element(box,'h2','Postup krok za krokem')
  const list=element(box,'ol')
  l.steps.forEach(([title,body,...lines],i)=>{
