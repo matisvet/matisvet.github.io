@@ -1,3 +1,4 @@
+import {showLesson} from './teach.js?v=71'
 import {enter} from './play.js?v=67'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
@@ -53,141 +54,6 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
-const examples={
- 'U-033':'Značka ∠BAC označuje úhel u prostředního písmene A. Spojením A a C vznikne trojúhelník ABC. Které dvě jeho strany jsou zároveň stranami pravidelného pětiúhelníku?',
- 'U-052':'Veď úhlopříčku z jednoho rohu do protějšího. Kolik trojúhelníků vznikne? Každý přispěje k součtu úhlů 180°.',
- 'U-087':'Začni celým úhlem u A. Znáš jen jeho polovinu. Potom využij, že protější strany kosočtverce jsou rovnoběžné.',
- 'U-103':'Znak ∥ znamená, že základny jsou rovnoběžné. Podél ramene AD mají proto oba úhly dohromady 180°. Úhel u A počítej jako jeden díl.',
- 'U-122':'Zápis 2α znamená dvě kopie úhlu α. Spočítej, kolik takových kopií dohromady vyplní pravý úhel.',
- 'U-188':'Vrať se od výsledku k původnímu úhlu. Přičtení zrušíš odečtením a půlení zrušíš násobením dvěma.',
- 'U-200':'Představ si tři stejné úhly α. Ke druhému přidej 12° a ke třetímu 24°. Tyto dvě části navíc budeš muset od součtu odečíst.',
- 'P-084':'Představ si pozemek rozdělený na dům a zbytek. Obě plochy vyjádři v metrech čtverečních, pak odeber plochu domu.',
- 'P-002':'Hledáš, kolik celých hodin se vejde do 660 minut. Představ si, že minuty skládáš do skupin po šedesáti.',
- 'P-004':'Na pravítku najdi 1 cm. Mezi jeho začátkem a koncem je deset milimetrových dílků. Stejně rozděl každý z 85 centimetrů.',
- 'P-005':'Celý kilogram je 1 000 gramů. Balení váží méně než kilogram, takže očekávej méně než 1 000 g.',
- 'P-006':'Od minut odečítáš sekundy. Čtvrt minuty je 15 sekund, proto má být výsledek jen o čtvrt minuty menší než 9 minut.',
- 'P-021':'Představ si, že z nádrže pokaždé odebereš dva litry. Kolikrát to půjde? Počítej nejdřív v litrech.',
- 'P-042':'Zjisti, kolik metrů urazí za jednu sekundu. Za každou další sekundu přibude stejná vzdálenost.',
- 'P-097':'Obsah podlahy i dlaždice vyjádři ve stejné jednotce. Pak zjisti, kolikrát se plocha dlaždice vejde do plochy podlahy.',
- 'P-120':'Každou minutu přiteče stejný počet litrů. Hledáš, kolik takových dávek naplní celou nádrž.',
- 'P-142':'Každý sáček má stejnou hmotnost. Zjisti, kolik skupin po 125 gramech můžeš z celku vytvořit.',
- 'P-157':'Nejdřív si představ všech osm odstřižených kousků položených za sebou. Jejich společnou délku pak odebereš z původní délky.',
- 'P-201':'Představ si plochu rozdělenou na 18 čtverců po jednom metru čtverečním. Na každý potřebuješ stejnou dávku barvy.',
- 'P-209':'Rychlost v km/h říká, kolik kilometrů bys stejným tempem urazil za 60 minut. Přes jednu minutu se k hodině dostaneš snadno.',
- 'P-210':'Potřebuješ celé kusy po 35 cm. Zbytek kratší než 35 cm už na další kus nestačí, takže počet kusů nezaokrouhluj nahoru.',
- 'U-007':'Nakresli si ciferník. V šest hodin míří dlouhá ručička na 12 a krátká na 6. Jakou čáru tvoří dohromady?',
- 'U-022':'Ve tři hodiny míří jedna ručička nahoru a druhá doprava. Porovnej jejich rozevření s rohem papíru.',
- 'U-102':'Pozor na rozdíl mezi α a velikostí úhlu. Nejdřív najdi číslo, pro které mají oba výrazy stejnou hodnotu. Pak ho do nich dosaď.',
- 'U-138':'Zaměř se na menší trojúhelník AIB. U vrcholů A a B v něm zůstala vždy jen polovina původního úhlu.',
- 'U-175':'Hodinová ručička se pohybuje i mezi celými hodinami. Ve 3:40 už urazila dvě třetiny cesty od trojky ke čtyřce.',
- 'U-195':'Zadaný úhel leží vně trojúhelníku. Než využiješ shodné úhly při základně, potřebuješ znát úhel uvnitř.'
-}
-
-function plan(card){
- const q=card.question.replaceAll('\u00a0',' ')
- if(examples[card.id])return examples[card.id]
- if(card.id[0]==='P'){
-  if(['P-050','P-104','P-154','P-173','P-208'].includes(card.id))return 'Údaj je zapsaný ve dvou částech. Obě vyjádři v požadované jednotce a pak je sečti.'
-  if(q.includes('%'))return 'Celé množství představuje 100 %. Představ si ho rozdělené na 100 stejných částí. Potřebuješ jen 15 z nich.'
-  if(q.includes('? ')&&q.startsWith('Doplň'))return q.includes('4 ×')?'Čtyři stejné neznámé části a jedna známá část tvoří celek. Nejprve odděl známou část.':'Otazník zastupuje chybějící část. Zjisti, kolik z celku zbude po odečtení známé části.'
-  if(q.includes('třetinu'))return 'Hledáš třetinu obou množství dohromady. Nejdřív je vyjádři ve stejné jednotce a spoj je. Až pak rozděl celý součet na tři stejné části.'
-  if(q.includes('dvojnásobek'))return 'Dvojnásobek znamená dvě stejné dávky. Od první hodnoty budeš odečítat druhou hodnotu dvakrát. Nejdřív sjednoť jednotky.'
-  if(q.includes('čtvrtinu'))return 'První množství rozděl na dvě stejné části a druhé na čtyři. Z každého vezmi jednu část. Aby šly sečíst, potřebuješ stejnou jednotku.'
-  if(q.includes('chybí'))return 'Představ si prázdné místo mezi tím, co už máš, a cílem. Jeho velikost zjistíš odečtením. Obě hodnoty nejdřív napiš ve stejné jednotce.'
-  if(q.includes('liší'))return 'Hledáš vzdálenost mezi dvěma hodnotami. Teprve po převodu do stejné jednotky poznáš, která je větší.'
-  if(q.includes('+')||q.includes('−')||q.includes('odečti'))return 'Čísla můžeš přímo sčítat nebo odčítat, jen když počítají stejně velké díly. Proto nejdřív sjednoť jednotky.'
-  if(/km\/h|m\/s/.test(q))return 'Rychlost spojuje vzdálenost a čas. Při převodu se tedy mění dvě jednotky zároveň.'
-  const conversion=card.steps.find(s=>s[0].startsWith('Převádíš'))
-  const line=conversion?.[2]
-  if(line){
-   const [from,to]=line.split(' = ').map(v=>v.split(/\s/).at(-1))
-   return 'Převádíš z '+from+' na '+to+'. '+(conversion[0].includes('menší')?'Menších dílků se do stejného celku vejde víc. Číselná hodnota se tedy zvětší.':'Větší dílky potřebuješ v menším počtu. Číselná hodnota se tedy zmenší.')
-  }
-  return 'Porovnej velikost obou jednotek. Pokud představují stejně velké množství, mění se pouze značka za číslem.'
- }
- if(/poměru/.test(q))return 'Čísla v poměru neudávají stupně. Říkají, kolik stejně velkých dílů patří každému úhlu. Součet úhlů proto vyděl součtem těchto čísel.'
- if(/β = 2γ/.test(q))return 'Písmeno γ představuje jeden díl. Úhel β je stejně velký jako dva takové díly. Když oddělíš známý úhel α, zůstanou celkem tři díly.'
- if(/vnější/i.test(q))return 'Vnější úhel doplňuje vnitřní úhel u stejného vrcholu do 180°. V trojúhelníku proto měří stejně jako součet vnitřních úhlů u zbývajících dvou vrcholů.'
- if(/vrcholov/i.test(q))return 'Představ si dvě přímky jako písmeno X. Když obrázek otočíš o půl otáčky, protější úhly se přesně překryjí.'
- if(/vedlejší|sousední úhel/i.test(q)&&!q.includes('rovnoběžníku'))return 'Představ si přímku a z jednoho bodu na ní nakresli šikmý paprsek. Rozdělí půlotáčku na dvě části. Čím větší je jedna, tím menší je druhá.'
- if(/× α|3α −/.test(q))return 'Představ si rovnici jako vyvážené váhy. Když na obou stranách odebereš totéž, rovnost zůstane zachovaná. Cílem je dostat na jedné straně jediné α.'
- if(/liší|větší než α/.test(q)&&q.includes('pravoúhlém'))return 'Když od většího úhlu odebereš rozdíl, zůstanou dva stejně velké úhly. Každý bude polovinou zbývajícího součtu.'
- if(/rovnoramenném|hlavním vrcholu/i.test(q))return 'Představ si trojúhelník přeložený podél osy souměrnosti. Úhly při základně se překryjí, a proto měří stejně.'
- if(/′|″|vteřin|sekund|minuty/.test(q))return 'Značka ° znamená stupeň, ′ minutu a ″ vteřinu. Počítáš po šedesáti. Například 1° 30′ je jeden a půl stupně, protože 30 minut je polovina ze 60.'
- if(/ostrý|tupý|pravý|přímý|druh úhlu|nazývá/i.test(q)&&!/rozděl|dělí/i.test(q))return 'Použij jako měřítko roh papíru (90°) a rovnou čáru (180°). Porovnej s nimi rozevření úhlu.'
- if(/trojúhelník/i.test(q))return 'Kdybys oddělil všechny tři rohy trojúhelníku a přiložil je vedle sebe, vytvořily by přímý úhel. Proto máš na všechny tři dohromady 180°.'
- if(/rovnoběž/.test(q))return 'Představ si dvě rovnoběžné koleje a přímku, která je protíná. U obou průsečíků se stejné úhly opakují ve stejné poloze.'
- if(/osa rozdělí/i.test(q))return 'Osa vede přesně středem úhlu. Při přeložení podle osy se obě ramena překryjí.'
- if(/pravidelného|pravidelný/i.test(q))return 'Představ si cestu po obvodu. V každém rohu zabočíš o stejný úhel. Za celý obvod uděláš jednu plnou otáčku.'
- if(/ručičk/.test(q))return 'Celý ciferník má 360°. Pro hodiny ho rozděl na 12 dílů, pro minuty na 60 dílů.'
- if(/kolmými|čtverce/.test(q))return 'Podívej se na roh obdélníkového papíru. Jeho hrany jsou na sebe kolmé. Stejný úhel hledáš v zadání.'
- if(/prav[ýé]|90°|čtvrtotáčky/i.test(q))return 'Roh papíru představuje 90°. Představ si, že jednu část rohu zakryješ. Hledáš, kolik z něj ještě zbývá.'
- return 'Představ si otáčení na místě. Po celé otáčce míříš stejným směrem (360°), po půlotáčce přesně opačně (180°).'
-}
-
-function more(label,lines){
- const [first,second]=lines
- if(label.startsWith('Převádíš')&&second){
-  const [a,op,b,,c]=first.split(' ')
-  const [start,end]=second.split(' = ')
-  return ['Zkus převod obráceně. Když se vrátíš k původní hodnotě, použil jsi správný směr převodu.',c+' '+(op==='×'?':':'×')+' '+b+' = '+a,end+' = '+start]
- }
- if(label.startsWith('U obsahu')||label.startsWith('U objemu')){
-  const power=label.startsWith('U obsahu')?2:3
-  const factor=Number(first.split(' = ')[1].match(/^[0-9\s]+/)[0].replace(/\s/g,''))
-  const n=Math.round(factor**(1/power))
-  if(n**power!==factor)return
-  return [power===2?'Představ si čtverec rozdělený do řádků a sloupců. Počet políček v řádku násobíš počtem řádků.':'Představ si krychli složenou z malých kostek. Nejprve spočítej kostky ve spodní vrstvě, pak výsledek vynásob počtem vrstev.',Array(power).fill(n).join(' × ')+' = '+factor.toLocaleString('cs-CZ')]
- }
- if(label.startsWith('Celé stupně')&&second){
-  const [total,deg,rest]=first.split(/ = | × 3 600″ \+ /)
-  const [,min,sec]=second.split(/ = | × 60″ \+ /)
-  return ['Nejdřív zjisti, kolik celých skupin po 3 600 vteřinách můžeš vytvořit. Každá tvoří stupeň. Ze zbytku vytvoř skupiny po 60 vteřinách. To jsou minuty.',total.slice(0,-1)+' : 3 600 → '+deg+'° a zbývá '+rest,rest.slice(0,-1)+' : 60 → '+min+'′ a zbývá '+sec]
- }
- if(label.startsWith('Převeď úhly na vteřiny')||label.startsWith('Počítej ve vteřinách'))return ['Každý stupeň má 60 minut a každá minuta má 60 vteřin. Proto za každý stupeň počítáš 60 × 60 vteřin. Například u 2° 3′ 4″ dostaneš','2 × 3 600″ + 3 × 60″ + 4″ = 7 384″']
- if(first?.includes(' − ')&&first.includes('°')&&first.includes(' = ')&&!second&&/^\d+° − \d+° = \d+°$/.test(first)){
-  const [a,,b,,c]=first.split(' ')
-  return ['Přidej vypočtený rozdíl zpátky k menšímu úhlu. Měl by vyjít původní větší úhel.',b+' + '+c+' = '+a]
- }
-}
-
-function teach(detail,card,add){
- const intro=add(detail,'div','','guide')
- add(intro,'strong','Jak na to?')
- add(intro,'p',plan(card))
- const ratio=card.question.match(/poměru\s+(\d+)\s*:\s*(\d+)(?:\s*:\s*(\d+))?/)
- if(ratio){
-  const strip=add(intro,'div','','parts')
-  strip.setAttribute('aria-hidden','true')
-  const amounts=ratio.slice(1).filter(Boolean).map(Number)
-  amounts.forEach((n,j)=>{for(let i=0;i<n;i++)add(strip,'span','','part'+j)})
-  add(intro,'b',amounts.join(' + ')+' = '+amounts.reduce((x,y)=>x+y)+' dílů')
- }
- add(detail,'h2','Postup řešení')
- const list=add(detail,'ol','','walkthrough')
- for(const [label,...raw] of card.steps){
-  const lines=raw.map(x=>x.replace(/^`|`$/g,''))
-  const item=add(list,'li','')
-  let text=label
-  if(label==='Použij převodní vztah.'){
-   const [unit,amount]=lines[0].split(' = ')
-   text='Za '+unit+' můžeš dosadit '+amount+'. Oba zápisy vyjadřují stejné množství.'
-  }
-  add(item,'p',text)
-  if(label!=='Použij převodní vztah.')for(const line of lines)add(item,'code',line)
-  const extra=more(label,lines)
-  if(extra){
-   const box=add(item,'details','')
-   add(box,'summary',label.startsWith('Převádíš')||extra[0].startsWith('Přidej')?'Jak si to ověřím?':'Vysvětlit podrobněji')
-   add(box,'p',extra[0])
-   for(const line of extra.slice(1))add(box,'code',line)
-  }
- }
- const answer=add(detail,'div','','answer')
- add(answer,'h2','Výsledek')
- add(answer,'output',card.result)
-}
-
 function render() {
   const id=location.hash.slice(1)
   const card=cards.get(id)
@@ -215,7 +81,9 @@ function render() {
   addLevel(row,card)
   add(row,'small','#'+id)
   add(detail,'h1',card.question)
-  if(card.steps)teach(detail,card,add)
+  const lesson=add(detail,'div','')
+  lesson.id='studySteps'
+  showLesson(lesson,id,card.guide||card)
   const actions=add(detail,'div','','cardActions')
   add(actions,'a','Zpět na fyzickou hru').href='#fyzicka'
   add(actions,'button','SKENOVAT').onclick=openScanner
@@ -429,12 +297,12 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 try {
   const ids=JSON.parse(await read('karty/index.json'))
   const catalog=JSON.parse(await read('karty/catalog.json?v=44'))
-  const solutions=JSON.parse(await read('karty/solutions.json?v=44'))
+  const solutions=JSON.parse(await read('karty/guided.json?v=71'))
   for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]],...solutions[c.id]})
   for(const id of ids){
     const original=cards.get(id)
     const solution=parseCard(id,await read('karty/'+id+'.md'))
-    cards.set(id,{...original,...solution,featured:true})
+    cards.set(id,{...original,...solution,guide:original,featured:true})
   }
   galleries.units=gallery($('#units'),'P-')
   galleries.uhly=gallery($('#uhly'),'U-')

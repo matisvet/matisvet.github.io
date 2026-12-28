@@ -87,3 +87,104 @@ export function stepPicture(id,step){
  default:return ''
  }
 }
+
+// Angles are measured counterclockwise from the right, in degrees.
+const colors=[blue,green,purple,'#9b4e14','#8a2967']
+function point(x,y,r,angle){
+ const rad=angle*Math.PI/180
+ return [x+r*Math.cos(rad),y-r*Math.sin(rad)]
+}
+const line=(a,b,color='#2b2450',width=2)=>`<path d="M${a}L${b}" stroke="${color}" stroke-width="${width}"/>`
+const wedge=(x,y,r,start,size,color)=>`<path d="M${x},${y} L${point(x,y,r,start)} A${r} ${r} 0 ${size>180?1:0} 0 ${point(x,y,r,start+size)} Z" fill="${color}" stroke="white" stroke-width="1"/>`
+function dms(x){
+ const s=Math.round(x*3600),m=Math.floor(s/60)%60
+ return Math.floor(s/3600)+'°'+(m||s%60?' '+m+'′':'')+(s%60?' '+s%60+'″':'')
+}
+function strip(parts,labels,caption){
+ let x=6
+ const scale=288/parts.reduce((s,n)=>s+n,0)
+ const body=parts.map((count,i)=>{
+  const w=count*scale
+  const segment=rect(x,10,w,44,colors[i])+repeat(count,j=>line([x+j*scale,10],[x+j*scale,54],'white',1.5))+label(x+w/2,76,labels[i],colors[i],16)
+  x+=w
+  return segment
+ }).join('')
+ return diagram(88,body,caption)
+}
+function angular(values){
+ const total=values.reduce((s,v)=>s+v,0)
+ const cy=total>180.00001?83:85
+ let start=0
+ const drawing=values.map((v,i)=>{
+  const content=wedge(84,cy,76,start,v,colors[i])+rect(171,13+i*29,12,12,colors[i])+label(244,24+i*29,dms(v),colors[i],14)
+  start+=v
+  return content
+ }).join('')
+ return diagram(total>180.00001?168:Math.max(98,values.length*29+12),drawing+line([84,cy],[167,cy])+line([84,cy],point(84,cy,82,total)),values.length===1?'Úhel měří '+dms(total)+'. Sleduj rozevření od vodorovného ramene směrem nahoru.':'Začni na pravém vodorovném rameni a postupuj proti směru hodinových ručiček. Barevné části dohromady měří '+dms(total)+'.')
+}
+function flow([a,op,b,a2,b2]){
+ const reverse=op.replace(/[×:]/,c=>c==='×'?':':'×')
+ const item=(x,y,t,color)=>rect(x,y,105,38,color)+label(x+52.5,y+24,t,'white',Math.min(16,164/t.length))
+ const arrow=(x,y,d,t)=>line([x,y],[x+68*d,y])+line([x+68*d,y],[x+61*d,y-5])+line([x+68*d,y],[x+61*d,y+5])+label(150,y-10,t,purple,15)
+ const top=item(2,12,a,blue)+item(193,12,b,green)+arrow(116,37,1,op)
+ if(a2)return diagram(112,top+item(2,68,a2,blue)+item(193,68,b2,green)+arrow(116,93,1,op),'Za patnáctkrát delší čas ujede vlak při stejné průměrné rychlosti patnáctkrát delší dráhu.')
+ return diagram(88,top+arrow(184,78,-1,reverse),op==='='?'Obě jednotky jsou stejně velké. Počet se nezmění.':'Horní šipka ukazuje převod zleva doprava. Spodní šipkou se můžeš vrátit a zkontrolovat výsledek.')
+}
+export function lessonPicture([kind,...data]){
+ const [a,b]=data
+ switch(kind){
+ case 'flow':return flow(data)
+ case 'parts':return strip(...data)
+ case 'arc':return angular(data)
+ case 'scale':return diagram(102,
+  [0,1,2].map((i)=>rect(6+103*i,30,82,39,colors[i])+label(47+103*i,55,['1°','60′','3 600″'][i],'white',17)).join('')+
+  label(98,55,'=')+label(201,55,'=')+label(98,20,'× 60',blue)+label(201,20,'× 60',green)+label(98,91,': 60',blue)+label(201,91,': 60',green),
+  'Všechny tři zápisy označují stejný úhel. Zleva doprava násobíme po každém kroku šedesáti. Zprava doleva šedesáti dělíme.')
+ case 'percent':return diagram(166,grid(16,13,i=>i<10?blue:i<15?green:pale)+label(226,49,'1 políčko')+label(226,73,a,purple)+label(226,107,'10 % + 5 %',blue)+label(226,134,'= 15 %',green,18),'Deset modrých a pět zelených políček tvoří patnáct setin celku.')
+ case 'cross':return diagram(188,wedge(150,94,67,0,a,blue)+wedge(150,94,67,180,a,green)+line([12,94],[288,94])+line(point(150,94,88,a),point(150,94,88,a+180))+label(44,23,dms(a),blue)+label(255,176,dms(a),green),'Každé rameno pokračuje přes průsečík na opačnou stranu. Barevné úhly leží proti sobě a jsou stejně velké.')
+ case 'sameSide':{
+  const x=150-35/Math.tan(a*Math.PI/180),z=300-x
+  return diagram(182,wedge(x,126,37,0,a,blue)+wedge(z,56,37,180+a,180-a,green)+line([18,56],[282,56])+line([18,126],[282,126])+line(point(x,126,52,a+180),point(z,56,52,a))+label(236,33,dms(180-a),green)+label(215,157,dms(a),blue),'Oba úhly jsou mezi rovnoběžkami napravo od příčky. Jejich součet je 180°.')
+ }
+ case 'parallel':{
+  const x=150-35/Math.tan(a*Math.PI/180),z=300-x
+  return diagram(182,wedge(x,126,37,0,a,blue)+wedge(z,56,37,b?180:0,a,green)+line([30,56],[270,56])+line([30,126],[270,126])+line(point(x,126,52,a+180),point(z,56,52,a))+label(52,30,dms(a),green)+label(250,158,dms(a),blue),b?'Obě barevné části jsou mezi přímkami, každá na jiné straně příčky.':'U obou průsečíků je barevná část ve stejné poloze vůči příčce i vodorovné přímce.')
+ }
+ case 'clock':{
+  const size=Math.abs(a-b)
+  return diagram(200,wedge(150,100,66,90-Math.max(a,b),size, '#cfc5ff')+
+   repeat(60,i=>line(point(150,100,i%5?92:87,90-6*i),point(150,100,96,90-6*i),i%5?'#b9b1d5':purple,1.8))+
+   repeat(12,i=>{const [x,y]=point(150,100,76,90-30*i);return label(x,y+5,String(i||12),'#322653',14)})+
+   line([150,100],point(150,100,44,90-a),blue,5)+line([150,100],point(150,100,65,90-b),green,3),
+   (b===138?'Modrá značka je začátek pohybu, zelená poloha po 23 minutách.':'Modrá ručička ukazuje hodiny a zelená minuty.')+' Vybarvený úhel měří '+dms(size)+'.')
+ }
+ case 'poly':{
+  const pt=i=>point(150,102,77,90-i*360/a)
+  return diagram(205,repeat(a,i=>line(pt(i),pt(i+1),blue,2.4))+(a===5?line(pt(0),pt(2),green,3)+label(150,17,'A')+label(242,82,'B')+label(208,181,'C')+label(92,181,'D')+label(58,82,'E'):''),
+   a===5?'Zelená úhlopříčka AC oddělí trojúhelník ABC. Hledáme roh mezi AB a AC.':'Při cestě po obvodu počítej, kolikrát na rohu změníš směr. Každé otočení je stejně velké.')
+ }
+ }
+}
+
+export function helperPicture(title,lines){
+ const groups={
+  'Rozděl první hodnotu na poloviny':[2,1,'Vybarvená polovina je jedna ze dvou stejně velkých částí.'],
+  'Vezmi čtvrtinu druhé hodnoty':[4,1,'Vybarvená čtvrtina je jeden ze čtyř dílů druhé hodnoty.'],
+  'Rozděl celý součet':[3,1,'Pruh představuje celý součet. Vybarvený díl ukazuje třetinu.'],
+  'Najdi jeden díl':[4,1,'Otazník označuje jeden ze čtyř stejných dílů zbytku.'],
+  'Vytvoř dvojnásobek':[2,2,'Dva stejně velké díly vedle sebe tvoří dvojnásobek.']
+ }
+ const group=groups[title]
+ if(!group)return ''
+ const [n,filled,caption]=group
+ const [expr,value]=lines[0].split(' = ')
+ if(!value)return ''
+ const doubling=title==='Vytvoř dvojnásobek'
+ const whole=doubling?value:expr.split(' : ')[0]
+ const part=doubling?expr.split(' × ')[1]:value
+ const w=280/n
+ return diagram(108,label(150,22,whole,purple,17)+
+  repeat(n,i=>rect(10+w*i,33,w-2,33,i<filled?green:pale))+
+  line([10+w/2,67],[10+w/2,76],green)+
+  label(Math.max(69,10+w/2),96,part,green,16),caption)
+}
