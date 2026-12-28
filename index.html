@@ -23,7 +23,7 @@ try {
 </div></header>
 <dialog id="finder" aria-labelledby="finderTitle">
 <div class="row"><h2 id="finderTitle">Hledat na webu</h2><button aria-label="Zavřít hledání">✕</button></div>
-<input type="search" aria-label="Hledat na webu" placeholder="Téma, vzorec nebo kód U-001">
+<input type="search" aria-label="Hledat na webu" placeholder="Hledat na webu…">
 <div id="hits"></div>
 </dialog>
 <main>
@@ -32,7 +32,7 @@ try {
 <div id="homeSearch" role="search">
   <div class="searchBar">
     <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-    <input type="search" aria-label="Hledat na webu" aria-controls="homeHits" autocomplete="off" placeholder="Hledat téma, vzorec, kód…" enterkeyhint="search">
+    <input type="search" aria-label="Hledat na webu" aria-controls="homeHits" autocomplete="off" placeholder="Hledat na webu…" enterkeyhint="search">
     <button type="button" aria-label="Vyhledat" title="Vyhledat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
   </div>
   <div id="homeHits" hidden></div>
@@ -96,47 +96,9 @@ try {
 </details>
 </section>
 
-<section class="study" id="vzorce" hidden><div class="row"><h1>Přehled vzorců</h1><a class="back" href="#">Domů</a></div><div id="formulas"></div></section>
-<section id="vypisky" class="study" hidden>
-<div class="row"><h1>Výpisky</h1><a class="back" href="#">Domů</a></div>
-<p>Vyber si školu a rozklikni téma. U každého najdeš krátké vysvětlení a příklad.</p>
-<details class="school basic"><summary><b>ZŠ</b> Základní škola</summary>
-<details><summary>Číslo a početní operace<span>Zlomky, desetinná čísla a procenta</span></summary>
-<h3>Kolik je čtvrtina z 20?</h3><p>Rozděl 20 stejně velkých dílků čokolády spravedlivě mezi čtyři děti. Každé dostane 20 ÷ 4 = 5 dílků. Jedno dítě tak získá čtvrtinu celé čokolády.</p><div class="example">¼ = 0,25 = 25 %<br>25 % z 20 je 5.</div></details>
-<details><summary>Měření a výpočty<span>Převody jednotek, čas, obsah a objem</span></summary>
-<h3>Délka a hmotnost</h3><p>V menších jednotkách vyjde větší číslo. Jeden centimetr má 10 milimetrů, takže 85 cm = 850 mm. Kilogram má 1 000 gramů, takže 0,75 kg = 750 g.</p>
-<h3>Čas</h3><p>Hodina má 60 minut a minuta 60 sekund. Při převodu sekund na minuty děl 60. Například 15 s je čtvrt minuty, tedy 0,25 min.</p>
-<h3>Obsah a objem</h3><p>U čtverce převádíš dvě délky, u krychle tři. Proto 1 dm² = 10 × 10 cm² = 100 cm² a 1 dm³ = 10 × 10 × 10 cm³ = 1 000 cm³.</p>
-<a href="#listy">Procvičit převody jednotek</a></details>
-<details><summary>Geometrie v rovině a v prostoru<span>Úhly, trojúhelníky a tělesa</span></summary>
-<h3>Velikost úhlu</h3><p>Ostrý úhel je větší než 0° a menší než 90°. Pravý měří 90°, tupý je mezi 90° a 180° a přímý měří 180°.</p>
-<h3>Stupně, minuty a vteřiny</h3><p>1° = 60′ a 1′ = 60″. Když při dělení zbude stupeň, převeď ho na minuty. Například 5° : 2 = 2° 30′.</p>
-<h3>Trojúhelník</h3><p>Součet vnitřních úhlů je 180°. Pokud dva měří 50° a 60°, třetí měří 180° − 50° − 60° = 70°. Vnější úhel u tohoto vrcholu je součtem prvních dvou, tedy 110°.</p>
-<a href="#listy-uhly">Procvičit úhly</a>
-<h3>Krychle</h3><p>Krychle má šest stejných čtvercových stěn. Pokud má hrana 3 cm, jedna stěna má obsah 3 × 3 = 9 cm². Povrch celé krychle je 6 × 9 = 54 cm².</p></details>
-<details><summary>Statistika a pravděpodobnost<span>Průměr a náhodné pokusy</span></summary>
-<h3>Průměr</h3><p>Ve třech kolech získáš 4, 5 a 9 bodů. Dohromady je to 18 bodů. Kdybys je rozdělil rovnoměrně mezi tři kola, vyšlo by 18 ÷ 3 = 6 bodů na kolo.</p>
-<h3>Pravděpodobnost</h3><p>V sáčku jsou dvě modré a tři bílé kuličky. Všechny mají stejnou šanci na vytažení. Modré jsou dvě z pěti, takže šance na modrou je 2/5 = 40 %.</p></details>
-<details><summary>Algebra<span>Pravidelnosti, výrazy a rovnice</span></summary>
-<h3>Jak najít neznámé číslo?</h3><p>Dva stejné sešity a tužka za 8 Kč stojí dohromady 38 Kč. Cenu jednoho sešitu označíme x. Odečteme cenu tužky a částku za oba sešity rozdělíme na poloviny.</p><div class="example">2x + 8 = 38<br>2x = 30<br>x = 15 Kč</div><p>Kontrola vychází. Dva sešity po 15 Kč a tužka za 8 Kč stojí 38 Kč.</p></details>
-<p class="ref">Témata podle <a href="https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat">revidovaného RVP pro základní vzdělávání</a>.</p></details>
-<details class="school high"><summary><b>SŠ</b> Střední škola</summary>
-<p>Okruhy vycházejí z RVP pro gymnázia. Na odborných školách se rozsah učiva liší podle oboru.</p>
-<details><summary>Argumentace a ověřování<span>Výroky, důkazy a protipříklady</span></summary>
-<h3>Stačí jediný protipříklad?</h3><p>Ověř tvrzení „Každé prvočíslo je liché.“ Číslo 2 je prvočíslo, protože má právě dva kladné dělitele, 1 a 2. Zároveň je sudé. Tvrzení tedy neplatí pro všechna prvočísla.</p></details>
-<details><summary>Číslo a proměnná<span>Mocniny, výrazy a kvadratické rovnice</span></summary>
-<h3>Proč má rovnice dvě řešení?</h3><p>V rovnici x² − 9 = 0 hledáme čísla, která po umocnění na druhou dají 9. Využijeme rozdíl čtverců. Součin je nulový, když je alespoň jeden činitel nulový.</p><div class="example">(x − 3)(x + 3) = 0<br>x = 3 nebo x = −3</div><p>Obě řešení vyhovují, protože 3² = 9 a (−3)² = 9.</p></details>
-<details><summary>Práce s daty, kombinatorika, pravděpodobnost<span>Počítání možností a jejich pravděpodobnost</span></summary>
-<h3>Kolik dvojic můžeme sestavit?</h3><p>Ze čtyř lidí vybíráme dvojici. Prvního člověka můžeme vybrat čtyřmi způsoby a druhého třemi. Každou dvojici jsme započítali dvakrát, protože na pořadí nezáleží.</p><div class="example">4 × 3 ÷ 2 = 6 dvojic</div><p>Při rovnoměrném losování má každá konkrétní dvojice pravděpodobnost 1/6.</p></details>
-<details><summary>Závislosti a funkční vztahy<span>Funkce, grafy a posloupnosti</span></summary>
-<h3>Lineární funkce</h3><p>Půjčení kola stojí 50 Kč při převzetí a 30 Kč za každou hodinu. Počet celých hodin označíme x. Pevnou částku přičteme jen jednou.</p><div class="example">f(x) = 30x + 50<br>f(3) = 30 × 3 + 50 = 140 Kč</div><p>Ceny za jednu, dvě a tři hodiny tvoří začátek aritmetické posloupnosti 80, 110, 140, … Každý další člen je o 30 větší.</p></details>
-<details><summary>Geometrie<span>Planimetrie, stereometrie a analytická geometrie</span></summary>
-<h3>Vzdálenost dvou bodů</h3><p>Z bodu A = [1, 2] do bodu B = [4, 6] se posuneš o 3 jednotky doprava a 4 nahoru. Tyto dva posuny tvoří odvěsny pravoúhlého trojúhelníku. Přímou vzdálenost určíš Pythagorovou větou.</p><div class="example">|AB| = √(3² + 4²) = √25 = 5</div></details>
-<p class="ref"><a href="https://edu.gov.cz/wp-content/uploads/2021/09/001_RVP_GYM_uplne_zneni.pdf#page=23">RVP pro gymnázia</a> · <a href="https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/rvp-sov-ramcove-vzdelavaci-programy-stredniho-odborneho-vzdelavani/databaze-rvp-sov-od-1-9-2023/">RVP podle odborného oboru</a></p></details></section>
-<section id="listy" class="study" hidden><div class="row"><h1>Pracovní listy</h1><a class="back" href="#">Domů</a></div>
-<nav><a href="#listy">Převody jednotek</a><a href="#listy-uhly">Úhly</a></nav>
-<div class="sheet"><h2></h2><ol></ol><details><summary>Zkontrolovat výsledky</summary><ol></ol></details></div>
-<button id="printSheet">Vytisknout zadání</button></section>
+<section class="study" id="vzorce" hidden><div class="row"><h1>Přehled vzorců</h1><a class="back" href="#">Domů</a></div></section>
+<section class="study" id="vypisky" hidden><div class="row"><h1>Výpisky</h1><a class="back" href="#">Domů</a></div></section>
+<section class="study" id="listy" hidden><div class="row"><h1>Pracovní listy</h1><a class="back" href="#">Domů</a></div></section>
 <section id="modes" hidden>
 <div class="row"><h1>Jak chcete hrát?</h1><a class="back" href="#">Domů</a></div>
 <nav aria-label="Verze deskové hry">
@@ -222,5 +184,5 @@ try {
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=56" type="module"></script>
+<script src="app.js?v=64" type="module"></script>
 </html>

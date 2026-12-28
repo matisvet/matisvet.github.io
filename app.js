@@ -1,4 +1,3 @@
-import './study.js?v=52'
 import {enter} from './play.js?v=35'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
@@ -58,22 +57,6 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
-function worksheet(angles) {
-  const box=$('#listy')
-  const prefix=angles?'U-':'P-'
-  box.querySelector('h2').textContent=angles?'Úhly':'Převody jednotek'
-  for(const a of box.querySelectorAll('nav a')) a.setAttribute('aria-current',String(a.hash===location.hash))
-  const [tasks,answers]=box.querySelectorAll('ol')
-  tasks.replaceChildren()
-  answers.replaceChildren()
-  box.querySelector('details').open=false
-  for(const card of cards.values()) if(card.featured && card.id.startsWith(prefix)){
-    add(tasks,'li',card.question)
-    const li=add(answers,'li',card.result+' ')
-    add(li,'a','Postup').href='#'+card.id
-  }
-}
-$('#printSheet').onclick=()=>window.print()
 const examples={
  'U-033':'Značka ∠BAC označuje úhel u prostředního písmene A. Spojením A a C vznikne trojúhelník ABC. Které dvě jeho strany jsou zároveň stranami pravidelného pětiúhelníku?',
  'U-052':'Veď úhlopříčku z jednoho rohu do protějšího. Kolik trojúhelníků vznikne? Každý přispěje k součtu úhlů 180°.',
@@ -223,7 +206,6 @@ function render() {
   $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
   message.textContent=''
   enter(id,cards)
-  if(sheet) worksheet(id==='listy-uhly')
   window.scrollTo(0,0)
   if(page==='units'||page==='uhly')galleries[page].show()
   if (!card) { detail.replaceChildren();return }
@@ -588,26 +570,18 @@ function showHits(query=$('#finder input'),hits=$('#hits')){
   if(!term)return
   hit('Online verze','digital','Desková hra','místnost')
   hit('Pravidla hry','fyzicka','Desková hra','bodování události',showRules)
-  hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
-  hit('Úhly','uhly','Kartičky')
-  hit('Převody jednotek','prevody','Kartičky')
-  for(const card of cards.values()){
-    if(raw===card.id||(!/\d/.test(raw)&&fold((card.featured?card.title:'')+' '+card.question).includes(term))){
-      hit(card.id+' · '+(card.featured?card.title:card.question),card.id,'Kartička',card.question)
+  if(['hra','digital','fyzicka','uhly','prevody','telesa','local','online'].includes(location.hash.slice(1))||cards.has(location.hash.slice(1))){
+    hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
+    hit('Úhly','uhly','Kartičky')
+    hit('Převody jednotek','prevody','Kartičky')
+    for(const card of cards.values()){
+      if(raw===card.id||(!/\d/.test(raw)&&fold((card.featured?card.title:'')+' '+card.question).includes(term))){
+        hit(card.id+' · '+(card.featured?card.title:card.question),card.id,'Kartička',card.question)
+      }
     }
   }
-  const filter=$('#formulas input')
-  for(const d of formulaIndex){
-    hit(d.title,'vzorce','Vzorce',d.text,()=>{
-      filter.value=d.title
-      filter.dispatchEvent(new Event('input'))
-      const target=$('#formulas details')
-      if(target)target.open=true
-    })
-  }
-  if(!hits.children.length)add(hits,'p','Nic jsme nenašli. Zkus jiné slovo nebo celý kód kartičky.')
+  if(!hits.children.length)add(hits,'p','Nic jsme nenašli. Zkus jiné slovo.')
 }
-const formulaIndex=Array.from(document.querySelectorAll('#formulas details'),d=>({title:d.querySelector('summary').firstChild.textContent,text:d.textContent}))
 $('#searchBtn').onclick=()=>{
   query.value=''
   showHits()
