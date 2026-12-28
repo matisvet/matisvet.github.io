@@ -360,11 +360,11 @@ header img{width:31px}
 
 #modes h1{font-size:clamp(25px,4vw,44px)}
 #modes nav{display:grid;grid-template-columns:1fr;gap:20px;margin:26px 0 42px}
-#modes nav a{--accent:#53369c;--wash:#dacbff;--light:#f2ecff;display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;padding:28px 8% 28px 6%;border:0;border-radius:32px;background:linear-gradient(112deg,var(--light),var(--wash));font-size:clamp(30px,3.7vw,42px);letter-spacing:-.05em;font-weight:800}
+:is(#modes nav a,#portal .today summary){--accent:#53369c;--wash:#dacbff;--light:#f2ecff;display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;padding:28px 8% 28px 6%;border:0;border-radius:32px;background:linear-gradient(112deg,var(--light),var(--wash));font-size:clamp(30px,3.7vw,42px);letter-spacing:-.05em;font-weight:800}
 #modes nav a:last-child{--accent:#075e48;--wash:#a6e8cd;--light:#e3faee}
-#modes nav a:before{content:"";position:absolute;z-index:-1;right:3%;width:40%;aspect-ratio:1;border-radius:50%;background:#ffffff30;box-shadow:0 0 0 26px #ffffff21,0 0 0 55px #ffffff1a}
+:is(#modes nav a,#portal .today summary):before{content:"";position:absolute;z-index:-1;right:3%;width:40%;aspect-ratio:1;border-radius:50%;background:#ffffff30;box-shadow:0 0 0 26px #ffffff21,0 0 0 55px #ffffff1a}
 .modeText{width:53%}
-#modes small{display:block;font-size:17px;line-height:1.55;letter-spacing:0;font-weight:500;max-width:42ch;margin:10px 0 22px;color:#37344c}
+:is(#modes small,#portal .today small){display:block;font-size:17px;line-height:1.55;letter-spacing:0;font-weight:500;max-width:42ch;margin:10px 0 22px;color:#37344c}
 .modeLink{display:inline-flex;align-items:center;gap:16px;background:var(--accent);color:white;letter-spacing:0;font-size:16px;font-weight:700;border-radius:14px;padding:14px 20px}
 .modeArt{display:block;width:34%;position:relative;aspect-ratio:1.36;transition:transform .25s ease}
 .modeArt.art{background:none}
@@ -378,19 +378,19 @@ header img{width:31px}
 .phone:before,.phone:after{content:"";position:absolute;left:32%;width:36%;height:4%;top:4%;border-radius:8px;background:#252338}
 .phone:after{top:auto;bottom:7%;height:7%;width:68%;left:16%;background:#7353cb}
 .devices svg{position:absolute;right:-4%;top:0;width:16%;height:auto;color:var(--accent);stroke-width:4;transform:rotate(14deg)}
-.dark #modes nav a{--light:#31274c;--wash:#523a83;--accent:#dac8ff}
+.dark :is(#modes nav a,#portal .today summary){--light:#31274c;--wash:#523a83;--accent:#dac8ff}
 .dark #modes nav a:last-child{--light:#12352e;--wash:#135b46;--accent:#aaf3d5}
-.dark #modes small{color:#f5f2ff}
+.dark :is(#modes small,#portal .today small){color:#f5f2ff}
 .dark .modeLink{color:#211d36}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){#modes nav a:hover .modeArt{transform:scale(1.05) rotate(2deg)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(#modes nav a,#portal .today summary):hover .modeArt{transform:scale(1.05) rotate(2deg)}}
 @media(max-width:680px){
 #modes nav{gap:15px;margin-top:18px}
-#modes nav a{flex-direction:column-reverse;gap:8px;padding:16px 18px 20px;text-align:center;border-radius:24px;font-size:27px}
-#modes nav a:before{width:58%;right:21%;top:-23%}
+:is(#modes nav a,#portal .today summary){flex-direction:column-reverse;gap:8px;padding:16px 18px 20px;text-align:center;border-radius:24px;font-size:27px}
+:is(#modes nav a,#portal .today summary):before{width:58%;right:21%;top:-23%}
 .modeText{width:100%}
 .modeArt{width:min(47%,180px)}
 .modeArt.art span{font-size:18px}
-#modes small{font-size:14px;margin:6px auto 14px}
+:is(#modes small,#portal .today small){font-size:14px;margin:6px auto 14px}
 .modeLink{font-size:14px;padding:11px 16px;justify-content:center;width:100%}
 .laptop,.phone{border-width:3px}
 }
@@ -399,40 +399,40 @@ header img{width:31px}
 body{--math:#574492;--dots:#30205228}
 .dark body{--math:#d0c3ff;--dots:#e5deff2b}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--math);opacity:.11;mask:url(math-pattern.svg) center/510px 319px repeat}
-:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder){position:relative;isolation:isolate}
-:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder)::after{
+:is(#portal nav a,:is(#modes nav a,#portal .today summary),#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder){position:relative;isolation:isolate}
+:is(#portal nav a,:is(#modes nav a,#portal .today summary),#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button,#finder)::after{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
  background:radial-gradient(var(--dots) .85px,transparent 1.15px) center/19px 19px;
  mask-image:linear-gradient(115deg,#0006,#000)
 }
 #finder{position:fixed}
-#portal nav a,#modes nav a,#digital nav a,.hero{--math:var(--accent,var(--ink,#574492))}
+#portal nav a,:is(#modes nav a,#portal .today summary),#digital nav a,.hero{--math:var(--accent,var(--ink,#574492))}
 .daily,#game .categories a{--dots:#fff4;--math:white}
-:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
+:is(#portal nav a,:is(#modes nav a,#portal .today summary),#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
  background-color:var(--math);opacity:.12;mask:url(math-pattern.svg) right -15px top -9px/380px 238px repeat
 }
-#portal nav a::before,#modes nav a::before{width:auto;height:auto;aspect-ratio:auto;box-shadow:none;border:0;transform:none;inset:0;border-radius:inherit;background:var(--math);opacity:.18}
+#portal nav a::before,:is(#modes nav a,#portal .today summary)::before{width:auto;height:auto;aspect-ratio:auto;box-shadow:none;border:0;transform:none;inset:0;border-radius:inherit;background:var(--math);opacity:.18}
 #portal nav a::before{mask-size:330px 206px;mask-position:right 19px top 0}
 #portal nav a:nth-child(even)::before,.tile:nth-child(even)::before{mask-position:70% 45%}
-#modes nav a::before{mask-size:495px 310px;mask-position:center}
+:is(#modes nav a,#portal .today summary)::before{mask-size:495px 310px;mask-position:center}
 #portal nav a:nth-child(n+3)::before,#digital nav a::before{mask-position:80% 75%}
 :is(.tile,#detail,.playBox,.study details,.sheet,.quizGrid button)::before{opacity:.055}
 .art{background:none}
 @media(max-width:680px){
 body::before{mask-size:345px 216px;opacity:.085}
-#portal nav a::before,#modes nav a::before{mask-size:275px 172px;opacity:.12}
+#portal nav a::before,:is(#modes nav a,#portal .today summary)::before{mask-size:275px 172px;opacity:.12}
 }
 }
 
 @media screen{
-:is(#portal nav a,#modes nav a,#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
+:is(#portal nav a,:is(#modes nav a,#portal .today summary),#digital nav a,.hero,.daily,.tile,#detail,.playBox,.study details,.sheet,#game .categories a,.quizGrid button)::before{
  mask-image:url(math-pattern.svg),linear-gradient(105deg,#0002 8%,#0004 35%,#000 67%);
  mask-size:380px 238px,100% 100%;mask-composite:intersect
 }
-#modes nav a::before{mask-size:495px 310px,100% 100%}
+:is(#modes nav a,#portal .today summary)::before{mask-size:495px 310px,100% 100%}
 @media(max-width:680px){
- #portal nav a::before,#modes nav a::before,.daily::before{mask-image:url(math-pattern.svg),linear-gradient(90deg,#000b,#0002 22%,#0002 68%,#000);mask-size:275px 172px,100% 100%}
+ #portal nav a::before,:is(#modes nav a,#portal .today summary)::before,.daily::before{mask-image:url(math-pattern.svg),linear-gradient(90deg,#000b,#0002 22%,#0002 68%,#000);mask-size:275px 172px,100% 100%}
 }
 }
 .physicalLinks,#players,.goal{display:flex;align-items:center;gap:12px}
@@ -551,18 +551,14 @@ header #printBtn{font-size:12px;padding:8px}
 #portal nav.choices a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;padding:13px 12px;gap:14px;border-radius:16px;font-size:clamp(13px,1.8vw,17px);line-height:1.18;font-weight:700;letter-spacing:-.03em;box-shadow:none;text-align:left}
 #portal nav.choices a:nth-child(-n+2){grid-column:1/-1;padding:19px 16px;gap:16px;font-size:clamp(28px,5vw,39px)}
 #portal nav.choices a:before,#portal nav.choices a:after{display:none}
-#portal nav.choices a svg:first-child,#portal .today summary svg{width:24px;height:24px;flex:none;color:var(--ink);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:none;padding:0}
+#portal nav.choices a svg:first-child{width:24px;height:24px;flex:none;color:var(--ink);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:none;padding:0}
 #portal nav.choices a:nth-child(-n+2) svg:first-child{width:30px;height:30px}
 #portal nav.choices a span{display:block;width:100%;min-width:0;text-align:center;text-wrap:balance}
-#portal nav.choices a small,#portal .today small,#portal nav.choices i{display:block;color:inherit;font:500 clamp(12px,1.8vw,15px)/1.4 Montserrat,sans-serif;letter-spacing:-.02em;margin:8px 0 0;opacity:.85}
+#portal nav.choices a small,#portal nav.choices i{display:block;color:inherit;font:500 clamp(12px,1.8vw,15px)/1.4 Montserrat,sans-serif;letter-spacing:-.02em;margin:8px 0 0;opacity:.85}
 #portal nav.choices a:nth-child(-n+2) small{font-size:clamp(13px,1.9vw,16px);margin-top:11px}
 #portal nav.choices i{position:relative;text-align:center;padding-inline:16px;width:100%;color:var(--ink);margin:0;opacity:1}
 #portal nav.choices i:after{content:'→';position:absolute;right:0;top:50%;transform:translateY(-50%)}
 #portal .today{background:#eee7ff;color:#402069;border-radius:16px;margin:12px 0 32px}
-#portal .today summary{cursor:pointer;list-style:none;padding:14px 13px;display:flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,17px);font-weight:700}
-#portal .today summary::-webkit-details-marker{display:none}
-#portal .today summary:after{content:'';margin:0 6px 0 auto;width:7px;height:7px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-#portal .today[open] summary:after{transform:rotate(135deg)}
 #portal .today .daily{margin:0;border-radius:16px}
 .dark #portal .choices a:nth-child(1){background:#433461}
 .dark #portal .choices a:nth-child(2){background:#19443b}
@@ -622,12 +618,6 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
  .siteFooter img{box-shadow:0 3px 14px #50418e22}
  #portal .today{--ink:#6942ae;--surface:#ffffff94;--edge:#7140bf35;background:linear-gradient(110deg,#e1d5ffdc,#f1eaffed 48%,#dcd0ffdf);color:#322351;box-shadow:inset 0 0 0 1px var(--edge);text-align:center;overflow:hidden;margin-bottom:12px}
  .dark #portal .today{--ink:#d3bcff;--surface:#ffffff10;--edge:#cebaff35;color:#fcf9ff;background:linear-gradient(110deg,#3b2a5eee,#342750df,#40305eee)}
- #portal .today summary{position:relative;justify-content:center;padding:22px clamp(58px,13vw,135px);font-size:clamp(23px,3.8vw,32px);letter-spacing:-.03em;line-height:1.2}
- #portal .today summary span{text-align:center;text-wrap:balance}
- #portal .today summary small{font-size:clamp(13px,1.9vw,16px)}
- #portal .today summary svg.planet{position:absolute;left:2%;top:50%;transform:translateY(-50%) rotate(-7deg);width:clamp(56px,12vw,120px);height:auto;stroke:none;filter:drop-shadow(0 4px 5px #533c9226)}
- #portal .today summary:after{position:absolute;right:5%;top:50%;margin:0;color:var(--ink);width:10px;height:10px;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
- #portal .today[open] summary:after{transform:translateY(-25%) rotate(225deg)}
  #portal .today .daily{color:inherit;background:transparent;border:none;border-top:1px solid var(--edge);border-radius:0;padding:20px clamp(10px,3vw,32px) 24px}
  #portal .daily:before,#portal .daily:after{display:none}
  #portal .daily :is(.dayTitle,.check,#options){justify-content:center}
@@ -638,5 +628,18 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
  #portal #options button:hover:not(:disabled){background:#7144bd;color:white}
  #portal #options .right{background:#b3f4d0;color:#113e2b}
  #portal #options .wrong{background:#ffd4df;color:#86273b}
- @media(max-width:480px){#portal .today summary{padding:18px 49px}#portal .today summary svg.planet{left:0;width:50px}#portal #options button{white-space:normal;overflow-wrap:anywhere}}
+ @media(max-width:480px){#portal #options button{white-space:normal;overflow-wrap:anywhere}}
 }
+
+#portal .today{border-radius:32px;box-shadow:none}
+#portal .today summary{cursor:pointer;list-style:none;text-align:left;color:inherit}
+#portal .today summary::-webkit-details-marker{display:none}
+#portal .today summary .planet{position:static;width:100%;height:100%;filter:drop-shadow(0 8px 10px #3827682b)}
+#portal .today .modeLink svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#portal .today:not([open]) .closeDay,#portal .today[open] .openDay{display:none}
+#portal .today[open] .modeLink svg{transform:rotate(-90deg)}
+#portal .today[open] summary{border-radius:0}
+@media(max-width:680px){#portal .today{border-radius:24px}#portal .today summary{text-align:center}}
+
+#portal .today summary #dayName{font-weight:800;color:#30244d}
+.dark #portal .today summary #dayName{color:#fff}
