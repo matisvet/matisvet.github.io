@@ -318,35 +318,8 @@ try {
   console.error(error)
 }
 
-const boardView = document.querySelector('#boardView')
-const boardLink = document.querySelector('#openBoard')
-const closeBoardButton = boardView.querySelector('button')
-function hideBoard() {
-  boardView.hidden = true
-  boardLink.focus()
-}
-boardLink.addEventListener('click', event => {
-  event.preventDefault()
-  boardView.hidden = false
-  closeBoardButton.focus()
-  boardView.requestFullscreen?.().catch(() => {})
-})
-function closeBoard() {
-  if (document.fullscreenElement === boardView) document.exitFullscreen().catch(hideBoard)
-  else hideBoard()
-}
-closeBoardButton.addEventListener('click', closeBoard)
-document.addEventListener('fullscreenchange', () => {
-  if (!boardView.hidden && !document.fullscreenElement) hideBoard()
-})
 document.addEventListener('keydown', event => {
-  if (boardView.hidden) return
-  if (event.key === 'Escape') closeBoard()
-  if (event.key === 'Tab') event.preventDefault()
-})
-
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !boardView.hidden || document.querySelector('dialog[open]')) return
+  if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(location.hash==='#digital')location.hash='hra'
   else if (['#vypisky-zs','#vypisky-ss'].includes(location.hash)) location.hash='vypisky'
