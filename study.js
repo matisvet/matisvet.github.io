@@ -1,6 +1,3 @@
-import {questions,categories} from './engine.js?v=31'
-
-const quiz=document.querySelector('#quiz')
 const formulas=document.querySelector('#formulas')
 const groups=[
  ['Převody jednotek',[
@@ -33,11 +30,6 @@ function node(parent,tag,text,cls=''){
  parent.append(e)
  return e
 }
-function button(parent,text,action){
- const e=node(parent,'button',text)
- e.onclick=action
- return e
-}
 const normalize=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const search=node(formulas,'input','')
 search.type='search'
@@ -63,89 +55,3 @@ function find(){
 }
 search.oninput=find
 find()
-
-function shuffle(items){
- for(let i=items.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1))
-   ;[items[i],items[j]]=[items[j],items[i]]
- }
- return items
-}
-function options(q){
- if(q.result==='ostrý')return shuffle(['ostrý','pravý','tupý'])
- if(q.unit==='° ′ ″'){
-   const [d,m,s]=q.result.split(' ').map(Number)
-   return shuffle([d,d+1,d-1]).map(n=>n+'° '+m+'′ '+s+'″')
- }
- const n=Number(q.result.replace(',','.'))
- const gap=Math.max(1,Math.round(n/6))
- return shuffle([n,n+gap,n-gap]).map(x=>x.toLocaleString('cs-CZ')+(q.unit==='°'?'':' ')+q.unit)
-}
-export function tests(cards){
- const bank=questions(cards)
- function menu(){
-   quiz.replaceChildren()
-   node(quiz,'p','Vyber téma. Čeká tě pět otázek a na konci uvidíš výsledky i postupy.')
-   const grid=node(quiz,'div','','quizGrid')
-   ;[...categories,'Smíšený test'].forEach((name,k)=>button(grid,name,()=>run(k)))
- }
- function run(k){
-   const pool=k===3?bank.flat():bank[k]
-   const items=[]
-   for(const q of shuffle([...pool])){
-     if(items.filter(x=>x.k===q.k&&x.d===q.d).length>=2)continue
-     items.push(q)
-     if(items.length===5)break
-   }
-   const answers=[]
-   function step(){
-     quiz.replaceChildren()
-     const index=answers.length
-     const panel=node(quiz,'div','','sheet')
-     node(panel,'small',(categories[k]||'Smíšený test')+' · '+(index+1)+' / 5')
-     const progress=node(panel,'progress','')
-     progress.max=5
-     progress.value=index+1
-     const q=items[index]
-     node(panel,'h2',q.text)
-     const choices=options(q)
-     const correct=q.unit==='° ′ ″'?q.result.replace(/^(\d+) (\d+) (\d+)$/,'$1° $2′ $3″'):q.result==='ostrý'?'ostrý':Number(q.result.replace(',','.')).toLocaleString('cs-CZ')+(q.unit==='°'?'':' ')+q.unit
-     const grid=node(panel,'div','','quizGrid')
-     let selected
-     for(const label of choices){
-       const b=button(grid,label,()=>{
-         selected=label
-         for(const child of grid.children)child.setAttribute('aria-pressed',String(child===b))
-         next.disabled=false
-       })
-       b.setAttribute('aria-pressed','false')
-     }
-     const next=button(panel,index===4?'Vyhodnotit test':'Další otázka',()=>{
-       answers.push({correct,selected,q})
-       if(answers.length===5)results()
-       else step()
-     })
-     next.className='primary'
-     next.disabled=true
-   }
-   function results(){
-     quiz.replaceChildren()
-     const count=answers.filter(a=>a.correct===a.selected).length
-     node(quiz,'h2','Správně '+count+' z 5 · '+count*20+' %')
-     const grid=node(quiz,'div','','quizGrid')
-     button(grid,'Nový test',()=>run(k))
-     button(grid,'Změnit téma',menu)
-     for(const {q,correct,selected} of answers){
-       const d=node(quiz,'details','')
-       const summary=node(d,'summary',q.text)
-       node(summary,'span',correct===selected?'✓ Správně · '+correct:'Chyba · tvoje odpověď: '+selected,correct===selected?'good':'bad')
-       node(d,'p','Správná odpověď: '+correct)
-       node(d,'div',q.hint,'example')
-       d.open=correct!==selected
-     }
-     window.scrollTo(0,0)
-   }
-   step()
- }
- menu()
-}

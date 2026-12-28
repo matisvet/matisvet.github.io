@@ -1,4 +1,4 @@
-import {tests} from './study.js?v=33'
+import './study.js?v=52'
 import {enter} from './play.js?v=35'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
@@ -214,7 +214,7 @@ function render() {
   const card=cards.get(id)
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
-  const routes=new Map([['testy','testy'],['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
+  const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -223,7 +223,6 @@ function render() {
   $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
   message.textContent=''
   enter(id,cards)
-  if(id==="testy")tests(cards)
   if(sheet) worksheet(id==='listy-uhly')
   window.scrollTo(0,0)
   if(page==='units'||page==='uhly')galleries[page].show()

@@ -279,14 +279,13 @@ body{background:radial-gradient(#dcd9ed 0.8px,transparent 1px) 0 0/24px 24px,#fa
 }
 }
 
-#portal nav a:nth-child(4){background:linear-gradient(145deg,#ffe6ec,#ffcbd8);--ink:#a02355}
-#portal nav a:nth-child(5){background:linear-gradient(145deg,#e1f3ff,#bedcff);--ink:#11498b}
+
+#portal nav a:nth-child(4){background:linear-gradient(145deg,#e1f3ff,#bedcff);--ink:#11498b}
 @media(min-width:821px){
-#portal nav{grid-template-columns:repeat(6,minmax(0,1fr))}
-#portal nav a{grid-column:span 2}
-#portal nav a:nth-child(n+4){grid-column:span 3;flex-direction:row;align-items:center;padding-right:68px}
-#portal nav a:nth-child(n+4) svg:first-child{flex:none}
-#portal nav a:nth-child(n+4) svg:last-child{top:calc(50% - 19px)}
+#portal nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+#portal nav a{flex-direction:row;align-items:center;padding-right:68px}
+#portal nav a svg:first-child{flex:none}
+#portal nav a svg:last-child{top:calc(50% - 19px)}
 }
 #formulas input{width:100%;padding:16px;border:1px solid #c9c4da;border-radius:14px;background:white}
 #formulas input:focus{outline:2px solid #6745b4}
@@ -335,8 +334,8 @@ header img{width:31px}
 .dark #portal nav a,.dark #digital nav a{color:white;--ink:#d8baff;background:linear-gradient(130deg,#46336b,#352954)}
 .dark #portal nav a:nth-child(2),.dark #digital nav a:nth-child(2){--ink:#8aedbd;background:linear-gradient(130deg,#164c40,#123b34)}
 .dark #portal nav a:nth-child(3),.dark #digital nav a:nth-child(3){--ink:#ffda80;background:linear-gradient(130deg,#634718,#47331a)}
-.dark #portal nav a:nth-child(4){--ink:#ffb5ce;background:linear-gradient(130deg,#662e4b,#49223e)}
-.dark #portal nav a:nth-child(5){--ink:#a8daff;background:linear-gradient(130deg,#234b78,#1e3455)}
+
+.dark #portal nav a:nth-child(4){--ink:#a8daff;background:linear-gradient(130deg,#234b78,#1e3455)}
 .dark #portal nav a svg:last-child{background:#ffffff19}
 .dark #portal nav a svg [fill="white"]{fill:#211e36}
 .dark #portal nav small,.dark #digital small{color:#f2effa}
@@ -417,7 +416,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 #portal nav a::before{mask-size:330px 206px;mask-position:right 19px top 0}
 #portal nav a:nth-child(even)::before,.tile:nth-child(even)::before{mask-position:70% 45%}
 #modes nav a::before{mask-size:495px 310px;mask-position:center}
-#portal nav a:nth-child(n+4)::before,#digital nav a::before{mask-position:80% 75%}
+#portal nav a:nth-child(n+3)::before,#digital nav a::before{mask-position:80% 75%}
 :is(.tile,#detail,.playBox,.study details,.sheet,.quizGrid button)::before{opacity:.055}
 .art{background:none}
 @media(max-width:680px){
