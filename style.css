@@ -615,3 +615,28 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
  #homeSearch .searchBar>svg{width:20px}
  #homeSearch button{width:40px;height:40px}
 }
+
+@media screen{
+ .siteFooter{border-radius:24px;background:linear-gradient(112deg,#b2edeb26,#ffffff80 46%,#c9b9ff30);box-shadow:inset 0 0 0 1px #9182bc30,inset 0 1px #ffffff91,0 6px 22px #241d5408;backdrop-filter:blur(2px)}
+ .dark .siteFooter{background:linear-gradient(112deg,#67ddce0d,#ffffff09 46%,#b4a1ff12);box-shadow:inset 0 0 0 1px #ffffff18,inset 0 1px #ffffff10}
+ .siteFooter img{box-shadow:0 3px 14px #50418e22}
+ #portal .today{--ink:#6942ae;--surface:#ffffff94;--edge:#7140bf35;background:linear-gradient(110deg,#e1d5ffdc,#f1eaffed 48%,#dcd0ffdf);color:#322351;box-shadow:inset 0 0 0 1px var(--edge);text-align:center;overflow:hidden;margin-bottom:12px}
+ .dark #portal .today{--ink:#d3bcff;--surface:#ffffff10;--edge:#cebaff35;color:#fcf9ff;background:linear-gradient(110deg,#3b2a5eee,#342750df,#40305eee)}
+ #portal .today summary{position:relative;justify-content:center;padding:22px clamp(58px,13vw,135px);font-size:clamp(23px,3.8vw,32px);letter-spacing:-.03em;line-height:1.2}
+ #portal .today summary span{text-align:center;text-wrap:balance}
+ #portal .today summary small{font-size:clamp(13px,1.9vw,16px)}
+ #portal .today summary svg.planet{position:absolute;left:2%;top:50%;transform:translateY(-50%) rotate(-7deg);width:clamp(56px,12vw,120px);height:auto;stroke:none;filter:drop-shadow(0 4px 5px #533c9226)}
+ #portal .today summary:after{position:absolute;right:5%;top:50%;margin:0;color:var(--ink);width:10px;height:10px;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+ #portal .today[open] summary:after{transform:translateY(-25%) rotate(225deg)}
+ #portal .today .daily{color:inherit;background:transparent;border:none;border-top:1px solid var(--edge);border-radius:0;padding:20px clamp(10px,3vw,32px) 24px}
+ #portal .daily:before,#portal .daily:after{display:none}
+ #portal .daily :is(.dayTitle,.check,#options){justify-content:center}
+ #portal .daily :is(.dayTitle span,.dayTitle time,.check button){color:var(--ink)}
+ #portal .daily .dayTitle time{border:0;padding:0}
+ #portal .daily h2{text-wrap:balance;margin:14px auto 20px;max-width:760px}
+ #portal #options button{background:var(--surface);color:inherit;border:1px solid var(--edge);max-width:170px}
+ #portal #options button:hover:not(:disabled){background:#7144bd;color:white}
+ #portal #options .right{background:#b3f4d0;color:#113e2b}
+ #portal #options .wrong{background:#ffd4df;color:#86273b}
+ @media(max-width:480px){#portal .today summary{padding:18px 49px}#portal .today summary svg.planet{left:0;width:50px}#portal #options button{white-space:normal;overflow-wrap:anywhere}}
+}
