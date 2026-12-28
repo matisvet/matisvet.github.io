@@ -1,4 +1,4 @@
-﻿import {game,questions,categories,colors} from './engine.js?v=31'
+﻿import {game,questions,categories,colors} from './engine.js?v=88'
 const root=document.querySelector('#play')
 let mode,peer,host,room,me,model,state,track,bank,epoch=0,localPlayer
 const scoreTrack=[[0,182],[-35.676,182],[-71.351,182],[-106.766,178.885],[-139.042,164.135],[-164.135,139.042],[-178.885,106.766],[-182,71.351],[-182,35.676],[-182,0],[-182,-35.676],[-182,-71.351],[-178.885,-106.766],[-164.135,-139.042],[-139.042,-164.135],[-106.766,-178.885],[-71.351,-182],[-35.676,-182],[0,-182],[35.676,-182],[71.351,-182],[106.766,-178.885],[139.042,-164.135],[164.135,-139.042],[178.885,-106.766],[182,-71.351],[182,-35.676],[182,0],[182,35.676],[182,71.351],[178.885,106.766],[164.135,139.042],[139.042,164.135],[106.766,178.885],[71.351,182],[35.676,182]]
@@ -61,6 +61,35 @@ function fail(text){
   el(root,'p',text)
   button(root,'Zkusit znovu',()=>setup(mode))
 }
+let selected=[0,1,2]
+function categoryPicker(parent){
+  const area=el(parent,'fieldset','','topicPicker')
+  el(area,'legend','Kategorie hry')
+  const note=el(area,'p')
+  note.setAttribute('aria-live','polite')
+  const grid=el(area,'div','','topicChoices')
+  const symbols=['⇄','∠','△','%','½','x','∶','x²']
+  const choices=categories.map((name,k)=>{
+    const choice=button(grid,'',()=>{
+      if(selected.includes(k)){
+        if(selected.length===1){note.textContent='Ve hře musí zůstat alespoň jedna kategorie.';return}
+        selected=selected.filter(v=>v!==k)
+      }else{
+        if(selected.length===4){note.textContent='Už máš čtyři kategorie. Nejdřív jednu odeber.';return}
+        selected=[...selected,k].sort((a,b)=>a-b)
+      }
+      refresh()
+    })
+    el(choice,'b',symbols[k]).setAttribute('aria-hidden','true')
+    el(choice,'span',name)
+    return choice
+  })
+  function refresh(){
+    note.textContent='Vyber 1 až 4 témata. Vybráno '+selected.length+' ze 4.'
+    choices.forEach((choice,k)=>choice.setAttribute('aria-pressed',String(selected.includes(k))))
+  }
+  refresh()
+}
 function setup(kind){
   clear()
   mode=kind
@@ -75,6 +104,7 @@ function setup(kind){
       picks.push(pickColor(f.parentElement,i))
       return f
     })
+    categoryPicker(box)
     const warning=el(box,'div')
     warning.setAttribute('role','status')
     button(box,'Začít hru',()=>{
@@ -93,7 +123,13 @@ function setup(kind){
     const create=el(grid,'div'),join=el(grid,'div')
     el(create,'h3','Nová hra')
     el(create,'p','Získej kód, který předáš ostatním hráčům.')
-    button(create,'Vytvořit místnost',()=>connect(name(),null,choice.selectedIndex),'primary')
+    button(create,'Vybrat kategorie',()=>{
+      grid.hidden=true
+      const settings=el(box,'div')
+      categoryPicker(settings)
+      button(settings,'Vytvořit místnost',()=>connect(name(),null,choice.selectedIndex),'primary')
+      button(settings,'Zpět k připojení',()=>{settings.remove();grid.hidden=false})
+    },'primary')
     const code=input(join,'Máš kód místnosti?','Šestimístný kód')
     code.maxLength=6
     code.inputMode='numeric'
@@ -114,6 +150,7 @@ function lobby(){
   const box=el(root,'div','','playBox gameSetup')
   el(box,'p','Kód místnosti')
   el(box,'div',room,'roomCode')
+  el(box,'p',selected.map(k=>categories[k]).join(' · '),'topicList')
   el(box,'h3','Hráči · '+names.length+' / 4')
   names.forEach((name,i)=>{
     const seat=el(box,'div','','seat')
@@ -127,14 +164,14 @@ function lobby(){
   }
 }
 function broadcast(){
-  links.forEach((c,i)=>{if(c.open)c.send({names,palette,me:i+1,state})})
+  links.forEach((c,i)=>{if(c.open)c.send({names,palette,me:i+1,state,selected})})
   if(state)draw()
   else lobby()
 }
 function start(){
   if(names.length<2||names.length>4)return
   names=names.map((name,i)=>names.indexOf(name)===names.lastIndexOf(name)?name:name+' '+(i+1))
-  model=game(names,track,bank)
+  model=game(names,track,bank,selected)
   state=model.s
   broadcast()
 }
@@ -142,7 +179,7 @@ function connect(name,code,color){
   const token=epoch
   title('Připojuji…')
   room=code||String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
-  const prefix='matisvet31-'
+  const prefix='matisvet88-'
   if(!window.Peer)return fail('Knihovna pro spojení není dostupná. Obnov stránku.')
   const client=peer=new Peer(code?undefined:prefix+room,{debug:0})
   const valid=()=>token===epoch
@@ -162,7 +199,7 @@ function connect(name,code,color){
       if(!valid())return
       if(data?.reject)return fail('Místnost je plná nebo už hra začala.')
       clearTimeout(timer)
-      names=data.names;palette=data.palette;me=data.me;state=data.state
+      names=data.names;palette=data.palette;me=data.me;state=data.state;selected=data.selected
       if(state)draw()
       else lobby()
     })
@@ -223,6 +260,8 @@ function draw(){
     marker.title=p.name+' · '+p.score+' b.'
   })
   const phase=s.phase
+  if(phase==='start')el(panel,'p',s.topics.map(k=>categories[k]).join(' · '),'topicList')
+  if(phase==='start'&&s.topics.join(',')!=='0,1,2')el(panel,'small','Na barevných políčkách se vybraná témata střídají v náhodném pořadí bez ohledu na barvu.')
   el(panel,'h3',phase==='won'?'Vyhrává '+names[s.turn]+'!':s.finalists?'Rozhodující souboj':phase==='start'?'Kdo začne?':'Na tahu je '+names[s.turn])
   if(s.die && phase!=='roll' && !s.finalists){
     const dice=el(panel,'div','⚀⚁⚂⚃⚄⚅'[s.die-1],'dice')
@@ -279,7 +318,7 @@ function draw(){
   }
   if(phase==='choose'){
     el(panel,'p',({2:'Běžné bodování.',3:'Dvojnásobný počet bodů.',7:'První správný výsledek za 2 body.',8:'Každý správný výsledek za 1 bod.',9:'Správně +3, chyba −1.',11:'Za správný výsledek oba získáte bod.'})[s.event]+' Vyber téma.')
-    categories.forEach((c,k)=>button(panel,c,()=>send('choose',k)))
+    s.topics.forEach(k=>button(panel,categories[k],()=>send('choose',k)))
   }
   if(phase==='result')button(panel,'Pokračovat',()=>send('next'),'primary')
 }

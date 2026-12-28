@@ -1,4 +1,4 @@
-﻿export const categories=['Převody jednotek','Úhly','Geometrie']
+﻿export const categories=['Převody jednotek','Úhly','Geometrie','Procenta','Zlomky','Rovnice','Poměry','Mocniny a odmocniny']
 export const events=['Šťastný den','Druhá šance','Vlastní volba','Dvojnásobek','Chyba ve výpočtu','Zapomenutý vzorec','Krok zpět','Matematický souboj','Společná výzva','Riskuj','Výměna pozic','Pomoc spoluhráče']
 export const colors=['#d22d54','#2560eb','#00815c','#a13dc5']
 const die=()=>1+Math.floor(Math.random()*6)
@@ -10,7 +10,7 @@ function shuffle(list){
   return list
 }
 export function questions(cards){
-  const decks=[[],[],[]]
+  const decks=categories.map(()=>[])
   function add(k,d,text,result,unit='',hint=''){
     decks[k].push({k,d,text,result:String(result).replace('.',','),unit,hint})
   }
@@ -30,13 +30,32 @@ export function questions(cards){
     add(2,1,'Krychle má hranu '+n+' cm. Jaký je její povrch?',6*n*n,'cm²','Sečti obsahy šesti stejných čtverců.')
     add(2,2,'Kvádr má objem '+(12*n)+' cm³. Podstava měří 3 cm × 4 cm. Urči výšku.',n,'cm','Vyděl objem obsahem podstavy 12 cm².')
     add(2,3,'Z kvádru o rozměrech '+(n+2)+' × 5 × 4 cm vyřízneme krychli o hraně 2 cm. Jaký objem zbude?',20*(n+2)-8,'cm³','Od součinu tří rozměrů odečti objem krychle 8 cm³.')
+    add(3,1,'Kolik je 10 % z '+n*30+'?',3*n,'','Deset procent je desetina. Vyděl '+30*n+' deseti.')
+    add(3,2,'Batoh za '+n*80+' Kč zlevnil o 25 %. Kolik stojí po slevě?',60*n,'Kč','Čtvrtina ceny je '+20*n+' Kč. Odečti ji od původní ceny.')
+    add(3,3,'Po zdražení o 20 % stojí kniha '+n*48+' Kč. Jaká byla původní cena?',40*n,'Kč','Nová cena odpovídá 120 %. Vyděl ji šesti a vynásob pěti, abys získal 100 %.')
+    add(4,1,'Kolik je jedna třetina z '+n*9+'?',3*n,'','Celek rozděl na tři stejné části.')
+    add(4,2,'Kolik minut tvoří tři čtvrtiny z '+n*8+' minut?',6*n,'min','Jedna čtvrtina je '+n*2+' minut. Vezmi ji třikrát.')
+    add(4,3,'Dvě pětiny cesty měří '+n*4+' km. Kolik kilometrů ještě zbývá po ujití těchto dvou pětin?',n*6,'km','Pětina měří '+n*2+' km. Zbývají tři pětiny.')
+    add(5,1,'Najdi x, když x + 7 = '+(n+7)+'.',n,'','Od obou stran odečti 7.')
+    add(5,2,'Vyřeš rovnici 4x − 5 = '+(4*n-5)+'.',n,'','Přičti 5 k oběma stranám a výsledek vyděl čtyřmi.')
+    add(5,3,'Najdi x v rovnici 3(x + 4) = x + '+(2*n+12)+'.',n,'','Po roznásobení máš vlevo 3x + 12. Odečti x a 12 na obou stranách. Získáš 2x = '+2*n+'.')
+    add(6,1,'Sirup a voda jsou v poměru 1 ∶ 4. Kolik ml vody patří k '+10*n+' ml sirupu?',40*n,'ml','Vody je čtyřikrát více než sirupu.')
+    add(6,2,'Rozděl '+n*15+' Kč v poměru 2 ∶ 3. Kolik korun tvoří menší část?',6*n,'Kč','Pět stejných dílů dohromady tvoří celek. Jeden má hodnotu '+3*n+' Kč. Vezmi dva.')
+    add(6,3,'Délky tří stuh jsou v poměru 2 ∶ 3 ∶ 7. Nejdelší je o '+5*n+' cm delší než nejkratší. Kolik cm měří všechny dohromady?',12*n,'cm','Rozdíl je 7 − 2 = 5 dílů. Jeden díl měří '+n+' cm. Sečti 2 + 3 + 7 dílů.')
+    add(7,1,'Vypočti '+n+'².',n*n,'','Druhá mocnina znamená '+n+' · '+n+'.')
+    add(7,2,'Vypočti √'+(n*n)+' + 3².',n+9,'','Nejdřív odmocni první číslo, protože '+n+' · '+n+' = '+n*n+'. Pak přičti 9.')
+    add(7,3,'Urči hodnotu výrazu '+(n+1)+'² − '+n+'².',2*n+1,'','Rozdíl čtverců je součin rozdílu a součtu základů. Rozdíl je 1 a součet je '+(2*n+1)+'.')
   }
   return decks
 }
-export function game(names,track,bank){
+export function game(names,track,bank,selected=[0,1,2]){
+  if(!Array.isArray(selected)||!selected.length||selected.length>4||new Set(selected).size!==selected.length||selected.some(k=>!Number.isInteger(k)||!bank[k]?.length))throw new Error('Neplatný výběr kategorií')
+  const topics=[...selected]
+  const classic=topics.join(',')==='0,1,2'
+  let mix=[]
   const ids=names.map((_,i)=>i)
   const players=names.map(name=>({name,pos:21,score:0,wins:0}))
-  const s={players,round:1,target:[0,0,35,25,20][names.length],phase:'start',turn:0,log:'',serial:0}
+  const s={players,topics,round:1,target:[0,0,35,25,20][names.length],phase:'start',turn:0,log:'',serial:0}
   let starters=ids,first,turns=0,ending=false,extra=false,event=-1,partner,queue=[],drawn,answers=[],finals,stage=0
   const decks=bank.map(()=>[])
   function owner(i){return s.turn===i}
@@ -60,7 +79,11 @@ export function game(names,track,bank){
   function land(){
     const k=track[players[s.turn].pos][2]
     if(k===4){s.log+=' · START';return finish()}
-    if(k<3)return ask(k)
+    if(k<3){
+      if(classic)return ask(k)
+      if(!mix.length)mix=shuffle([...topics])
+      return ask(mix.pop())
+    }
     if(!queue.length)queue=shuffle(Array.from({length:36},(_,i)=>i%12))
     event=queue.pop()
     s.log+=' · '+events[event]
@@ -77,7 +100,7 @@ export function game(names,track,bank){
       const winner=finals.find(i=>players[i].wins>=2)
       if(winner!==undefined){s.turn=winner;s.phase='won';return}
       s.log='Rozhodující souboj'
-      return ask(stage%3)
+      return ask(topics[stage%topics.length])
     }
     if(!extra){
       turns++
@@ -156,7 +179,7 @@ export function game(names,track,bank){
       s.log+=' · '+players[v].name
       if(event===10){[p.pos,players[v].pos]=[players[v].pos,p.pos];finish()}
       else s.phase='choose'
-    }else if(cmd==='choose'&&s.phase==='choose'&&[0,1,2].includes(v))ask(v)
+    }else if(cmd==='choose'&&s.phase==='choose'&&topics.includes(v))ask(v)
     else if(cmd==='next'&&s.phase==='result')next()
     else return false
     s.serial++
