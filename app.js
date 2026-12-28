@@ -33,12 +33,8 @@ function gallery(box,prefix){
       const tile=add(grid,'a','','tile')
       tile.href='#'+c.id
       tile.onclick=()=>{lastTile=tile}
-      const row=add(tile,'div','','row')
-      addLevel(row,c)
-      add(row,'small','#'+c.id)
-      const bottom=add(tile,'div','','row')
-      add(bottom,'strong',c.question)
-      add(bottom,'i','↗')
+      add(tile,'strong',c.id)
+      addLevel(tile,c)
     }
   }
   filter.onchange=()=>{visible=[];lastTile=null;show()}

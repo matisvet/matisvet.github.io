@@ -671,3 +671,10 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
   main>section[id]>.sectionHead a,#home .sectionHead #ruleLink{min-height:40px;padding:8px 14px}
  }
 }
+
+#units .card-list{--deck:#e5b522}
+#uhly .card-list{--deck:#005b20}
+.card-list a.tile{display:grid;justify-items:center;align-content:center;gap:9px;padding:clamp(14px,2.4vw,25px) 3px;text-align:center;border-top:4px solid var(--deck);border-radius:clamp(13px,2vw,20px);background-image:linear-gradient(color-mix(in srgb,var(--deck) 8%,transparent),transparent);box-shadow:0 3px 8px #20143f0a}
+.card-list a.tile strong{font-size:clamp(18px,4vw,32px);line-height:1.15;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card-list a.tile b.difficulty{font-size:clamp(10px,1.8vw,13px);padding:5px clamp(6px,1.5vw,14px);border-radius:99px;line-height:1.2}
+.card-list a.tile:is(:hover,:focus-visible){box-shadow:0 6px 16px #28174a20;outline:2px solid var(--deck);outline-offset:1px}
