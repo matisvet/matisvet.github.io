@@ -689,8 +689,12 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
 #topicList a{flex-direction:row;text-align:left;justify-content:flex-start;gap:16px;padding:18px;min-height:110px}
 #topicList span{font-size:31px;display:grid;place-items:center;min-width:55px;height:55px;border-radius:16px;background:var(--base)}
 .schoolList a:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 5px 16px #2c235524;outline:2px solid var(--accent)}
-#schoolEmpty{text-align:center;padding:25px;border:1px dashed #9287b4;border-radius:20px}
+#schoolEmpty,#highEmpty{text-align:center;padding:25px;border:1px dashed #9287b4;border-radius:20px}
 @media(max-width:680px){#schoolBrowse #topicList:not([hidden]){grid-template-columns:1fr}#topicList a{padding:10px 14px;min-height:68px;gap:12px}#topicList span{min-width:44px;height:44px;font-size:25px;border-radius:12px}}
 
 #topicList small{display:block;font-size:14px;font-weight:500;line-height:1.45;margin-top:5px;color:inherit}
 @media(min-width:681px){#topicList a:last-child{grid-column:1/-1}}
+
+#schoolBrowse #gradeList:not([hidden]),#highGrades:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.8vw,16px);margin-bottom:24px}
+#highGrades a:last-child{grid-column:1/-1;flex-direction:row;gap:12px;min-height:84px}
+#highGrades a:last-child span{font-size:30px}
