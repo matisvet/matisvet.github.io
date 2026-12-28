@@ -1,3 +1,4 @@
+import {lengthLesson} from './length.js?v=79'
 // Pořadí je orientační. ZŠ: https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat/mat
 // SŠ: https://edu.gov.cz/wp-content/uploads/2021/09/001_RVP_GYM_uplne_zneni.pdf
 // Každá položka je společná pro přehled podle ročníku i podle tématu.
@@ -272,7 +273,11 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
    const [g,name]=entry
    const parents=[topic,root+'-'+g]
    if(code==='ss'&&exam.some(section=>section[3].includes(entry)))parents.push(root+'-maturita')
-   for(const parent of parents)page(parent+'-'+slug(name),name,parent,{entry,group,parents})
+   for(const parent of parents){
+    const chapter=parent+'-'+slug(name)
+    page(chapter,name,parent,{entry,group,parents})
+    if(code==='zs'&&name==='Převody jednotek')page(chapter+'-delka','Délka',chapter,{lengthNote:true})
+   }
   }
  }
 }
@@ -294,6 +299,7 @@ function tile(parent,target,symbol,name,hue,examples){
  return a
 }
 export function schoolRoute(id){
+ if(id==='vypisky-zs-prevody')id='vypisky-zs-mereni-prevody-jednotek'
  const data=pages.get(id)
  if(!data)return
  const {root,school,groups,title,back,grades,gradeName,grade,topics,group,entry,review,parents,admissions,ninth,examGrade}=data
@@ -303,6 +309,11 @@ export function schoolRoute(id){
  box.querySelector('h1').textContent=title
  box.querySelector('.sectionPath').textContent=['Výpisky',back!=='vypisky'&&school,entry&&(examGrade?'Přijímačky po '+examGrade+'. třídě':pages.get(back).title)].filter(Boolean).join(' · ')
  box.querySelector('.back').href='#'+back
+ if(data.lengthNote){
+  box.querySelector('.sectionPath').textContent='Výpisky · 6. třída · Převody jednotek'
+  lengthLesson(main)
+  return root
+ }
  if(back==='vypisky'){
   const nav=node(main,'nav','','browseSwitch')
   nav.setAttribute('aria-label','Řazení výpisků')
@@ -325,8 +336,14 @@ export function schoolRoute(id){
  }else if(entry){
   if(entry[3])node(main,'p','Rozšiřující učivo','extensionLabel')
   const list=node(main,'ul','','chapterOutline')
-  for(const part of entry[2].split('|'))node(list,'li',part)
-  node(main,'p','Podrobné výpisky k těmto částem připravujeme.','schoolNote')
+  for(const part of entry[2].split('|')){
+   if(part==='Délka'&&pages.has(id+'-delka')){
+    const link=node(node(list,'li','','readyLength'),'a',part)
+    link.href='#'+id+'-delka'
+    node(link,'small','Otevřít →')
+   }else node(list,'li',part)
+  }
+  node(main,'p',pages.has(id+'-delka')?'Další výpisky připravujeme.':'Podrobné výpisky k těmto částem připravujeme.','schoolNote')
   if(examGrade){
    node(node(main,'div','','relatedChapters'),'a','← Všechny okruhy přijímaček').href='#'+back
    return root

@@ -1,0 +1,66 @@
+.lengthNotes{max-width:780px;margin:auto;--soft:#f1edfc;--accent:#58309e;--ink:#272342;--paper:white;color:var(--ink);line-height:1.6}
+.dark .lengthNotes{--soft:#343052;--accent:#cab6ff;--ink:#f7f6ff;--paper:#24223b}
+.lengthNotes :is(b,p,li,h2,h3){color:inherit}
+.lengthNotes section,.lenTop{background:var(--paper);border:1px solid var(--edge);border-radius:22px;margin:16px 0;padding:clamp(14px,4vw,32px)}
+.lengthNotes h2{display:flex;align-items:center;gap:12px;line-height:1.25;font-size:clamp(20px,3vw,26px);margin:0 0 16px}
+.lengthNotes i,.lengthNotes button,.lenTop a{background:#6540b2;color:white;border:0;border-radius:12px;font:700 15px Montserrat,Arial,sans-serif;padding:12px;text-align:center;justify-content:center}
+.lengthNotes button:disabled{opacity:.5}
+.lengthNotes i{padding:8px;min-width:36px;font-style:normal}
+.lengthNotes h3{margin:18px 0 8px;line-height:1.35}
+.lengthNotes p{font-size:16px;line-height:1.65;margin:10px 0}
+.lengthNotes ol{padding-left:22px}
+.lengthNotes li{margin:8px 0}
+.lenTop,.lenSlider,.lenInputs,.lenEntry,.lenSteps{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lenTop{padding:14px 18px;flex-wrap:wrap;font-size:14px}
+.lenTop>div{flex:1;min-width:135px}
+.lenTop progress{display:block;width:100%;accent-color:#178367;height:12px}
+.lenLab,.lenSteps,.lenMath,.lengthNotes aside{padding:16px;border-radius:16px;background:var(--soft);margin:16px 0}
+.lenLab,.lenMath{text-align:center}
+.lengthNotes aside{border-left:5px solid #e5b522}
+.lenLab svg{display:block;width:100%;height:auto;stroke:none;fill:none;font:700 22px Arial}
+.lenLab svg text{stroke:none}
+.lenLab>b,#lenCalc b,.lenMath{display:block;color:var(--accent);font-weight:800;font-size:clamp(18px,3vw,23px);margin:8px 0;overflow-wrap:anywhere}
+.lenLab label,#lenExplain,#lenCalc{font-size:15px}
+.lenSlider{max-width:480px;margin:10px auto}
+.lenSlider button{width:42px;font-size:20px;padding:8px}
+.lenSlider input{flex:1;min-width:0;accent-color:#7049cb;background:none;padding:0;border:0;height:38px;cursor:pointer}
+.lenSteps{color:var(--accent);gap:2px;text-align:center;padding:16px 8px}
+.lenSteps b{font-size:clamp(18px,3vw,25px)}
+.lenSteps small,.lenSteps span{display:block;font-weight:650;font-size:13px}
+.lenLab h3{margin:0 0 14px}
+.lenInputs :is(input,select),.lenEntry input{background:var(--paper);border:1px solid var(--accent);border-radius:10px;color:inherit;font:inherit;min-width:0;width:0;flex:1;height:46px;padding:6px}
+.lenInputs select{flex:none;width:75px}
+.lenInputs button{font-size:20px;padding:10px}
+#lenCalc{overflow-wrap:anywhere}
+#lenCalc div{font-weight:700;margin:6px 0}
+.lengthNotes .lenHelp{color:var(--accent);background:var(--soft)}
+.chapterOutline li.readyLength{background:#6240aa;color:white;position:relative}
+.chapterOutline li.readyLength:before{background:white;color:#6240aa}
+.readyLength a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;color:white}
+.readyLength a:after{content:'';position:absolute;inset:0}
+.readyLength small{font-size:13px}
+.lengthNotes .printOnly{display:none}
+@media(max-width:600px){
+.lenSteps small{display:none}
+.lenSteps span{font-size:11px}
+.lenSteps{padding:12px 4px}
+.lenLab{padding:12px 7px}
+.lenInputs{flex-wrap:wrap;justify-content:center}
+.lenInputs input{flex:1 0 100%;text-align:center}
+.lenTop a{flex:1 0 100%}
+.lenTop{text-align:center}
+}
+@media print{
+body:has(#vypisky-zs:not([hidden]) .lengthNotes) main{display:block;width:100%}
+body:has(#vypisky-zs:not([hidden]) .lengthNotes) :is(#paper,.sectionHead,.screenOnly,.lenTop){display:none!important}
+.lengthNotes .printOnly{display:block}
+.lengthNotes{font:11pt/1.35 Arial;max-width:none;print-color-adjust:exact}
+.lengthNotes section{margin:0;padding:8px 0;border:none}
+.lengthNotes p{font-size:11pt;line-height:1.45}
+.lengthNotes h2{font-size:16pt;margin:6px 0}
+.lengthNotes h3{margin:10px 0 4px}
+.lengthNotes li{margin:4px 0}
+.lenLab svg{max-width:460px;margin:auto}
+.lenPage+.lenPage{break-before:page}
+.lenPage:before{content:'Matematický svět   /   6. třída   /   Převody jednotek   /   Délka';display:block;color:#12654f;font-weight:bold;border-bottom:2px solid #12654f;padding-bottom:8px}
+}
