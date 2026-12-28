@@ -1,4 +1,3 @@
-import {schoolRoute} from './school.js?v=85'
 import {showLesson} from './teach.js?v=71'
 import {enter} from './play.js?v=67'
 import {parseCard,makeQR} from './cards.mjs?v=18'
@@ -56,21 +55,18 @@ async function read(path) {
   return response.text()
 }
 function render() {
-  if(/^#vypisky-zs-[1-5]$/.test(location.hash))history.replaceState(null,'','#vypisky-zs')
+  if(/^#(?:vypisky|listy|vzorce)(?:-|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
   const id=location.hash.slice(1)
   const card=cards.get(id)
   if (!video.hidden) stop()
-  const sheet=id==='listy'||id==='listy-uhly'
-  const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky'],['vypisky-zs','vypisky-zs'],['vypisky-ss','vypisky-ss']])
-  const school=schoolRoute(id)
-  if(school)routes.set(id,school)
-  const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
+  const routes=new Map([['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa']])
+  const page=card?'detail':routes.get(id)||'modes'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
   const heading=document.querySelector('#'+page+' .sectionHead')
   const label=card?deckNames[id[0]]+' · '+id:heading?.firstElementChild.innerText.replace(/\n+/g,' · ')
-  document.title=page==='portal'?'Matematický svět':(page==='play'?'Desková hra · Online verze':label)+' | Matematický svět'
+  document.title=page==='modes'?'Desková hra | Matematický svět':(page==='play'?'Desková hra · Online verze':label)+' | Matematický svět'
   $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
   $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
   message.textContent=''
@@ -326,63 +322,8 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(location.hash==='#digital')location.hash='hra'
-  else if (location.hash.startsWith('#vypisky-') && $('main>section.study:not([hidden]) .back')) location.hash=$('main>section.study:not([hidden]) .back').hash
-  else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
+  else if(location.hash==='#fyzicka')location.hash='hra'
 })
-
-function dailyChallenge(){
-  const today=new Date()
-  const day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000
-  let step=0
-  const fmt=n=>n.toLocaleString('cs-CZ')
-  function show(){
-    const seed=day+step
-    const a=3+(seed*13)%17, b=2+(seed*7)%11
-    const [question,result,unit,method]=[
-      ['Kolik minut je '+a+' h a '+b+' min?',a*60+b,' min',a+' × 60 + '+b],
-      ['Dva úhly trojúhelníku měří '+(a+30)+'° a '+(b+45)+'°. Kolik měří třetí?',105-a-b,'°','180° − '+(a+30)+'° − '+(b+45)+'°'],
-      ['Čtverec má stranu '+a+' cm. Jaký je jeho obsah?',a*a,' cm²',a+' × '+a],
-      ['Kolik je 25 % z '+(a*12)+'?',a*3,'',a*12+' ÷ 4'],
-      ['Kolik centimetrů je '+a+' m a '+b+' cm?',100*a+b,' cm',a+' × 100 + '+b],
-      ['Krychle má hranu '+b+' cm. Jaký má objem?',b**3,' cm³',b+' × '+b+' × '+b]
-    ][seed%6]
-    $('#dayName').textContent=step?'Procvičování':'Výzva dne'
-    $('.dayTitle time').textContent=step?'Příklad '+(step+1):today.toLocaleDateString('cs-CZ',{day:'numeric',month:'long'})
-    $('#task').textContent=question
-    const options=$('#options'),feedback=$('#feedback'),methodBox=$('#method')
-    options.replaceChildren()
-    feedback.textContent=''
-    methodBox.textContent=method+' = '+fmt(result)+unit
-    function reveal(open){
-      methodBox.hidden=!open
-      $('#explain').textContent=open?'Skrýt postup':'Ukázat postup'
-      $('#explain').setAttribute('aria-expanded',String(open))
-    }
-    reveal(false)
-    $('#explain').onclick=()=>reveal(methodBox.hidden)
-    const gap=Math.max(2,Math.round(result/8))
-    const choices=[result-gap,result+gap]
-    choices.splice((a*2+b)%3,0,result)
-    for(const choice of choices){
-      const option=add(options,'button',fmt(choice)+unit)
-      option.onclick=()=>{
-        if(choice===result){
-          option.classList.add('right')
-          feedback.textContent='Správně!'
-          for(const btn of options.children)btn.disabled=true
-          reveal(true)
-        }else{
-          option.classList.add('wrong')
-          option.disabled=true
-          feedback.textContent='Zkus to ještě jednou nebo si odkryj postup.'
-        }
-      }
-    }
-  }
-  $('#another').onclick=()=>{step++;show()}
-  show()
-}
-dailyChallenge()
 
 const themeButton=$('#theme')
 function applyTheme(){
@@ -413,12 +354,13 @@ function showHits(query=$('#finder input'),hits=$('#hits')){
       if(action)requestAnimationFrame(action)
     }
   }
-  for(const a of document.querySelectorAll('#portal nav a'))hit(a.querySelector('span').firstChild.textContent,a.hash.slice(1),'Hlavní nabídka',a.querySelector('small').textContent)
-  if(!term)return
+  hit('Fyzická verze','fyzicka','Desková hra','kartičky')
   hit('Online verze','digital','Desková hra','místnost')
+  if(!term)return
   hit('Pravidla hry','fyzicka','Desková hra','bodování události',showRules)
-  if(['hra','digital','fyzicka','uhly','prevody','telesa','local','online'].includes(location.hash.slice(1))||cards.has(location.hash.slice(1))){
+  {
     hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
+    hit('Geometrická tělesa','telesa','Kartičky')
     hit('Úhly','uhly','Kartičky')
     hit('Převody jednotek','prevody','Kartičky')
     for(const card of cards.values()){
