@@ -24,14 +24,12 @@ const basic=[
  ]],
  ['mereni','Měření a výpočty','cm',[
   [6,"Převody jednotek","Délka|Hmotnost|Čas|Obsah|Objem|Litry|Rychlost"],
-  [6,"Čas","Jednotky času|Časové intervaly|Jízdní řády"],
   [6,"Obvod a obsah","Čtverec|Obdélník|Složené obrazce"],
   [6,"Povrch a objem krychle a kvádru","Jednotky povrchu a objemu|Výpočet povrchu|Výpočet objemu"],
   [6,"Odhad a přesnost měření","Volba měřidla a jednotky|Čtení stupnice|Odhad délky, obsahu a objemu|Odchylka měření"],
   [7,"Obsah trojúhelníků a čtyřúhelníků","Základna a výška|Trojúhelník|Rovnoběžník|Lichoběžník"],
   [7,"Povrch a objem hranolu","Podstava|Plášť|Povrch|Objem"],
   [7,"Měřítko mapy a plánu","Význam zápisu 1 : n|Vzdálenost na mapě|Skutečná vzdálenost|Plány místností"],
-  [7,"Rychlost, dráha a čas","Převod mezi km/h a m/s|Výpočet dráhy, času a rychlosti|Průměrná rychlost"],
   [8,"Pythagorova věta","Odvěsny a přepona|Výpočet délky strany|Úhlopříčky"],
   [8,"Délka kružnice a obsah kruhu","Číslo π|Délka kružnice|Obsah kruhu"],
   [8,"Povrch a objem válce","Obsah podstavy|Plášť válce|Objem válce"],
@@ -278,10 +276,6 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
    for(const parent of parents){
     const chapter=parent+'-'+slug(name)
     page(chapter,name,parent,{entry,group,parents})
-    if(code==='zs'&&(name==='Čas'||name==='Rychlost, dráha a čas')){
-     const key=name==='Čas'?'cas':'rychlost'
-     page(chapter,name,parent,{lesson:main=>unitLesson(main,key),year:g})
-    }
     if(code==='zs'&&name==='Převody jednotek'){
      for(const label of ['Čas','Obsah','Objem','Litry','Rychlost']){
       const key=slug(label)
@@ -311,7 +305,17 @@ function tile(parent,target,symbol,name,hue,examples){
  if(examples)node(copy,'small',examples)
  return a
 }
+const formerLessons={
+ 'vypisky-zs-6-cas':'vypisky-zs-6-prevody-jednotek-cas',
+ 'vypisky-zs-7-rychlost-draha-a-cas':'vypisky-zs-6-prevody-jednotek-rychlost',
+ 'vypisky-zs-mereni-cas':'vypisky-zs-mereni-prevody-jednotek-cas',
+ 'vypisky-zs-mereni-rychlost-draha-a-cas':'vypisky-zs-mereni-prevody-jednotek-rychlost'
+}
 export function schoolRoute(id){
+ if(Object.hasOwn(formerLessons,id)){
+  id=formerLessons[id]
+  history.replaceState(null,'','#'+id)
+ }
  if(id==='vypisky-zs-prevody')id='vypisky-zs-mereni-prevody-jednotek'
  const data=pages.get(id)
  if(!data)return
