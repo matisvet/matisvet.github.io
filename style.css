@@ -633,13 +633,6 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
 #vypisky .high{--tone:#3b4e9a;background:linear-gradient(115deg,#edf0ff,#ccdcff)}
 .dark #vypisky .basic{--tone:#a6f6dd;background:linear-gradient(115deg,#12352e,#135b46)}
 .dark #vypisky .high{--tone:#c3dfff;background:linear-gradient(115deg,#162e50,#275785)}
-#vypisky .school>summary{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:clamp(19px,4vw,28px);list-style:none}
-#vypisky .school>summary::-webkit-details-marker{display:none}
-#vypisky .school>summary b{display:grid;place-items:center;flex:none;width:2.5em;height:2.5em;border-radius:16px;background:#ffffffa8;color:#21374e;font-size:.8em}
-#vypisky .school>summary:after{content:'+';font-size:26px;margin-left:auto;color:var(--tone)}
-#vypisky .school[open]>summary:after{content:'−'}
-#vypisky .school details{padding:clamp(14px,2vw,20px);overflow-wrap:anywhere}
-#vypisky .school details summary{font-size:clamp(16px,2.4vw,20px);line-height:1.35}
-#vypisky .school summary span{font-size:14px}
-#vypisky .ref{margin-bottom:0;font-size:14px}
-#vypisky .ref a{color:inherit;text-decoration:underline}
+#vypisky .schoolPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin-top:20px}
+#vypisky .schoolPair a{display:grid;place-items:center;min-height:clamp(112px,20vw,180px);color:var(--tone);font-size:clamp(18px,3.8vw,30px);font-weight:750;line-height:1.25;text-align:center;white-space:normal;text-wrap:balance;letter-spacing:-.03em}
+#vypisky .schoolPair a:hover{filter:brightness(1.05)}

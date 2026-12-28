@@ -197,7 +197,7 @@ function render() {
   const card=cards.get(id)
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
-  const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky']])
+  const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky'],['vypisky-zs','vypisky-zs'],['vypisky-ss','vypisky-ss']])
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -480,6 +480,7 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !boardView.hidden || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(location.hash==='#digital')location.hash='hra'
+  else if (['#vypisky-zs','#vypisky-ss'].includes(location.hash)) location.hash='vypisky'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
 
