@@ -1,4 +1,4 @@
-import {showLesson} from './teach.js?v=72'
+import {showLesson} from './teach.js?v=73'
 import {enter} from './play.js?v=93'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
@@ -88,20 +88,7 @@ function render() {
   if(id.startsWith('G-')){
     context.style.setProperty('--deck','#103F8C')
     context.style.setProperty('--wave','#C9E4FA')
-    const preview=document.createElement('figure')
-    preview.style.textAlign='center'
-    const picture=add(preview,'img','')
-    picture.style.cssText='display:block;width:min(100%,300px);height:auto;margin:16px auto'
-    const toggle=add(preview,'button','')
-    let reverse=false
-    function flip(){
-      picture.src='karty/'+(reverse?'ruby':'svg')+'/'+id+'.svg'
-      picture.alt=(reverse?'QR kód pro ':'Náčrt úlohy ')+id
-      toggle.textContent=reverse?'Ukázat líc':'Ukázat rub s QR kódem'
-    }
-    toggle.onclick=()=>{reverse=!reverse;flip()}
-    flip()
-    showLesson(lesson,id,card,preview)
+    showLesson(lesson,id,card)
     add(lesson,'a','Zpět na geometrii').href='#telesa'
   }else showLesson(lesson,id,card.guide||card)
   const actions=add(detail,'div','','cardActions')
