@@ -7,7 +7,7 @@ const video = $('#scanner video')
 const detail = $('#detail')
 const cards = new Map()
 const galleries={}
-const deckNames={'P':'Převody jednotek','U':'Úhly'}
+const deckNames={'G':'Geometrie','P':'Převody jednotek','U':'Úhly'}
 function addLevel(row,card){
   add(row,'b',card.level,'difficulty').dataset.level=card.level
 }
@@ -69,15 +69,15 @@ function render() {
   const heading=document.querySelector('#'+page+' .sectionHead')
   const label=card?deckNames[id[0]]+' · '+id:heading?.firstElementChild.innerText.replace(/\n+/g,' · ')
   document.title=page==='modes'?'Desková hra | Matematický svět':(page==='play'?'Desková hra · Online verze':label)+' | Matematický svět'
-  $('header nav').hidden=!card && !['home','units','uhly','telesa'].includes(page)
-  $('#printBtn').lastChild.textContent=card?'Tisk kartičky':['prevody','uhly'].includes(id)?'Tisk balíčku':'Tisk 12 kartiček s postupem'
+  $('header nav').hidden=!card && !['units','uhly','telesa'].includes(page)
+  $('#printBtn').lastChild.textContent=card?'Tisk kartičky':'Tisk balíčku'
   message.textContent=''
   enter(id,cards)
   window.scrollTo(0,0)
-  if(page==='units'||page==='uhly')galleries[page].show()
+  if(galleries[page])galleries[page].show()
   if (!card) { detail.replaceChildren();return }
   detail.replaceChildren()
-  const context=add(detail,'div','','sectionHead compact '+(id.startsWith('U')?'mint':'gold'))
+  const context=add(detail,'div','','sectionHead compact '+(id.startsWith('U')?'mint':id.startsWith('G')?'blue':'gold'))
   add(context,'span','Desková hra · '+deckNames[id[0]],'cardSection')
   const row=add(detail,'div','','row')
   addLevel(row,card)
@@ -85,7 +85,33 @@ function render() {
   add(detail,'h1',card.question)
   const lesson=add(detail,'div','')
   lesson.id='studySteps'
-  showLesson(lesson,id,card.guide||card)
+  if(id.startsWith('G-')){
+    context.style.setProperty('--deck','#103F8C')
+    context.style.setProperty('--wave','#C9E4FA')
+    const picture=add(lesson,'img','')
+    picture.style.cssText='display:block;width:min(100%,300px);height:auto;margin:16px auto'
+    const toggle=add(lesson,'button','')
+    let reverse=false
+    function flip(){
+      picture.src='karty/'+(reverse?'ruby':'svg')+'/'+id+'.svg'
+      picture.alt=(reverse?'QR kód pro ':'Náčrt úlohy ')+id
+      toggle.textContent=reverse?'Ukázat líc':'Ukázat rub s QR kódem'
+    }
+    toggle.onclick=()=>{reverse=!reverse;flip()}
+    flip()
+    add(lesson,'h2','Postup řešení')
+    const list=add(lesson,'ol','')
+    card.method.forEach((line,i)=>{
+      const item=add(list,'li','')
+      const heading=add(item,'h3','')
+      add(heading,'span',String(i+1))
+      heading.append(line)
+    })
+    const answer=add(lesson,'section','','solution')
+    add(answer,'h2','Výsledek')
+    add(answer,'strong',card.result)
+    add(lesson,'a','Zpět na geometrii').href='#telesa'
+  }else showLesson(lesson,id,card.guide||card)
   const actions=add(detail,'div','','cardActions')
   add(actions,'a','Zpět na fyzickou hru').href='#fyzicka'
   add(actions,'button','SKENOVAT').onclick=openScanner
@@ -300,12 +326,15 @@ try {
   const ids=JSON.parse(await read('karty/index.json'))
   const catalog=JSON.parse(await read('karty/catalog.json?v=44'))
   const solutions=JSON.parse(await read('karty/guided.json?v=71'))
+  const geometry=JSON.parse(await read('karty/geometry.json?v=1'))
+  for(const c of geometry)cards.set(c.id,{...c,title:deckNames.G})
   for(const c of catalog)cards.set(c.id,{...c,title:deckNames[c.id[0]],...solutions[c.id]})
   for(const id of ids){
     const original=cards.get(id)
     const solution=parseCard(id,await read('karty/'+id+'.md'))
     cards.set(id,{...original,...solution,guide:original,featured:true})
   }
+  galleries.telesa=gallery($('#telesa'),'G-')
   galleries.units=gallery($('#units'),'P-')
   galleries.uhly=gallery($('#uhly'),'U-')
   for(const [index,slot] of document.querySelectorAll('#game .categories small').entries()){
@@ -360,10 +389,9 @@ function showHits(query=$('#finder input'),hits=$('#hits')){
   hit('Proti počítači','solo','Online verze','sám soupeř')
   hit('Na jednom zařízení','local','Online verze','hráči kategorie')
   if(!term)return
-  hit('Pravidla hry','fyzicka','Desková hra','bodování události',showRules)
   {
     hit('Skener QR kódů','fyzicka','Fyzická verze','kartičky')
-    hit('Geometrická tělesa','telesa','Kartičky')
+    hit('Geometrie','telesa','Kartičky')
     hit('Úhly','uhly','Kartičky')
     hit('Převody jednotek','prevody','Kartičky')
     for(const card of cards.values()){
@@ -410,17 +438,3 @@ homeQuery.onkeydown=e=>{
 $('#homeSearch button').onclick=submitSearch
 document.addEventListener('click',e=>{if(!e.target.closest('#homeSearch'))homeHits.hidden=true})
 window.addEventListener('hashchange',clearHomeSearch)
-
-function showRules(){
-  const rules=$('#rules')
-  rules.tabIndex=-1
-  rules.focus({preventScroll:true})
-  rules.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-}
-$('#ruleLink').onclick=showRules
-document.querySelectorAll('#players button').forEach((btn,i)=>{
-  btn.onclick=()=>{
-    for(const child of btn.parentElement.children)child.setAttribute('aria-pressed',String(btn===child))
-    $('#target').textContent=[35,25,20][i]+' bodů'
-  }
-})

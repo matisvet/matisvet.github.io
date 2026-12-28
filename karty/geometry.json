@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "G-001",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah čtverce se stranou 8 cm.",
+    "method": [
+      "S = a² = 8²"
+    ],
+    "result": "64 cm²"
+  },
+  {
+    "id": "G-002",
+    "level": "TĚŽKÁ",
+    "question": "Z obdélníku 12 × 8 cm vyřízneme v každém rohu čtverec se stranou 2 cm. Urči zbývající obsah a obvod.",
+    "method": [
+      "S = 12 × 8 − 4 × 2²",
+      "V každém rohu nahradí dvě odebrané hrany dvě stejně dlouhé nové.",
+      "o = 2 × (12 + 8)"
+    ],
+    "result": "88 cm², obvod 40 cm"
+  },
+  {
+    "id": "G-003",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku válce s objemem 200π cm³ a poloměrem 5 cm.",
+    "method": [
+      "v = V / (πr²) = 200π / (25π)"
+    ],
+    "result": "8 cm"
+  },
+  {
+    "id": "G-004",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch krychle s hranou 6 cm.",
+    "method": [
+      "S = 6a² = 6 × 6²"
+    ],
+    "result": "216 cm²"
+  },
+  {
+    "id": "G-005",
+    "level": "STŘEDNÍ",
+    "question": "Urči obsah rovnoramenného trojúhelníku se základnou 12 cm a rameny 10 cm.",
+    "method": [
+      "v = √(10² − 6²) = 8 cm",
+      "S = 12 × 8 / 2"
+    ],
+    "result": "48 cm²"
+  },
+  {
+    "id": "G-006",
+    "level": "TĚŽKÁ",
+    "question": "Dvě krychle s hranou 4 cm slepíme celými stěnami. Urči povrch vzniklého tělesa.",
+    "method": [
+      "Dvě slepené stěny jsou uvnitř.",
+      "S = (12 − 2) × 4²"
+    ],
+    "result": "160 cm²"
+  },
+  {
+    "id": "G-007",
+    "level": "STŘEDNÍ",
+    "question": "Čtverec má obsah 144 cm². Vypočítej jeho obvod.",
+    "method": [
+      "a = √144 = 12 cm",
+      "o = 4 × 12"
+    ],
+    "result": "48 cm"
+  },
+  {
+    "id": "G-008",
+    "level": "TĚŽKÁ",
+    "question": "Obdélník má obvod 48 cm a délku dvojnásobnou oproti šířce. Urči jeho obsah.",
+    "method": [
+      "2 × (2x + x) = 48, tedy x = 8 cm",
+      "S = 16 × 8"
+    ],
+    "result": "128 cm²"
+  },
+  {
+    "id": "G-009",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kruhu s poloměrem 7 cm.",
+    "method": [
+      "o = 2πr = 2π × 7"
+    ],
+    "result": "14π cm"
+  },
+  {
+    "id": "G-010",
+    "level": "TĚŽKÁ",
+    "question": "Z krychle s hranou 8 cm odřízneme v jednom rohu krychličku s hranou 2 cm. Urči zbývající objem.",
+    "method": [
+      "V = 8³ − 2³"
+    ],
+    "result": "504 cm³"
+  },
+  {
+    "id": "G-011",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kvádru o rozměrech 4 × 5 × 8 cm.",
+    "method": [
+      "V = abc = 4 × 5 × 8"
+    ],
+    "result": "160 cm³"
+  },
+  {
+    "id": "G-012",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej úhlopříčku obdélníku se stranami 9 cm a 12 cm.",
+    "method": [
+      "u = √(9² + 12²)"
+    ],
+    "result": "15 cm"
+  },
+  {
+    "id": "G-013",
+    "level": "LEHKÁ",
+    "question": "Urči obsah trojúhelníku se stranou 10 cm a příslušnou výškou 6 cm.",
+    "method": [
+      "S = av / 2 = 10 × 6 / 2"
+    ],
+    "result": "30 cm²"
+  },
+  {
+    "id": "G-014",
+    "level": "TĚŽKÁ",
+    "question": "Čtverec má stejný obvod jako obdélník 18 × 10 cm. O kolik se liší jejich obsahy?",
+    "method": [
+      "a = 2 × (18 + 10) / 4 = 14 cm",
+      "ΔS = 14² − 18 × 10"
+    ],
+    "result": "16 cm²"
+  },
+  {
+    "id": "G-015",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej poloměr kruhu s obsahem 81π cm².",
+    "method": [
+      "r = √(S / π) = √81"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-016",
+    "level": "LEHKÁ",
+    "question": "Kolik hran, stěn a vrcholů má krychle?",
+    "method": [
+      "Dvě čtvercové podstavy mají po čtyřech hranách a vrcholech. Přidej čtyři boční hrany a čtyři boční stěny."
+    ],
+    "result": "12 hran, 6 stěn a 8 vrcholů"
+  },
+  {
+    "id": "G-017",
+    "level": "STŘEDNÍ",
+    "question": "Kvádr má objem 360 cm³ a podstavu 9 × 5 cm. Urči jeho výšku.",
+    "method": [
+      "v = V / (ab) = 360 / (9 × 5)"
+    ],
+    "result": "8 cm"
+  },
+  {
+    "id": "G-018",
+    "level": "TĚŽKÁ",
+    "question": "Do čtverce se stranou 14 cm je vepsán kruh. Urči obsah části čtverce mimo kruh.",
+    "method": [
+      "r = 14 / 2 = 7 cm",
+      "S = 14² − π × 7²"
+    ],
+    "result": "(196 − 49π) cm²"
+  },
+  {
+    "id": "G-019",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah kosočtverce s úhlopříčkami 12 cm a 16 cm.",
+    "method": [
+      "S = ef / 2 = 12 × 16 / 2"
+    ],
+    "result": "96 cm²"
+  },
+  {
+    "id": "G-020",
+    "level": "TĚŽKÁ",
+    "question": "Rovnoramenný trojúhelník má obvod 36 cm a základnu 10 cm. Urči jeho obsah.",
+    "method": [
+      "Rameno měří (36 − 10) / 2 = 13 cm.",
+      "v = √(13² − 5²) = 12 cm",
+      "S = 10 × 12 / 2"
+    ],
+    "result": "60 cm²"
+  },
+  {
+    "id": "G-021",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kosodélníku se stranou 9 cm a příslušnou výškou 4 cm.",
+    "method": [
+      "S = av = 9 × 4"
+    ],
+    "result": "36 cm²"
+  },
+  {
+    "id": "G-022",
+    "level": "TĚŽKÁ",
+    "question": "Krychle má povrch 384 cm². Vypočítej její objem.",
+    "method": [
+      "a = √(384 / 6) = 8 cm",
+      "V = 8³"
+    ],
+    "result": "512 cm³"
+  },
+  {
+    "id": "G-023",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem válce s poloměrem 3 cm a výškou 10 cm.",
+    "method": [
+      "V = πr²v = π × 3² × 10"
+    ],
+    "result": "90π cm³"
+  },
+  {
+    "id": "G-024",
+    "level": "STŘEDNÍ",
+    "question": "Lichoběžník má obsah 72 cm² a základny 10 cm a 14 cm. Urči jeho výšku.",
+    "method": [
+      "v = 2S / (a + c) = 144 / 24"
+    ],
+    "result": "6 cm"
+  },
+  {
+    "id": "G-025",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod obdélníku se stranami 12 cm a 7 cm.",
+    "method": [
+      "o = 2 × (12 + 7)"
+    ],
+    "result": "38 cm"
+  },
+  {
+    "id": "G-026",
+    "level": "TĚŽKÁ",
+    "question": "Kvádr 12 × 8 × 6 cm rozdělíme na krychle s hranou 2 cm. Kolik krychlí vznikne?",
+    "method": [
+      "Po jednotlivých hranách se vejde 6, 4 a 3 krychle.",
+      "6 × 4 × 3"
+    ],
+    "result": "72 krychlí"
+  },
+  {
+    "id": "G-027",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej hranu krychle s objemem 343 cm³.",
+    "method": [
+      "a = ∛343"
+    ],
+    "result": "7 cm"
+  },
+  {
+    "id": "G-028",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah lichoběžníku se základnami 8 cm a 12 cm a výškou 5 cm.",
+    "method": [
+      "S = (8 + 12) × 5 / 2"
+    ],
+    "result": "50 cm²"
+  },
+  {
+    "id": "G-029",
+    "level": "STŘEDNÍ",
+    "question": "Pravoúhlý trojúhelník má přeponu 13 cm a odvěsnu 5 cm. Urči druhou odvěsnu.",
+    "method": [
+      "b = √(13² − 5²)"
+    ],
+    "result": "12 cm"
+  },
+  {
+    "id": "G-030",
+    "level": "TĚŽKÁ",
+    "question": "Poloměr kruhu se zvětší o 20 %. O kolik procent se zvětší jeho obsah?",
+    "method": [
+      "Nový poloměr je 1,2násobkem původního.",
+      "S₂ / S₁ = 1,2² = 1,44"
+    ],
+    "result": "Zvětší se o 44 %."
+  },
+  {
+    "id": "G-031",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch válce s poloměrem 4 cm a výškou 6 cm.",
+    "method": [
+      "S = 2πr(r + v) = 8π × 10"
+    ],
+    "result": "80π cm²"
+  },
+  {
+    "id": "G-032",
+    "level": "TĚŽKÁ",
+    "question": "Čtyři krychle s hranou 3 cm slepíme do jedné přímé řady. Urči povrch vzniklého tělesa.",
+    "method": [
+      "Každý ze tří spojů skryje dvě stěny.",
+      "S = (4 × 6 − 3 × 2) × 3²"
+    ],
+    "result": "162 cm²"
+  },
+  {
+    "id": "G-033",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem jehlanu se čtvercovou podstavou o straně 6 cm a výškou 9 cm.",
+    "method": [
+      "V = a²v / 3 = 6² × 9 / 3"
+    ],
+    "result": "108 cm³"
+  },
+  {
+    "id": "G-034",
+    "level": "TĚŽKÁ",
+    "question": "Kosočtverec má úhlopříčky 10 cm a 24 cm. Vypočítej jeho obvod.",
+    "method": [
+      "Úhlopříčky se půlí a jsou kolmé.",
+      "a = √(5² + 12²) = 13 cm",
+      "o = 4 × 13"
+    ],
+    "result": "52 cm"
+  },
+  {
+    "id": "G-035",
+    "level": "LEHKÁ",
+    "question": "Kolik hran, stěn a vrcholů má trojboký hranol?",
+    "method": [
+      "Pro hranol s n = 3 platí: 3n hran, n + 2 stěn a 2n vrcholů."
+    ],
+    "result": "9 hran, 5 stěn a 6 vrcholů"
+  },
+  {
+    "id": "G-036",
+    "level": "STŘEDNÍ",
+    "question": "Obdélník má obsah 96 cm² a délku 12 cm. Urči jeho obvod.",
+    "method": [
+      "b = 96 / 12 = 8 cm",
+      "o = 2 × (12 + 8)"
+    ],
+    "result": "40 cm"
+  },
+  {
+    "id": "G-037",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kosočtverce se stranou 9 cm.",
+    "method": [
+      "o = 4a = 4 × 9"
+    ],
+    "result": "36 cm"
+  },
+  {
+    "id": "G-038",
+    "level": "TĚŽKÁ",
+    "question": "Z kruhu s poloměrem 10 cm vyřízneme soustředný kruh s poloměrem 6 cm. Urči obsah mezikruží.",
+    "method": [
+      "S = π(R² − r²) = π(100 − 36)"
+    ],
+    "result": "64π cm²"
+  },
+  {
+    "id": "G-039",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem koule s průměrem 12 cm.",
+    "method": [
+      "r = 12 / 2 = 6 cm",
+      "V = 4π × 6³ / 3"
+    ],
+    "result": "288π cm³"
+  },
+  {
+    "id": "G-040",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kruhu s průměrem 10 cm.",
+    "method": [
+      "r = 10 / 2 = 5 cm",
+      "S = π × 5²"
+    ],
+    "result": "25π cm²"
+  },
+  {
+    "id": "G-041",
+    "level": "STŘEDNÍ",
+    "question": "Kosodélník má obsah 84 cm² a stranu 12 cm. Urči příslušnou výšku.",
+    "method": [
+      "v = S / a = 84 / 12"
+    ],
+    "result": "7 cm"
+  },
+  {
+    "id": "G-042",
+    "level": "TĚŽKÁ",
+    "question": "Čtverec má úhlopříčku 10√2 cm. Urči jeho obsah a obvod.",
+    "method": [
+      "a = 10√2 / √2 = 10 cm",
+      "S = 10², o = 4 × 10"
+    ],
+    "result": "100 cm², obvod 40 cm"
+  },
+  {
+    "id": "G-043",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej tělesovou úhlopříčku kvádru 3 × 4 × 12 cm.",
+    "method": [
+      "u = √(3² + 4² + 12²)"
+    ],
+    "result": "13 cm"
+  },
+  {
+    "id": "G-044",
+    "level": "TĚŽKÁ",
+    "question": "Krychle s hranou 6 cm je rozdělena na osm stejných krychlí. Urči součet jejich povrchů.",
+    "method": [
+      "Nová hrana měří 6 / 2 = 3 cm.",
+      "8 × 6 × 3²"
+    ],
+    "result": "432 cm²"
+  },
+  {
+    "id": "G-045",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kužele s poloměrem 3 cm a výškou 8 cm.",
+    "method": [
+      "V = πr²v / 3 = π × 3² × 8 / 3"
+    ],
+    "result": "24π cm³"
+  },
+  {
+    "id": "G-046",
+    "level": "TĚŽKÁ",
+    "question": "K obdélníku 12 × 8 cm připojíme zvenčí půlkruh o průměru 8 cm. Urči obsah a obvod útvaru.",
+    "method": [
+      "r = 8 / 2 = 4 cm",
+      "S = 12 × 8 + π × 4² / 2",
+      "o = 2 × 12 + 8 + 4π"
+    ],
+    "result": "(96 + 8π) cm², obvod (32 + 4π) cm"
+  },
+  {
+    "id": "G-047",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch koule s poloměrem 5 cm.",
+    "method": [
+      "S = 4πr² = 4π × 5²"
+    ],
+    "result": "100π cm²"
+  },
+  {
+    "id": "G-048",
+    "level": "STŘEDNÍ",
+    "question": "Jehlan má objem 180 cm³ a obsah podstavy 60 cm². Urči jeho výšku.",
+    "method": [
+      "v = 3V / Sₚ = 3 × 180 / 60"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-049",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod trojúhelníku se stranami 7 cm, 8 cm a 10 cm.",
+    "method": [
+      "o = 7 + 8 + 10"
+    ],
+    "result": "25 cm"
+  },
+  {
+    "id": "G-050",
+    "level": "TĚŽKÁ",
+    "question": "Hranu krychle zvětšíme z 5 cm na 10 cm. Kolikrát se zvětší její povrch a objem?",
+    "method": [
+      "Hrana se zvětší 10 / 5 = 2krát.",
+      "Poměr povrchů je 2², poměr objemů 2³."
+    ],
+    "result": "Povrch 4krát, objem 8krát."
+  },
+  {
+    "id": "G-051",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch kvádru o rozměrech 4 × 6 × 9 cm.",
+    "method": [
+      "S = 2 × (4 × 6 + 4 × 9 + 6 × 9)"
+    ],
+    "result": "228 cm²"
+  },
+  {
+    "id": "G-052",
+    "level": "LEHKÁ",
+    "question": "Kolik vrcholů, hran a stěn má čtyřboký jehlan?",
+    "method": [
+      "Ke čtyřem vrcholům podstavy přidej vrchol jehlanu. Každé straně podstavy odpovídá jedna boční hrana a jedna boční stěna."
+    ],
+    "result": "5 vrcholů, 8 hran a 5 stěn"
+  },
+  {
+    "id": "G-053",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah pravoúhlého trojúhelníku s odvěsnami 8 cm a 15 cm.",
+    "method": [
+      "S = 8 × 15 / 2"
+    ],
+    "result": "60 cm²"
+  },
+  {
+    "id": "G-054",
+    "level": "TĚŽKÁ",
+    "question": "Obdélník má úhlopříčku 25 cm a jednu stranu 7 cm. Urči jeho obsah a obvod.",
+    "method": [
+      "b = √(25² − 7²) = 24 cm",
+      "S = 7 × 24, o = 2 × (7 + 24)"
+    ],
+    "result": "168 cm², obvod 62 cm"
+  },
+  {
+    "id": "G-055",
+    "level": "STŘEDNÍ",
+    "question": "Kruh má obvod 24π cm. Vypočítej jeho obsah.",
+    "method": [
+      "r = 24π / (2π) = 12 cm",
+      "S = π × 12²"
+    ],
+    "result": "144π cm²"
+  },
+  {
+    "id": "G-056",
+    "level": "TĚŽKÁ",
+    "question": "Z válce s poloměrem 6 cm a výškou 10 cm vyvrtáme souosý otvor s poloměrem 2 cm. Urči objem zbytku.",
+    "method": [
+      "Sₚ = π(6² − 2²) = 32π cm²",
+      "V = 32π × 10"
+    ],
+    "result": "320π cm³"
+  },
+  {
+    "id": "G-057",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem krychle s hranou 9 cm.",
+    "method": [
+      "V = a³ = 9³"
+    ],
+    "result": "729 cm³"
+  },
+  {
+    "id": "G-058",
+    "level": "TĚŽKÁ",
+    "question": "Rovnoramenný lichoběžník má základny 18 cm a 8 cm a ramena 13 cm. Urči jeho obsah.",
+    "method": [
+      "Polovina rozdílu základen je 5 cm.",
+      "v = √(13² − 5²) = 12 cm",
+      "S = (18 + 8) × 12 / 2"
+    ],
+    "result": "156 cm²"
+  },
+  {
+    "id": "G-059",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah obdélníku se stranami 15 cm a 8 cm.",
+    "method": [
+      "S = ab = 15 × 8"
+    ],
+    "result": "120 cm²"
+  },
+  {
+    "id": "G-060",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku kužele s objemem 48π cm³ a poloměrem 4 cm.",
+    "method": [
+      "v = 3V / (πr²) = 144π / (16π)"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-061",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kosodélníku se stranami 7 cm a 11 cm.",
+    "method": [
+      "o = 2 × (7 + 11)"
+    ],
+    "result": "36 cm"
+  },
+  {
+    "id": "G-062",
+    "level": "TĚŽKÁ",
+    "question": "Dva kvádry 8 × 6 × 4 cm spojíme stěnami 6 × 4 cm. Urči povrch vzniklého tělesa.",
+    "method": [
+      "S jednoho kvádru = 2 × (48 + 32 + 24) = 208 cm²",
+      "S = 2 × 208 − 2 × 6 × 4"
+    ],
+    "result": "368 cm²"
+  },
+  {
+    "id": "G-063",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej stranu čtverce s obvodem 52 cm.",
+    "method": [
+      "a = o / 4 = 52 / 4"
+    ],
+    "result": "13 cm"
+  },
+  {
+    "id": "G-064",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah pláště válce s poloměrem 5 cm a výškou 8 cm.",
+    "method": [
+      "S = 2πrv = 2π × 5 × 8"
+    ],
+    "result": "80π cm²"
+  },
+  {
+    "id": "G-065",
+    "level": "STŘEDNÍ",
+    "question": "Kosočtverec má obsah 120 cm² a stranu 15 cm. Urči jeho výšku.",
+    "method": [
+      "v = S / a = 120 / 15"
+    ],
+    "result": "8 cm"
+  },
+  {
+    "id": "G-066",
+    "level": "TĚŽKÁ",
+    "question": "Do kruhu s průměrem 10 cm je vepsán čtverec. Vypočítej obsah čtverce.",
+    "method": [
+      "Úhlopříčka čtverce je průměrem kruhu.",
+      "S = u² / 2 = 10² / 2"
+    ],
+    "result": "50 cm²"
+  },
+  {
+    "id": "G-067",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem hranolu s obsahem podstavy 35 cm² a výškou 12 cm.",
+    "method": [
+      "V = Sₚ × v = 35 × 12"
+    ],
+    "result": "420 cm³"
+  },
+  {
+    "id": "G-068",
+    "level": "TĚŽKÁ",
+    "question": "Kvádr má čtvercovou podstavu o straně 6 cm a povrch 216 cm². Urči jeho objem.",
+    "method": [
+      "216 = 2 × 6² + 4 × 6 × v",
+      "v = (216 − 72) / 24 = 6 cm",
+      "V = 6² × 6"
+    ],
+    "result": "216 cm³"
+  },
+  {
+    "id": "G-069",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah trojúhelníku se stranou 14 cm a příslušnou výškou 9 cm.",
+    "method": [
+      "S = 14 × 9 / 2"
+    ],
+    "result": "63 cm²"
+  },
+  {
+    "id": "G-070",
+    "level": "TĚŽKÁ",
+    "question": "Dva podobné trojúhelníky mají poměr odpovídajících stran 2 : 3. Menší má obsah 24 cm². Urči obsah většího.",
+    "method": [
+      "Poměr obsahů je druhá mocnina poměru stran.",
+      "S₂ = 24 × (3/2)²"
+    ],
+    "result": "54 cm²"
+  },
+  {
+    "id": "G-071",
+    "level": "LEHKÁ",
+    "question": "Vypočítej průměr kružnice s poloměrem 13 cm.",
+    "method": [
+      "d = 2r = 2 × 13"
+    ],
+    "result": "26 cm"
+  },
+  {
+    "id": "G-072",
+    "level": "STŘEDNÍ",
+    "question": "Krychle má povrch 294 cm². Urči délku její hrany.",
+    "method": [
+      "a = √(294 / 6)"
+    ],
+    "result": "7 cm"
+  },
+  {
+    "id": "G-073",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem koule s poloměrem 3 cm.",
+    "method": [
+      "V = 4π × 3³ / 3"
+    ],
+    "result": "36π cm³"
+  },
+  {
+    "id": "G-074",
+    "level": "TĚŽKÁ",
+    "question": "Z obdélníku 20 × 12 cm vyřízneme uprostřed čtverec se stranou 6 cm. Urči obsah a celkovou délku hranice zbytku.",
+    "method": [
+      "S = 20 × 12 − 6²",
+      "o = 2 × (20 + 12) + 4 × 6"
+    ],
+    "result": "204 cm², délka hranice 88 cm"
+  },
+  {
+    "id": "G-075",
+    "level": "STŘEDNÍ",
+    "question": "Lichoběžník má obsah 90 cm², výšku 6 cm a jednu základnu 12 cm. Urči druhou základnu.",
+    "method": [
+      "a + c = 2 × 90 / 6 = 30 cm",
+      "c = 30 − 12"
+    ],
+    "result": "18 cm"
+  },
+  {
+    "id": "G-076",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod čtverce se stranou 13 cm.",
+    "method": [
+      "o = 4 × 13"
+    ],
+    "result": "52 cm"
+  },
+  {
+    "id": "G-077",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej úhlopříčku čtverce se stranou 7 cm.",
+    "method": [
+      "u = √(7² + 7²)"
+    ],
+    "result": "7√2 cm"
+  },
+  {
+    "id": "G-078",
+    "level": "TĚŽKÁ",
+    "question": "Kužel má poloměr 5 cm a výšku 12 cm. Urči jeho celkový povrch.",
+    "method": [
+      "s = √(5² + 12²) = 13 cm",
+      "S = π × 5 × (5 + 13)"
+    ],
+    "result": "90π cm²"
+  },
+  {
+    "id": "G-079",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch koule s průměrem 14 cm.",
+    "method": [
+      "r = 14 / 2 = 7 cm",
+      "S = 4π × 7²"
+    ],
+    "result": "196π cm²"
+  },
+  {
+    "id": "G-080",
+    "level": "TĚŽKÁ",
+    "question": "Pravoúhlý trojúhelník má odvěsny v poměru 3 : 4 a přeponu 20 cm. Urči jeho obsah.",
+    "method": [
+      "√((3x)² + (4x)²) = 5x = 20",
+      "Odvěsny měří 12 cm a 16 cm.",
+      "S = 12 × 16 / 2"
+    ],
+    "result": "96 cm²"
+  },
+  {
+    "id": "G-081",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem hranolu s obsahem podstavy 24 cm² a výškou 7 cm.",
+    "method": [
+      "V = 24 × 7"
+    ],
+    "result": "168 cm³"
+  },
+  {
+    "id": "G-082",
+    "level": "TĚŽKÁ",
+    "question": "Válec a kužel mají stejnou podstavu a výšku. Válec má objem 150π cm³. O kolik je jeho objem větší?",
+    "method": [
+      "Kužel má třetinu objemu válce.",
+      "ΔV = 150π − 150π / 3"
+    ],
+    "result": "100π cm³"
+  },
+  {
+    "id": "G-083",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod lichoběžníku se stranami 5 cm, 7 cm, 8 cm a 12 cm.",
+    "method": [
+      "o = 5 + 7 + 8 + 12"
+    ],
+    "result": "32 cm"
+  },
+  {
+    "id": "G-084",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah pláště kužele s poloměrem 6 cm a stranou 10 cm.",
+    "method": [
+      "S = πrs = π × 6 × 10"
+    ],
+    "result": "60π cm²"
+  },
+  {
+    "id": "G-085",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kvádru 10 × 4 × 3 cm.",
+    "method": [
+      "V = 10 × 4 × 3"
+    ],
+    "result": "120 cm³"
+  },
+  {
+    "id": "G-086",
+    "level": "TĚŽKÁ",
+    "question": "Z krychle s hranou 10 cm odstraníme vrstvu vysokou 2 cm přes celou horní stěnu. Urči povrch zbytku.",
+    "method": [
+      "Zůstane kvádr vysoký 10 − 2 = 8 cm.",
+      "S = 2 × 10² + 4 × 10 × 8"
+    ],
+    "result": "520 cm²"
+  },
+  {
+    "id": "G-087",
+    "level": "STŘEDNÍ",
+    "question": "Trojúhelník má obsah 54 cm² a stranu 12 cm. Urči příslušnou výšku.",
+    "method": [
+      "v = 2S / a = 108 / 12"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-088",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kosočtverce se stranou 8 cm a výškou 5 cm.",
+    "method": [
+      "S = av = 8 × 5"
+    ],
+    "result": "40 cm²"
+  },
+  {
+    "id": "G-089",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch pravidelného čtyřbokého jehlanu se stranou podstavy 8 cm a výškou boční stěny 5 cm.",
+    "method": [
+      "Sečti čtvercovou podstavu a čtyři trojúhelníky.",
+      "S = 8² + 4 × 8 × 5 / 2"
+    ],
+    "result": "144 cm²"
+  },
+  {
+    "id": "G-090",
+    "level": "TĚŽKÁ",
+    "question": "Ze dvou čtverců se stranami 6 cm a 10 cm vytvoříme nový čtverec se stejným celkovým obsahem. Urči jeho stranu.",
+    "method": [
+      "S = 6² + 10² = 136 cm²",
+      "a = √136"
+    ],
+    "result": "2√34 cm"
+  },
+  {
+    "id": "G-091",
+    "level": "STŘEDNÍ",
+    "question": "Válec má objem 144π cm³ a výšku 9 cm. Urči jeho poloměr.",
+    "method": [
+      "r² = 144π / (9π) = 16",
+      "r = √16"
+    ],
+    "result": "4 cm"
+  },
+  {
+    "id": "G-092",
+    "level": "TĚŽKÁ",
+    "question": "Do krychle s hranou 12 cm vložíme největší možnou kouli. Urči rozdíl jejich objemů.",
+    "method": [
+      "r = 12 / 2 = 6 cm",
+      "ΔV = 12³ − 4π × 6³ / 3"
+    ],
+    "result": "(1728 − 288π) cm³"
+  },
+  {
+    "id": "G-093",
+    "level": "LEHKÁ",
+    "question": "Kolik hran, stěn a vrcholů má šestiboký hranol?",
+    "method": [
+      "Dvě šestiúhelníkové podstavy spojuje šest bočních hran a šest bočních stěn."
+    ],
+    "result": "18 hran, 8 stěn a 12 vrcholů"
+  },
+  {
+    "id": "G-094",
+    "level": "TĚŽKÁ",
+    "question": "Čtvercová zahrada má stranu 20 m. Uvnitř podél všech stran vede cesta široká 2 m. Urči obsah cesty.",
+    "method": [
+      "Vnitřní strana měří 20 − 2 × 2 = 16 m.",
+      "S = 20² − 16²"
+    ],
+    "result": "144 m²"
+  },
+  {
+    "id": "G-095",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah podstavy válce s poloměrem 8 cm.",
+    "method": [
+      "Sₚ = πr² = π × 8²"
+    ],
+    "result": "64π cm²"
+  },
+  {
+    "id": "G-096",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku hranolu s objemem 480 cm³ a obsahem podstavy 32 cm².",
+    "method": [
+      "v = V / Sₚ = 480 / 32"
+    ],
+    "result": "15 cm"
+  },
+  {
+    "id": "G-097",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah lichoběžníku se základnami 6 cm a 10 cm a výškou 7 cm.",
+    "method": [
+      "S = (6 + 10) × 7 / 2"
+    ],
+    "result": "56 cm²"
+  },
+  {
+    "id": "G-098",
+    "level": "TĚŽKÁ",
+    "question": "Koule má poloměr 6 cm. Kolik koulí s poloměrem 2 cm má dohromady stejný objem?",
+    "method": [
+      "Objem roste s třetí mocninou poloměru.",
+      "n = (6 / 2)³"
+    ],
+    "result": "27 koulí"
+  },
+  {
+    "id": "G-099",
+    "level": "STŘEDNÍ",
+    "question": "Kvádr má objem 240 cm³, délku 10 cm a výšku 4 cm. Urči jeho šířku.",
+    "method": [
+      "b = V / (av) = 240 / (10 × 4)"
+    ],
+    "result": "6 cm"
+  },
+  {
+    "id": "G-100",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch krychle s hranou 11 cm.",
+    "method": [
+      "S = 6 × 11²"
+    ],
+    "result": "726 cm²"
+  },
+  {
+    "id": "G-101",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obvod rovnoramenného trojúhelníku se základnou 16 cm a výškou na základnu 6 cm.",
+    "method": [
+      "Rameno měří √(8² + 6²) = 10 cm.",
+      "o = 16 + 2 × 10"
+    ],
+    "result": "36 cm"
+  },
+  {
+    "id": "G-102",
+    "level": "TĚŽKÁ",
+    "question": "Na krychli s hranou 6 cm položíme krychli s hranou 4 cm celou její spodní stěnou. Urči celkový povrch.",
+    "method": [
+      "Odečti obě plochy dotyku.",
+      "S = 6 × 6² + 6 × 4² − 2 × 4²"
+    ],
+    "result": "280 cm²"
+  },
+  {
+    "id": "G-103",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah půlkruhu s průměrem 16 cm.",
+    "method": [
+      "r = 16 / 2 = 8 cm",
+      "S = π × 8² / 2"
+    ],
+    "result": "32π cm²"
+  },
+  {
+    "id": "G-104",
+    "level": "TĚŽKÁ",
+    "question": "Obdélník má strany v poměru 2 : 5 a obsah 160 cm². Urči jeho obvod.",
+    "method": [
+      "2x × 5x = 160, tedy x = 4 cm",
+      "o = 2 × (8 + 20)"
+    ],
+    "result": "56 cm"
+  },
+  {
+    "id": "G-105",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kužele s poloměrem 6 cm a výškou 5 cm.",
+    "method": [
+      "V = π × 6² × 5 / 3"
+    ],
+    "result": "60π cm³"
+  },
+  {
+    "id": "G-106",
+    "level": "TĚŽKÁ",
+    "question": "Do kruhu s poloměrem 13 cm je vepsán obdélník s jednou stranou 10 cm. Urči jeho obsah.",
+    "method": [
+      "Úhlopříčka měří 2 × 13 = 26 cm.",
+      "b = √(26² − 10²) = 24 cm",
+      "S = 10 × 24"
+    ],
+    "result": "240 cm²"
+  },
+  {
+    "id": "G-107",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kruhu s poloměrem 9 cm.",
+    "method": [
+      "S = π × 9²"
+    ],
+    "result": "81π cm²"
+  },
+  {
+    "id": "G-108",
+    "level": "STŘEDNÍ",
+    "question": "Jehlan má čtvercovou podstavu o straně 9 cm a objem 270 cm³. Urči jeho výšku.",
+    "method": [
+      "v = 3V / a² = 810 / 81"
+    ],
+    "result": "10 cm"
+  },
+  {
+    "id": "G-109",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kosodélníku se stranou 15 cm a příslušnou výškou 8 cm.",
+    "method": [
+      "S = 15 × 8"
+    ],
+    "result": "120 cm²"
+  },
+  {
+    "id": "G-110",
+    "level": "TĚŽKÁ",
+    "question": "Pravidelný čtyřboký jehlan má stranu podstavy 10 cm a výšku 12 cm. Urči jeho povrch.",
+    "method": [
+      "Výška stěny je √(12² + 5²) = 13 cm.",
+      "S = 10² + 4 × 10 × 13 / 2"
+    ],
+    "result": "360 cm²"
+  },
+  {
+    "id": "G-111",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej poloměr koule s povrchem 196π cm².",
+    "method": [
+      "r = √(196π / (4π))"
+    ],
+    "result": "7 cm"
+  },
+  {
+    "id": "G-112",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod obdélníku 18 × 6 cm.",
+    "method": [
+      "o = 2 × (18 + 6)"
+    ],
+    "result": "48 cm"
+  },
+  {
+    "id": "G-113",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej stranu kosočtverce s obvodem 44 cm.",
+    "method": [
+      "a = 44 / 4"
+    ],
+    "result": "11 cm"
+  },
+  {
+    "id": "G-114",
+    "level": "TĚŽKÁ",
+    "question": "Délku obdélníku zvětšíme o 25 % a šířku zmenšíme o 20 %. Jak se změní jeho obsah?",
+    "method": [
+      "Nové strany mají 125 % a 80 % původní délky.",
+      "S₂ / S₁ = 1,25 × 0,8 = 1"
+    ],
+    "result": "Obsah se nezmění."
+  },
+  {
+    "id": "G-115",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem trojbokého hranolu s pravoúhlou podstavou s odvěsnami 6 cm a 8 cm a výškou hranolu 10 cm.",
+    "method": [
+      "Sₚ = 6 × 8 / 2 = 24 cm²",
+      "V = 24 × 10"
+    ],
+    "result": "240 cm³"
+  },
+  {
+    "id": "G-116",
+    "level": "TĚŽKÁ",
+    "question": "Z válce s poloměrem 4 cm a výškou 12 cm vytvoříme dva stejně vysoké válce příčným řezem. Urči součet jejich povrchů.",
+    "method": [
+      "Každý válec má výšku 6 cm.",
+      "S = 2 × 2π × 4 × (4 + 6)"
+    ],
+    "result": "160π cm²"
+  },
+  {
+    "id": "G-117",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah čtverce se stranou 15 cm.",
+    "method": [
+      "S = 15²"
+    ],
+    "result": "225 cm²"
+  },
+  {
+    "id": "G-118",
+    "level": "TĚŽKÁ",
+    "question": "Kosočtverec má stranu 13 cm a jednu úhlopříčku 10 cm. Urči jeho obsah.",
+    "method": [
+      "Polovina druhé úhlopříčky je √(13² − 5²) = 12 cm.",
+      "S = 10 × 24 / 2"
+    ],
+    "result": "120 cm²"
+  },
+  {
+    "id": "G-119",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem válce s průměrem 10 cm a výškou 8 cm.",
+    "method": [
+      "r = 10 / 2 = 5 cm",
+      "V = π × 5² × 8"
+    ],
+    "result": "200π cm³"
+  },
+  {
+    "id": "G-120",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej tělesovou úhlopříčku krychle s hranou 4 cm.",
+    "method": [
+      "u = √(4² + 4² + 4²)"
+    ],
+    "result": "4√3 cm"
+  },
+  {
+    "id": "G-121",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem jehlanu s obsahem podstavy 48 cm² a výškou 12 cm.",
+    "method": [
+      "V = 48 × 12 / 3"
+    ],
+    "result": "192 cm³"
+  },
+  {
+    "id": "G-122",
+    "level": "TĚŽKÁ",
+    "question": "K oběma kratším stranám obdélníku 20 × 8 cm připojíme zvenčí půlkruhy. Urči obsah a obvod útvaru.",
+    "method": [
+      "Oba půlkruhy tvoří kruh s poloměrem 4 cm.",
+      "S = 20 × 8 + π × 4²",
+      "o = 2 × 20 + 2π × 4"
+    ],
+    "result": "(160 + 16π) cm², obvod (40 + 8π) cm"
+  },
+  {
+    "id": "G-123",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku rovnoramenného trojúhelníku se základnou 18 cm a rameny 15 cm.",
+    "method": [
+      "Výška půlí základnu.",
+      "v = √(15² − 9²)"
+    ],
+    "result": "12 cm"
+  },
+  {
+    "id": "G-124",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch kvádru o rozměrech 3 × 4 × 5 cm.",
+    "method": [
+      "S = 2 × (3 × 4 + 3 × 5 + 4 × 5)"
+    ],
+    "result": "94 cm²"
+  },
+  {
+    "id": "G-125",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah mezikruží s vnějším poloměrem 8 cm a vnitřním poloměrem 5 cm.",
+    "method": [
+      "S = π(8² − 5²)"
+    ],
+    "result": "39π cm²"
+  },
+  {
+    "id": "G-126",
+    "level": "TĚŽKÁ",
+    "question": "Válec má poloměr 5 cm a celkový povrch 150π cm². Urči jeho objem.",
+    "method": [
+      "150π = 2π × 5 × (5 + v), tedy v = 10 cm",
+      "V = π × 5² × 10"
+    ],
+    "result": "250π cm³"
+  },
+  {
+    "id": "G-127",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej délku strany kužele s poloměrem 8 cm a výškou 15 cm.",
+    "method": [
+      "s = √(8² + 15²)"
+    ],
+    "result": "17 cm"
+  },
+  {
+    "id": "G-128",
+    "level": "TĚŽKÁ",
+    "question": "Čtverec se stranou 12 cm rozdělíme oběma úhlopříčkami. Urči obvod jednoho vzniklého trojúhelníku.",
+    "method": [
+      "Dvě strany trojúhelníku jsou poloviny úhlopříčky.",
+      "o = 12 + 2 × 6√2"
+    ],
+    "result": "(12 + 12√2) cm"
+  },
+  {
+    "id": "G-129",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kružnice s průměrem 18 cm.",
+    "method": [
+      "o = πd = π × 18"
+    ],
+    "result": "18π cm"
+  },
+  {
+    "id": "G-130",
+    "level": "TĚŽKÁ",
+    "question": "Kvádr 10 × 8 × 6 cm zvětšíme ve všech rozměrech o 50 %. Kolikrát se zvětší jeho objem?",
+    "method": [
+      "Každá hrana se násobí 1,5.",
+      "V₂ / V₁ = 1,5³"
+    ],
+    "result": "3,375krát"
+  },
+  {
+    "id": "G-131",
+    "level": "LEHKÁ",
+    "question": "Kolik vrcholů, hran a stěn má pětiboký jehlan?",
+    "method": [
+      "K pěti vrcholům podstavy přidej vrchol jehlanu. Pět bočních hran ohraničuje pět trojúhelníků."
+    ],
+    "result": "6 vrcholů, 10 hran a 6 stěn"
+  },
+  {
+    "id": "G-132",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku kosodélníku s obsahem 135 cm² a stranou 15 cm.",
+    "method": [
+      "v = 135 / 15"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-133",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch koule s poloměrem 4 cm.",
+    "method": [
+      "S = 4π × 4²"
+    ],
+    "result": "64π cm²"
+  },
+  {
+    "id": "G-134",
+    "level": "TĚŽKÁ",
+    "question": "Dva čtverce se stranou 8 cm se překrývají čtvercem se stranou 3 cm. Urči obsah jejich sjednocení.",
+    "method": [
+      "Překryv je v součtu dvakrát, jednou jej odečti.",
+      "S = 2 × 8² − 3²"
+    ],
+    "result": "119 cm²"
+  },
+  {
+    "id": "G-135",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem kužele s průměrem 12 cm a výškou 9 cm.",
+    "method": [
+      "r = 12 / 2 = 6 cm",
+      "V = π × 6² × 9 / 3"
+    ],
+    "result": "108π cm³"
+  },
+  {
+    "id": "G-136",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah pravoúhlého trojúhelníku s odvěsnami 6 cm a 8 cm.",
+    "method": [
+      "S = 6 × 8 / 2"
+    ],
+    "result": "24 cm²"
+  },
+  {
+    "id": "G-137",
+    "level": "STŘEDNÍ",
+    "question": "Krychle má stěnovou úhlopříčku 6√2 cm. Urči její objem.",
+    "method": [
+      "a = 6√2 / √2 = 6 cm",
+      "V = 6³"
+    ],
+    "result": "216 cm³"
+  },
+  {
+    "id": "G-138",
+    "level": "TĚŽKÁ",
+    "question": "Rovnoramenný lichoběžník má základny 20 cm a 10 cm a výšku 12 cm. Urči jeho obvod.",
+    "method": [
+      "Rameno měří √(12² + 5²) = 13 cm.",
+      "o = 20 + 10 + 2 × 13"
+    ],
+    "result": "56 cm"
+  },
+  {
+    "id": "G-139",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obvod půlkruhu včetně průměru dlouhého 14 cm.",
+    "method": [
+      "Sečti průměr a polovinu obvodu kruhu.",
+      "o = 14 + 14π / 2"
+    ],
+    "result": "(14 + 7π) cm"
+  },
+  {
+    "id": "G-140",
+    "level": "TĚŽKÁ",
+    "question": "Z krychle s hranou 9 cm vyřízneme uprostřed skrz celé těleso otvor se čtvercovým průřezem 3 × 3 cm. Urči zbývající objem.",
+    "method": [
+      "Otvor je hranol vysoký 9 cm.",
+      "V = 9³ − 3 × 3 × 9"
+    ],
+    "result": "648 cm³"
+  },
+  {
+    "id": "G-141",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kosočtverce s úhlopříčkami 10 cm a 14 cm.",
+    "method": [
+      "S = 10 × 14 / 2"
+    ],
+    "result": "70 cm²"
+  },
+  {
+    "id": "G-142",
+    "level": "TĚŽKÁ",
+    "question": "Z kruhu s poloměrem 12 cm vyřízneme čtyři nepřekrývající se kruhy s poloměrem 3 cm. Urči zbývající obsah.",
+    "method": [
+      "S = π × 12² − 4π × 3²"
+    ],
+    "result": "108π cm²"
+  },
+  {
+    "id": "G-143",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kvádru 7 × 6 × 5 cm.",
+    "method": [
+      "V = 7 × 6 × 5"
+    ],
+    "result": "210 cm³"
+  },
+  {
+    "id": "G-144",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch válce s průměrem 6 cm a výškou 7 cm.",
+    "method": [
+      "r = 6 / 2 = 3 cm",
+      "S = 2π × 3 × (3 + 7)"
+    ],
+    "result": "60π cm²"
+  },
+  {
+    "id": "G-145",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kosodélníku se stranami 13 cm a 8 cm.",
+    "method": [
+      "o = 2 × (13 + 8)"
+    ],
+    "result": "42 cm"
+  },
+  {
+    "id": "G-146",
+    "level": "TĚŽKÁ",
+    "question": "Pravoúhlý trojúhelník má obsah 60 cm² a jednu odvěsnu 8 cm. Urči jeho obvod.",
+    "method": [
+      "b = 2 × 60 / 8 = 15 cm",
+      "c = √(8² + 15²) = 17 cm",
+      "o = 8 + 15 + 17"
+    ],
+    "result": "40 cm"
+  },
+  {
+    "id": "G-147",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem koule s poloměrem 6 cm.",
+    "method": [
+      "V = 4π × 6³ / 3"
+    ],
+    "result": "288π cm³"
+  },
+  {
+    "id": "G-148",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah obdélníku 16 × 9 cm.",
+    "method": [
+      "S = 16 × 9"
+    ],
+    "result": "144 cm²"
+  },
+  {
+    "id": "G-149",
+    "level": "STŘEDNÍ",
+    "question": "Lichoběžník má střední příčku dlouhou 12 cm a výšku 7 cm. Urči jeho obsah.",
+    "method": [
+      "S = střední příčka × výška = 12 × 7"
+    ],
+    "result": "84 cm²"
+  },
+  {
+    "id": "G-150",
+    "level": "TĚŽKÁ",
+    "question": "Kvádr má objem 480 cm³ a rozměry podstavy 8 × 10 cm. Urči jeho povrch.",
+    "method": [
+      "v = 480 / (8 × 10) = 6 cm",
+      "S = 2 × (80 + 48 + 60)"
+    ],
+    "result": "376 cm²"
+  },
+  {
+    "id": "G-151",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej poloměr kužele s objemem 75π cm³ a výškou 9 cm.",
+    "method": [
+      "r² = 3 × 75π / (9π) = 25",
+      "r = √25"
+    ],
+    "result": "5 cm"
+  },
+  {
+    "id": "G-152",
+    "level": "TĚŽKÁ",
+    "question": "Na válec s poloměrem 3 cm a výškou 8 cm položíme kužel se stejnou podstavou a výškou 4 cm. Urči celkový objem.",
+    "method": [
+      "Společná podstava má obsah 9π cm².",
+      "V = 9π × 8 + 9π × 4 / 3"
+    ],
+    "result": "84π cm³"
+  },
+  {
+    "id": "G-153",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem krychle s hranou 12 cm.",
+    "method": [
+      "V = 12³"
+    ],
+    "result": "1728 cm³"
+  },
+  {
+    "id": "G-154",
+    "level": "TĚŽKÁ",
+    "question": "Čtverec a kruh mají stejný obsah. Strana čtverce měří 10 cm. Urči poloměr kruhu.",
+    "method": [
+      "πr² = 10²",
+      "r = √(100 / π)"
+    ],
+    "result": "10/√π cm ≈ 5,64 cm"
+  },
+  {
+    "id": "G-155",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah trojúhelníku se stranou 16 cm a příslušnou výškou 5 cm.",
+    "method": [
+      "S = 16 × 5 / 2"
+    ],
+    "result": "40 cm²"
+  },
+  {
+    "id": "G-156",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah pláště kolmého hranolu s obvodem podstavy 28 cm a výškou 9 cm.",
+    "method": [
+      "Plášť rozvineš na obdélník.",
+      "S = 28 × 9"
+    ],
+    "result": "252 cm²"
+  },
+  {
+    "id": "G-157",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem jehlanu se čtvercovou podstavou o straně 5 cm a výškou 12 cm.",
+    "method": [
+      "V = 5² × 12 / 3"
+    ],
+    "result": "100 cm³"
+  },
+  {
+    "id": "G-158",
+    "level": "TĚŽKÁ",
+    "question": "Krychle má hranu 6 cm. Její povrch natřeme a rozdělíme ji na krychličky s hranou 2 cm. Kolik krychliček má natřené právě tři stěny?",
+    "method": [
+      "Na hraně leží 6 / 2 = 3 krychličky. Tři natřené stěny mají jen rohové krychličky."
+    ],
+    "result": "8 krychliček"
+  },
+  {
+    "id": "G-159",
+    "level": "STŘEDNÍ",
+    "question": "Obdélník má obvod 70 cm a délku 22 cm. Urči jeho obsah.",
+    "method": [
+      "b = 70 / 2 − 22 = 13 cm",
+      "S = 22 × 13"
+    ],
+    "result": "286 cm²"
+  },
+  {
+    "id": "G-160",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kruhu s průměrem 16 cm.",
+    "method": [
+      "r = 16 / 2 = 8 cm",
+      "S = π × 8²"
+    ],
+    "result": "64π cm²"
+  },
+  {
+    "id": "G-161",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch kužele s poloměrem 3 cm a stranou 5 cm.",
+    "method": [
+      "S = πr(r + s) = π × 3 × (3 + 5)"
+    ],
+    "result": "24π cm²"
+  },
+  {
+    "id": "G-162",
+    "level": "TĚŽKÁ",
+    "question": "Dva podobné čtverce mají obsahy v poměru 4 : 9. Menší má stranu 8 cm. Urči obvod většího.",
+    "method": [
+      "Poměr stran je √4 : √9 = 2 : 3.",
+      "a₂ = 8 × 3 / 2 = 12 cm",
+      "o = 4 × 12"
+    ],
+    "result": "48 cm"
+  },
+  {
+    "id": "G-163",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku pravidelného čtyřbokého jehlanu se stranou podstavy 12 cm a výškou boční stěny 10 cm.",
+    "method": [
+      "Výška stěny je přeponou, polovina hrany odvěsnou.",
+      "v = √(10² − 6²)"
+    ],
+    "result": "8 cm"
+  },
+  {
+    "id": "G-164",
+    "level": "TĚŽKÁ",
+    "question": "Z krychle s hranou 6 cm vyřízneme největší možnou kouli. Kolik procent objemu krychle zůstane?",
+    "method": [
+      "V krychle = 6³ = 216 cm³",
+      "V koule = 4π × 3³ / 3 = 36π cm³",
+      "Podíl zbytku je 1 − π/6."
+    ],
+    "result": "Přibližně 47,64 %"
+  },
+  {
+    "id": "G-165",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod kosočtverce se stranou 14 cm.",
+    "method": [
+      "o = 4 × 14"
+    ],
+    "result": "56 cm"
+  },
+  {
+    "id": "G-166",
+    "level": "TĚŽKÁ",
+    "question": "Z obdélníku 15 × 10 cm odřízneme v jednom rohu pravoúhlý trojúhelník s odvěsnami 3 cm a 4 cm. Urči obvod zbytku.",
+    "method": [
+      "Odvěsny nahradí přepona délky √(3² + 4²) = 5 cm.",
+      "o = 2 × (15 + 10) − 3 − 4 + 5"
+    ],
+    "result": "48 cm"
+  },
+  {
+    "id": "G-167",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem válce s poloměrem 7 cm a výškou 4 cm.",
+    "method": [
+      "V = π × 7² × 4"
+    ],
+    "result": "196π cm³"
+  },
+  {
+    "id": "G-168",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah rovnostranného trojúhelníku se stranou 8 cm.",
+    "method": [
+      "S = a²√3 / 4 = 8²√3 / 4"
+    ],
+    "result": "16√3 cm²"
+  },
+  {
+    "id": "G-169",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem koule s průměrem 10 cm.",
+    "method": [
+      "r = 10 / 2 = 5 cm",
+      "V = 4π × 5³ / 3"
+    ],
+    "result": "(500π/3) cm³"
+  },
+  {
+    "id": "G-170",
+    "level": "TĚŽKÁ",
+    "question": "Krychli s hranou 9 cm natřeme a rozdělíme na krychličky s hranou 3 cm. Kolik krychliček nemá žádnou natřenou stěnu?",
+    "method": [
+      "Na hraně leží 9 / 3 = 3 krychličky. Odeber obě krajní vrstvy v každém směru.",
+      "n = (3 − 2)³"
+    ],
+    "result": "1 krychlička"
+  },
+  {
+    "id": "G-171",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej stranu čtverce s úhlopříčkou 12√2 cm.",
+    "method": [
+      "a = 12√2 / √2"
+    ],
+    "result": "12 cm"
+  },
+  {
+    "id": "G-172",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah lichoběžníku se základnami 9 cm a 15 cm a výškou 4 cm.",
+    "method": [
+      "S = (9 + 15) × 4 / 2"
+    ],
+    "result": "48 cm²"
+  },
+  {
+    "id": "G-173",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej poloměr kružnice s obvodem 36π cm.",
+    "method": [
+      "r = 36π / (2π)"
+    ],
+    "result": "18 cm"
+  },
+  {
+    "id": "G-174",
+    "level": "TĚŽKÁ",
+    "question": "Válec a krychle mají stejnou výšku 10 cm. Poloměr válce je 5 cm. Urči rozdíl jejich objemů.",
+    "method": [
+      "V krychle = 10³ = 1000 cm³",
+      "V válce = π × 5² × 10 = 250π cm³"
+    ],
+    "result": "(1000 − 250π) cm³"
+  },
+  {
+    "id": "G-175",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem hranolu se čtvercovou podstavou o straně 7 cm a výškou 15 cm.",
+    "method": [
+      "V = 7² × 15"
+    ],
+    "result": "735 cm³"
+  },
+  {
+    "id": "G-176",
+    "level": "TĚŽKÁ",
+    "question": "Kosodélník má obvod 50 cm, jednu stranu 15 cm a výšku na tuto stranu 8 cm. Urči výšku na druhou stranu.",
+    "method": [
+      "b = 50 / 2 − 15 = 10 cm",
+      "S = 15 × 8 = 120 cm²",
+      "Výška na b je 120 / 10."
+    ],
+    "result": "12 cm"
+  },
+  {
+    "id": "G-177",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch krychle s hranou 8 cm.",
+    "method": [
+      "S = 6 × 8²"
+    ],
+    "result": "384 cm²"
+  },
+  {
+    "id": "G-178",
+    "level": "TĚŽKÁ",
+    "question": "Dva stejné válce s poloměrem 4 cm a výškou 5 cm spojíme podstavami. Urči povrch vzniklého tělesa.",
+    "method": [
+      "Výška spojeného válce je 2 × 5 = 10 cm.",
+      "S = 2π × 4 × (4 + 10)"
+    ],
+    "result": "112π cm²"
+  },
+  {
+    "id": "G-179",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod trojúhelníku se stranami 9 cm, 12 cm a 15 cm.",
+    "method": [
+      "o = 9 + 12 + 15"
+    ],
+    "result": "36 cm"
+  },
+  {
+    "id": "G-180",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem pravidelného čtyřbokého jehlanu se stranou podstavy 12 cm a výškou 10 cm.",
+    "method": [
+      "V = 12² × 10 / 3"
+    ],
+    "result": "480 cm³"
+  },
+  {
+    "id": "G-181",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kosodélníku se stranou 11 cm a příslušnou výškou 6 cm.",
+    "method": [
+      "S = 11 × 6"
+    ],
+    "result": "66 cm²"
+  },
+  {
+    "id": "G-182",
+    "level": "TĚŽKÁ",
+    "question": "Z válce s poloměrem 5 cm a výškou 9 cm odebereme kužel se stejnou podstavou a výškou. Urči zbývající objem.",
+    "method": [
+      "Kužel zabírá třetinu objemu válce.",
+      "V = 2 × π × 5² × 9 / 3"
+    ],
+    "result": "150π cm³"
+  },
+  {
+    "id": "G-183",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch koule s objemem 288π cm³.",
+    "method": [
+      "r³ = 3 × 288π / (4π) = 216, tedy r = 6 cm",
+      "S = 4π × 6²"
+    ],
+    "result": "144π cm²"
+  },
+  {
+    "id": "G-184",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obvod čtverce se stranou 17 cm.",
+    "method": [
+      "o = 4 × 17"
+    ],
+    "result": "68 cm"
+  },
+  {
+    "id": "G-185",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah kosočtverce s úhlopříčkami 18 cm a 24 cm.",
+    "method": [
+      "S = 18 × 24 / 2"
+    ],
+    "result": "216 cm²"
+  },
+  {
+    "id": "G-186",
+    "level": "TĚŽKÁ",
+    "question": "Na čtverec se stranou 10 cm připojíme zvenčí ke každé straně rovnostranný trojúhelník. Urči obsah celého útvaru.",
+    "method": [
+      "Jeden trojúhelník má obsah 10²√3 / 4 = 25√3 cm².",
+      "S = 10² + 4 × 25√3"
+    ],
+    "result": "(100 + 100√3) cm²"
+  },
+  {
+    "id": "G-187",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej povrch kolmého trojbokého hranolu s podstavou o stranách 3 cm, 4 cm a 5 cm a výškou hranolu 8 cm.",
+    "method": [
+      "Protože 3² + 4² = 5², podstava je pravoúhlá.",
+      "Sₚ = 3 × 4 / 2 = 6 cm²",
+      "S = 2 × 6 + (3 + 4 + 5) × 8"
+    ],
+    "result": "108 cm²"
+  },
+  {
+    "id": "G-188",
+    "level": "TĚŽKÁ",
+    "question": "Krychli s hranou 8 cm natřeme a rozdělíme na krychličky s hranou 2 cm. Kolik krychliček má natřenou právě jednu stěnu?",
+    "method": [
+      "Na každé stěně počítej jen krychličky mimo hrany.",
+      "n = 6 × (8 / 2 − 2)²"
+    ],
+    "result": "24 krychliček"
+  },
+  {
+    "id": "G-189",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem kužele s poloměrem 4 cm a výškou 9 cm.",
+    "method": [
+      "V = π × 4² × 9 / 3"
+    ],
+    "result": "48π cm³"
+  },
+  {
+    "id": "G-190",
+    "level": "TĚŽKÁ",
+    "question": "Obdélník 12 × 6 cm otočíme kolem jeho delší strany. Urči objem vzniklého válce.",
+    "method": [
+      "Osa otáčení určuje výšku 12 cm. Poloměr je 6 cm.",
+      "V = π × 6² × 12"
+    ],
+    "result": "432π cm³"
+  },
+  {
+    "id": "G-191",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch kvádru 2 × 5 × 10 cm.",
+    "method": [
+      "S = 2 × (2 × 5 + 2 × 10 + 5 × 10)"
+    ],
+    "result": "160 cm²"
+  },
+  {
+    "id": "G-192",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku válce s obsahem pláště 96π cm² a poloměrem 6 cm.",
+    "method": [
+      "v = 96π / (2π × 6)"
+    ],
+    "result": "8 cm"
+  },
+  {
+    "id": "G-193",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah kruhu s poloměrem 11 cm.",
+    "method": [
+      "S = π × 11²"
+    ],
+    "result": "121π cm²"
+  },
+  {
+    "id": "G-194",
+    "level": "TĚŽKÁ",
+    "question": "Kouli s poloměrem 6 cm rozdělíme na dvě polokoule. Urči součet jejich celkových povrchů.",
+    "method": [
+      "K povrchu koule přidej dva kruhy v místě řezu.",
+      "S = 4π × 6² + 2π × 6²"
+    ],
+    "result": "216π cm²"
+  },
+  {
+    "id": "G-195",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obvod obdélníku s úhlopříčkou 17 cm a šířkou 8 cm.",
+    "method": [
+      "a = √(17² − 8²) = 15 cm",
+      "o = 2 × (15 + 8)"
+    ],
+    "result": "46 cm"
+  },
+  {
+    "id": "G-196",
+    "level": "LEHKÁ",
+    "question": "Kolik vrcholů, hran a stěn má osmiboký hranol?",
+    "method": [
+      "Dvě osmiboké podstavy mají dohromady 16 vrcholů a 16 hran. Přidej 8 bočních hran a 8 bočních stěn."
+    ],
+    "result": "16 vrcholů, 24 hran a 10 stěn"
+  },
+  {
+    "id": "G-197",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej výšku lichoběžníku se základnami 14 cm a 22 cm a obsahem 126 cm².",
+    "method": [
+      "v = 2 × 126 / (14 + 22)"
+    ],
+    "result": "7 cm"
+  },
+  {
+    "id": "G-198",
+    "level": "TĚŽKÁ",
+    "question": "Na krychli s hranou 10 cm umístíme jehlan se stejnou čtvercovou podstavou a výškou 12 cm. Urči objem celého tělesa.",
+    "method": [
+      "V krychle = 10³ = 1000 cm³",
+      "V jehlanu = 10² × 12 / 3 = 400 cm³"
+    ],
+    "result": "1400 cm³"
+  },
+  {
+    "id": "G-199",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah čtvrtkruhu s poloměrem 12 cm.",
+    "method": [
+      "S = π × 12² / 4"
+    ],
+    "result": "36π cm²"
+  },
+  {
+    "id": "G-200",
+    "level": "TĚŽKÁ",
+    "question": "Obdélník má obsah 120 cm². Jeho délku i šířku zvětšíme o 10 %. Urči nový obsah.",
+    "method": [
+      "Každou stranu vynásob 1,1.",
+      "S = 120 × 1,1²"
+    ],
+    "result": "145,2 cm²"
+  },
+  {
+    "id": "G-201",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem hranolu s obsahem podstavy 45 cm² a výškou 8 cm.",
+    "method": [
+      "V = 45 × 8"
+    ],
+    "result": "360 cm³"
+  },
+  {
+    "id": "G-202",
+    "level": "TĚŽKÁ",
+    "question": "Ze čtverce se stranou 20 cm vyřízneme největší možný kruh. Urči procento zbývajícího obsahu.",
+    "method": [
+      "r = 20 / 2 = 10 cm",
+      "Podíl zbytku je (20² − 100π) / 20² = 1 − π/4."
+    ],
+    "result": "Přibližně 21,46 %"
+  },
+  {
+    "id": "G-203",
+    "level": "LEHKÁ",
+    "question": "Vypočítej obsah trojúhelníku se stranou 18 cm a příslušnou výškou 7 cm.",
+    "method": [
+      "S = 18 × 7 / 2"
+    ],
+    "result": "63 cm²"
+  },
+  {
+    "id": "G-204",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej objem jehlanu s obdélníkovou podstavou 6 × 8 cm a výškou 15 cm.",
+    "method": [
+      "V = 6 × 8 × 15 / 3"
+    ],
+    "result": "240 cm³"
+  },
+  {
+    "id": "G-205",
+    "level": "LEHKÁ",
+    "question": "Vypočítej povrch koule s průměrem 8 cm.",
+    "method": [
+      "r = 8 / 2 = 4 cm",
+      "S = 4π × 4²"
+    ],
+    "result": "64π cm²"
+  },
+  {
+    "id": "G-206",
+    "level": "TĚŽKÁ",
+    "question": "Pravoúhlý trojúhelník s odvěsnami 6 cm a 8 cm otočíme kolem delší odvěsny. Urči objem vzniklého kužele.",
+    "method": [
+      "Delší odvěsna určuje výšku 8 cm. Poloměr je 6 cm.",
+      "V = π × 6² × 8 / 3"
+    ],
+    "result": "96π cm³"
+  },
+  {
+    "id": "G-207",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej hranu krychle, jejíž součet délek všech hran je 108 cm.",
+    "method": [
+      "Krychle má 12 stejně dlouhých hran.",
+      "a = 108 / 12"
+    ],
+    "result": "9 cm"
+  },
+  {
+    "id": "G-208",
+    "level": "LEHKÁ",
+    "question": "Vypočítej objem válce s poloměrem 2 cm a výškou 15 cm.",
+    "method": [
+      "V = π × 2² × 15"
+    ],
+    "result": "60π cm³"
+  },
+  {
+    "id": "G-209",
+    "level": "STŘEDNÍ",
+    "question": "Vypočítej obsah kosodélníku se stranou 14 cm a příslušnou výškou 7,5 cm.",
+    "method": [
+      "S = 14 × 7,5"
+    ],
+    "result": "105 cm²"
+  },
+  {
+    "id": "G-210",
+    "level": "TĚŽKÁ",
+    "question": "Na válec s poloměrem 6 cm a výškou 10 cm umístíme polokouli se stejným poloměrem. Urči celkový povrch tělesa.",
+    "method": [
+      "Sečti plášť válce, dolní podstavu a zakřivenou plochu polokoule.",
+      "S = 2π × 6 × 10 + π × 6² + 2π × 6²"
+    ],
+    "result": "228π cm²"
+  }
+]
