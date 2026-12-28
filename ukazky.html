@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8fc">
+<script>
+try {
+  const saved=localStorage.getItem('ms-theme')
+  document.documentElement.classList.toggle('dark',saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+} catch {}
+</script>
+<meta name="robots" content="noindex"><title>Ukázky řešení</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="192.png">
+<link rel="stylesheet" href="style.css?v=70">
+<link rel="stylesheet" href="ukazky.css">
+<header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
+<div class="tools">
+<button id="theme" aria-label="Tmavý režim" title="Tmavý režim"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+</div></header>
+<main class="preview">
+<p class="kicker">Ukázky řešení · vyber kartičku</p>
+<div id="samples"></div>
+<article id="sample"></article>
+</main>
+<script type="module" src="ukazky.js"></script>
+</html>
