@@ -1,5 +1,5 @@
 import {showLesson} from './teach.js?v=71'
-import {enter} from './play.js?v=92'
+import {enter} from './play.js?v=93'
 import {parseCard,makeQR} from './cards.mjs?v=18'
 const $ = selector => document.querySelector(selector)
 const message = $('[role=alert]')

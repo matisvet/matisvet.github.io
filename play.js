@@ -1,6 +1,6 @@
-import {classroom} from './classroom.js?v=92'
+import {classroom} from './classroom.js?v=93'
 let school
-﻿import {game,questions,categories,colors} from './engine.js?v=90'
+﻿import {game,questions,categories,colors} from './engine.js?v=93'
 const root=document.querySelector('#play')
 let model,state,track,bank,localPlayer
 const scoreTrack=[[0,182],[-35.676,182],[-71.351,182],[-106.766,178.885],[-139.042,164.135],[-164.135,139.042],[-178.885,106.766],[-182,71.351],[-182,35.676],[-182,0],[-182,-35.676],[-182,-71.351],[-178.885,-106.766],[-164.135,-139.042],[-139.042,-164.135],[-106.766,-178.885],[-71.351,-182],[-35.676,-182],[0,-182],[35.676,-182],[71.351,-182],[106.766,-178.885],[139.042,-164.135],[164.135,-139.042],[178.885,-106.766],[182,-71.351],[182,-35.676],[182,0],[182,35.676],[182,71.351],[178.885,106.766],[164.135,139.042],[139.042,164.135],[106.766,178.885],[71.351,182],[35.676,182]]
@@ -283,8 +283,8 @@ export function enter(id,cards){
     school=classroom({root,title,el,button,input,code:classroomRoute[1],
       topics:box=>box?categoryPicker(box):selected,
       start:players=>{names=players;palette=colors.slice(0,names.length);start()},
-      answer:(i,v)=>{
-        if(!model.act(i,'answer',v,state.serial))return false
+      answer:(i,v,at)=>{
+        if(!model.act(i,'answer',v,state.serial,at))return false
         draw()
         return true
       },redraw:draw})

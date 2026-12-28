@@ -151,14 +151,14 @@ export function game(names,track,bank,selected=[0,1,2]){
     s.q.correct=correct.map(a=>a.i)
     finish()
   }
-  function act(i,cmd,v,serial){
+  function act(i,cmd,v,serial,at=Date.now()){
     if(!ids.includes(i)||serial!==s.serial)return false
     const p=players[i]
     if(cmd==='answer' && s.phase==='answer' && s.active.includes(i)&&!s.done.includes(i)&&typeof v==='string'&&v.length<=60){
       const norm=x=>x.toLowerCase().trim().replace(/[°′″:]/g,' ').trim().replace(/\s+/g,' ').replace(',','.')
       const a=norm(v),b=norm(drawn.result)
       const ok=a!==''&&(a===b||(/^\d+(\.\d+)?$/.test(a)&&Number(a)===Number(b)))
-      answers.push({i,ok,time:Date.now()})
+      answers.push({i,ok,time:at})
       s.done.push(i)
       if(s.done.length!==s.active.length)return true
       settle()
