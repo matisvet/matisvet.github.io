@@ -1,3 +1,4 @@
+import {schoolRoute} from './school.js?v=76'
 import {showLesson} from './teach.js?v=71'
 import {enter} from './play.js?v=67'
 import {parseCard,makeQR} from './cards.mjs?v=18'
@@ -54,63 +55,6 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
-// Tematické okruhy RVP ZV podle https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat/mat
-const schoolTopics=[
- ['cisla','Číslo a početní operace','±','Počítání, zlomky, desetinná čísla, mocniny a odmocniny'],
- ['mereni','Měření a výpočty','cm','Převody jednotek, čas, délka, obsah a objem'],
- ['geometrie','Geometrie v rovině a v prostoru','△','Úhly, rovinné útvary, konstrukce a tělesa'],
- ['statistika','Statistika a pravděpodobnost','%','Tabulky, grafy, průměr a pravděpodobnost jevů'],
- ['algebra','Algebra','x','Poměry, úměry, procenta, výrazy, rovnice, nerovnice a funkce']
-]
-const schoolPages=new Map()
-const grades=$('#gradeList'),topics=$('#topicList'),high=$('#highGrades')
-function schoolLink(list,key,title,symbol,i){
- const link=add(list,'a','')
- link.href='#'+key
- link.style.setProperty('--h',[164,216,265,24,342,192,246,141,310][i])
- const mark=add(link,'span',symbol)
- if(list===topics)mark.setAttribute('aria-hidden','true')
- add(link,'b',list===grades?'třída':list===high&&i<4?'ročník':title)
- link.setAttribute('aria-label',title)
- schoolPages.set(key,{title,list})
-}
-for(let i=6;i<=9;i++)schoolLink(grades,'vypisky-zs-'+i,i+'. třída',i+'.',i-6)
-for(let i=1;i<=4;i++)schoolLink(high,'vypisky-ss-'+i,i+'. ročník',i+'.',i-1)
-schoolLink(high,'vypisky-ss-maturita','Příprava k maturitě','✓',4)
-schoolTopics.forEach(([key,title,symbol,examples],i)=>{
- schoolLink(topics,'vypisky-zs-'+key,title,symbol,i)
- const link=topics.lastElementChild
- const copy=add(link,'div','')
- copy.append(link.querySelector('b'))
- add(copy,'small',examples)
- link.removeAttribute('aria-label')
-})
-for(const [oldKey,key] of Object.entries({zlomky:'cisla',procenta:'algebra',prevody:'mereni',rovnice:'algebra',funkce:'algebra'})){
- schoolPages.set('vypisky-zs-'+oldKey,schoolPages.get('vypisky-zs-'+key))
-}
-function showSchool(id){
- const selected=schoolPages.get(id)
- if(id.startsWith('vypisky-ss')){
-  const school=$('#vypisky-ss')
-  school.querySelector('h1').textContent=selected?.title||'Střední škola'
-  school.querySelector('.sectionPath').textContent=selected?'Výpisky · Střední škola':'Výpisky'
-  school.querySelector('.back').href=selected?'#vypisky-ss':'#vypisky'
-  high.hidden=!!selected
-  $('#highEmpty').hidden=!selected
-  return
- }
- const byTopic=id==='vypisky-zs-temata'||selected?.list===topics
- const box=$('#vypisky-zs')
- box.querySelector('h1').textContent=selected?.title||'Základní škola'
- box.querySelector('.sectionPath').textContent=selected?'Výpisky · Základní škola':'Výpisky'
- box.querySelector('.back').href=selected?(byTopic?'#vypisky-zs-temata':'#vypisky-zs'):'#vypisky'
- $('#schoolBrowse').hidden=!!selected
- $('#schoolEmpty').hidden=!selected
- grades.hidden=byTopic
- topics.hidden=!byTopic
- for(const a of box.querySelectorAll('.browseSwitch a'))a.setAttribute('aria-current',a.hash==='#'+id?'page':'false')
-}
-
 function render() {
   if(/^#vypisky-zs-[1-5]$/.test(location.hash))history.replaceState(null,'','#vypisky-zs')
   const id=location.hash.slice(1)
@@ -118,8 +62,8 @@ function render() {
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
   const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky'],['vypisky-zs','vypisky-zs'],['vypisky-ss','vypisky-ss']])
-  if(schoolPages.has(id)||id==='vypisky-zs-temata')routes.set(id,schoolPages.get(id)?.list===high?'vypisky-ss':'vypisky-zs')
-  if(['vypisky-zs','vypisky-ss'].includes(routes.get(id)))showSchool(id)
+  const school=schoolRoute(id)
+  if(school)routes.set(id,school)
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -382,8 +326,7 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(location.hash==='#digital')location.hash='hra'
-  else if (schoolPages.has(location.hash.slice(1))) location.hash=$('main>section.study:not([hidden]) .back').hash
-  else if (['#vypisky-zs-temata','#vypisky-zs','#vypisky-ss'].includes(location.hash)) location.hash='vypisky'
+  else if (location.hash.startsWith('#vypisky-') && $('main>section.study:not([hidden]) .back')) location.hash=$('main>section.study:not([hidden]) .back').hash
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
 
