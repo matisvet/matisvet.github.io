@@ -65,15 +65,18 @@ function setup(kind){
   clear()
   mode=kind
   title(kind==='local'?'Na jednom zařízení':'Každý na svém zařízení')
-  const box=el(root,'div','','playBox')
+  const box=el(root,'div','','playBox gameSetup')
   if(kind==='local'){
+    el(box,'p','Hrajte ve dvou až čtyřech. Každý si vybere jinou barvu figurky. Třetího a čtvrtého hráče přidáš vyplněním jména.')
+    const team=el(box,'div','','teamGrid')
     const picks=[]
     const fields=colors.map((c,i)=>{
-      const f=input(box,'Hráč '+(i+1)+(i>1?' · nepovinné':''),'Jméno nebo přezdívka')
+      const f=input(team,'Hráč '+(i+1)+(i>1?' · nepovinné':''),'Jméno nebo přezdívka')
       picks.push(pickColor(f.parentElement,i))
       return f
     })
     const warning=el(box,'div')
+    warning.setAttribute('role','status')
     button(box,'Začít hru',()=>{
       palette=picks.filter((_,i)=>i<2||fields[i].value.trim()).map(f=>colors[f.selectedIndex])
       if(new Set(palette).size!==palette.length){warning.textContent='Každý hráč potřebuje jinou barvu.';return}
@@ -86,12 +89,17 @@ function setup(kind){
     const choice=pickColor(box,0)
     el(box,'small','Pokud je barva obsazená, dostaneš volnou.')
     const name=()=>nickname.value.trim()||'Hráč'
-    button(box,'Vytvořit místnost',()=>connect(name(),null,choice.selectedIndex),'primary')
-    const code=input(box,'Máš kód místnosti?','Šestimístný kód')
+    const grid=el(box,'div','','roomGrid')
+    const create=el(grid,'div'),join=el(grid,'div')
+    el(create,'h3','Nová hra')
+    el(create,'p','Získej kód, který předáš ostatním hráčům.')
+    button(create,'Vytvořit místnost',()=>connect(name(),null,choice.selectedIndex),'primary')
+    const code=input(join,'Máš kód místnosti?','Šestimístný kód')
     code.maxLength=6
     code.inputMode='numeric'
-    const msg=el(box,'div')
-    button(box,'Připojit se',()=>{
+    const msg=el(join,'div')
+    msg.setAttribute('role','status')
+    button(join,'Připojit se',()=>{
       if(!/^[0-9]{6}$/.test(code.value.trim())){msg.textContent='Zadej šest číslic.';return}
       connect(name(),code.value.trim(),choice.selectedIndex)
     })
@@ -102,9 +110,16 @@ function setup(kind){
   el(help,'p','Při hře na jednom zařízení vyber své jméno a zadej odpověď. V souboji vysvětlete postup spoluhráčům nahlas. Hra kontroluje výsledek. Po dosažení 35, 25 nebo 20 bodů podle počtu hráčů dohrajte kolo. Při více finalistech rozhodují dvě správné odpovědi.')
 }
 function lobby(){
-  title('Místnost '+room)
-  const box=el(root,'div','','playBox')
-  names.forEach((name,i)=>el(box,'h3',name+(i===me?' · ty':'' )).style.color=palette[i])
+  title('Herní místnost')
+  const box=el(root,'div','','playBox gameSetup')
+  el(box,'p','Kód místnosti')
+  el(box,'div',room,'roomCode')
+  el(box,'h3','Hráči · '+names.length+' / 4')
+  names.forEach((name,i)=>{
+    const seat=el(box,'div','','seat')
+    el(seat,'i').style.background=palette[i]
+    el(seat,'span',name+(i===me?' · ty':''))
+  })
   if(host)el(box,'p','Čekáme, až zakladatel spustí hru.')
   else{
     el(box,'p','Sdílej kód '+room+' s ostatními. Nech tuto stránku otevřenou.')
