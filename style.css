@@ -651,6 +651,10 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
  .sectionHead.mint{--from:#095a51;--to:#138264}
  .sectionHead.blue{--from:#163d82;--to:#336bc1}
  .sectionHead.gold{--from:#834415;--to:#ad6413}
+ #units .sectionHead,#detail .sectionHead.gold{--from:#E5B522;--to:#E5B522;text-shadow:0 1px 3px #684800,0 0 2px #684800}
+ #units .sectionHead a{background:#69480066}
+ #uhly .sectionHead,#detail .sectionHead.mint{--from:#005B20;--to:#005B20}
+ #telesa .sectionHead{--from:#103F8C;--to:#103F8C}
  .sectionHead::before{content:'';position:absolute;inset:0;z-index:-1;background:white;mask:url(math-pattern.svg) center/380px auto repeat;opacity:.12;pointer-events:none}
  main>section>.row.sectionHead{margin:0 0 22px;flex-wrap:nowrap}
  .sectionHead>div:first-child{min-width:0}
