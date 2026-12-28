@@ -714,3 +714,8 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
 .relatedChapters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .relatedChapters a{font-weight:700;min-height:46px;color:white;background:#6645ad}
 @media(max-width:680px){.chapterGrid,.chapterOutline{grid-template-columns:1fr;gap:9px}.chapterGrid a,.chapterOutline li{min-height:58px;padding:12px 14px}}
+
+.schoolContent .extensionLabel{display:block;width:fit-content;margin:6px 0 0;padding:4px 10px;border-radius:12px;background:#eee7ff;color:#593797;font-weight:700;font-size:13px}
+.dark .schoolContent .extensionLabel{background:#403461;color:#ede2ff}
+.schoolNote a{text-decoration:underline;text-underline-offset:3px}
+.chapterGrid a,.chapterOutline li,.schoolList a{overflow-wrap:anywhere}
