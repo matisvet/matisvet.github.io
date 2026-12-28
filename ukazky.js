@@ -1,5 +1,5 @@
 import {lessons} from './lessons.js'
-import {illustration} from './figures.js'
+import {illustration,stepPicture} from './figures.js?v=2'
 const root=document.documentElement
 const theme=document.querySelector('#theme')
 function updateTheme(){
@@ -40,6 +40,7 @@ export function showLesson(box,id){
   element(h,'span',String(i+1))
   h.append(title)
   element(item,'p',fmt(body))
+  item.insertAdjacentHTML('beforeend',stepPicture(id,i+1))
   const formula=element(item,'div','','formula')
   lines.forEach(line=>element(formula,'div',fmt(line)))
  })

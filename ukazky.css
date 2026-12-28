@@ -45,3 +45,5 @@ body>main.preview{width:min(810px,94%);margin:0 auto 60px;--paper:#fff;--tone:#f
 #samples strong{font-size:clamp(17px,4vw,21px)}
 #sample .formula div{text-wrap:balance}
 @media(max-width:365px){#sample .formula{font-size:16px;padding-inline:3px}}
+
+#sample li figure{margin:14px 0}
