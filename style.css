@@ -514,7 +514,10 @@ header #printBtn{font-size:12px;padding:8px}
 .dark #detail .answer{background:#183f33;color:#c3ffdc}
 
 
-#portal .menuHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#portal .welcome{margin:4px auto clamp(16px,2.4vw,27px)}
+#portal .welcome h1{font-size:clamp(23px,6.6vw,43px);line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
+#portal .welcome em{font-style:normal;color:#6942bb}
+.dark #portal .welcome em{color:#c6a9ff}
 #portal .today{background:#eee7ff;color:#402069;border-radius:16px;margin:12px 0 32px}
 #portal .today .daily{margin:0;border-radius:16px}
 .dark #portal .today{background:#30234e;color:#faf8ff;--ink:#cbbaff}
