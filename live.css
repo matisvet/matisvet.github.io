@@ -1,0 +1,23 @@
+.junior .liveMath{--plum:#6841c6;--sea:#007c72;--sun:#bd5609;--faint:#d3d0e7;overflow:hidden}
+.dark .junior .liveMath{--plum:#c1a6ff;--sea:#59e4c4;--sun:#ffb660;--faint:#535074}
+.liveMath small{display:block;color:var(--sea);font-weight:800;letter-spacing:.14em;margin-bottom:8px}
+.liveGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+.liveMath .liveTry,.liveResult{background:var(--soft);border-radius:16px;padding:14px}
+.liveTry{margin:18px 0}
+.liveTry b{display:block;color:var(--accent)}
+.liveResult{font-weight:800;text-align:center}
+.livePicture svg{font:700 12px Arial;max-width:440px;margin:auto}
+.liveControls label{padding:10px 0;display:block;font-size:14px}
+.liveControls output{float:right;padding:0 6px;border-radius:6px;color:var(--sea);background:var(--soft)}
+.liveControls input{display:block;cursor:pointer;margin:8px 0}
+.liveMath summary{padding:10px 0;border-top:1px solid var(--edge)}
+.liveMath button{font-size:13px;width:100%}
+.liveMath .livePicture p{font-size:15px}
+@media(max-width:680px){.liveGrid{display:flex;flex-direction:column;gap:6px}.liveControls,.livePicture{width:100%}.liveControls label{padding:4px 0}.livePicture svg{max-width:330px}.liveMath .liveControls input{margin:0}.liveMath .livePicture p{margin:6px 0}.junior section.liveMath{padding:12px}}
+.junior .livePicture svg,.junior .demo figure svg{display:block;width:100%!important;height:auto!important;aspect-ratio:auto;position:static;transform:none}
+.junior .livePicture svg{aspect-ratio:320/210}
+.junior .liveMath details{padding:10px 0;background:none;border:0}
+
+.junior :is(.livePicture,.demo) svg{stroke:none;fill:none}
+.junior :is(.livePicture,.demo) svg text{stroke:none!important}
+.junior .livePicture svg text{paint-order:stroke;stroke:var(--paper)!important;stroke-width:2px;stroke-linejoin:round}

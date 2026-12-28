@@ -1,3 +1,4 @@
+import {mountLab} from './live.js?v=85'
 import {topics} from './topics.js?v=84'
 const fmt=x=>typeof x==='number'?Number(x.toFixed(7)).toString().replace('.',',').replace('-','−'):x
 function example([id,lines,calc],n){
@@ -544,5 +545,6 @@ export function notes(main,entry,path){
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();verify()}}
  })
  progress()
+ mountLab(main,id)
  return true
 }
