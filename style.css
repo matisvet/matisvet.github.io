@@ -545,3 +545,31 @@ header #printBtn{font-size:12px;padding:8px}
 .dark #detail .walkthrough li{border-color:#554969}
 .dark #detail .answer{background:#183f33;color:#c3ffdc}
 
+
+#portal .menuHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#portal nav.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+#portal nav.choices a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;padding:13px 12px;gap:14px;border-radius:16px;font-size:clamp(13px,1.8vw,17px);line-height:1.18;font-weight:700;letter-spacing:-.03em;box-shadow:none;text-align:left}
+#portal nav.choices a:nth-child(-n+2){grid-column:1/-1;padding:19px 16px;gap:16px;font-size:clamp(28px,5vw,39px)}
+#portal nav.choices a:before,#portal nav.choices a:after{display:none}
+#portal nav.choices a svg:first-child,#portal .today summary svg{width:24px;height:24px;flex:none;color:var(--ink);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:none;padding:0}
+#portal nav.choices a:nth-child(-n+2) svg:first-child{width:30px;height:30px}
+#portal nav.choices a span{display:block;width:100%;min-width:0}
+#portal nav.choices a small,#portal .today small,#portal nav.choices i{display:block;color:inherit;font:500 clamp(12px,1.8vw,15px)/1.4 Montserrat,sans-serif;letter-spacing:-.02em;margin:8px 0 0;opacity:.85}
+#portal nav.choices a:nth-child(-n+2) small{font-size:clamp(13px,1.9vw,16px);margin-top:11px}
+#portal nav.choices i{width:100%;color:var(--ink);margin:0;opacity:1}
+#portal nav.choices i:after{content:'→';float:right}
+#portal .today{background:#eee7ff;color:#402069;border-radius:16px;margin:12px 0 32px}
+#portal .today summary{cursor:pointer;list-style:none;padding:14px 13px;display:flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,17px);font-weight:700}
+#portal .today summary::-webkit-details-marker{display:none}
+#portal .today summary:after{content:'';margin:0 6px 0 auto;width:7px;height:7px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#portal .today[open] summary:after{transform:rotate(135deg)}
+#portal .today .daily{margin:0;border-radius:16px}
+.dark #portal .choices a:nth-child(1){background:#433461}
+.dark #portal .choices a:nth-child(2){background:#19443b}
+.dark #portal .choices a:nth-child(3){background:#52401f}
+.dark #portal .choices a:nth-child(4){background:#203e5c}
+.dark #portal .today{background:#30234e;color:#faf8ff;--ink:#cbbaff}
+#portal .choices a:hover,#portal .today summary:hover{filter:brightness(1.07)}
+@media(max-width:420px){#portal nav.choices a{padding:12px 9px}#portal nav.choices i{font-size:11px}#portal nav.choices a:nth-child(-n+2){padding:16px 13px}}
+
+#portal nav.choices a svg:first-child{transform:none}
