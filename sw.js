@@ -1,4 +1,4 @@
-const version='matikarty-v50'
+const version='matikarty-v51'
 const fallback='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version)
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch(index,{cache:'reload'})
   const ids=await response.clone().json()
   await cache.put(index,response)
-  await cache.addAll(['./','karty/catalog.json?v=44','karty/solutions.json?v=44','index.html','hraci-deska.svg?v=10','app.js?v=50','study.js?v=33','play.js?v=35','engine.js?v=31','peerjs.min.js','style.css?v=48','math-pattern.svg','gold.svg','blue.svg','green.svg','montserrat-latin.woff2','montserrat-latin-ext.woff2','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
+  await cache.addAll(['./','karty/catalog.json?v=44','karty/solutions.json?v=44','index.html','hraci-deska.svg?v=10','app.js?v=51','study.js?v=33','play.js?v=35','engine.js?v=31','peerjs.min.js','style.css?v=51','math-pattern.svg','gold.svg','blue.svg','green.svg','montserrat-latin.woff2','montserrat-latin-ext.woff2','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
   await cache.add(new Request(fallback,{signal:AbortSignal.timeout?.(4000)})).catch(()=>{})
   await self.skipWaiting()
 })()))

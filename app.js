@@ -210,7 +210,6 @@ function teach(detail,card,add){
 }
 
 function render() {
-  detail.querySelector('video')?.pause()
   const id=location.hash.slice(1)
   const card=cards.get(id)
   if (!video.hidden) stop()
@@ -234,46 +233,6 @@ function render() {
   addLevel(row,card)
   add(row,'small','#'+id)
   add(detail,'h1',card.question)
-  if(card.steps && /^[PU]-\d{3}$/.test(id)){
-    const demo=id==='P-004'
-    const source=demo?id:'lekce/'+id
-    const caption='▶  Přehrát vysvětlení na tabuli'+(demo?' · 38 s':'')
-    const toggle=add(detail,'button',caption,'lessonToggle')
-    const film=add(detail,'video','','lessonFilm')
-    film.id='lessonFilm'
-    film.controls=true
-    film.playsInline=true
-    film.preload='none'
-    if(demo)film.poster='P-004-poster.jpg?v=49'
-
-    film.hidden=true
-    film.setAttribute('aria-label','Vysvětlení příkladu '+id)
-    const track=add(film,'track','')
-    track.kind='captions'
-    track.srclang='cs'
-    track.label='Čeština'
-    const warning=add(detail,'p','Video se nepodařilo načíst. Zkontroluj připojení nebo použij postup níže.')
-    warning.hidden=true
-    film.onerror=()=>{warning.hidden=film.hidden}
-    toggle.setAttribute('aria-controls',film.id)
-    toggle.setAttribute('aria-expanded','false')
-    toggle.onclick=()=>{
-      film.hidden=!film.hidden
-      toggle.setAttribute('aria-expanded',String(!film.hidden))
-      toggle.textContent=film.hidden?caption:'Skrýt video'
-      warning.hidden=true
-      if(film.hidden)film.pause()
-      else {
-        if(!film.hasAttribute('src') || film.error){
-          const version=demo?'?v=49':'?v=1'
-          track.src=source+'.vtt'+version
-          film.src=source+'.mp4'+version
-        }
-        film.play().catch(()=>{})
-        film.scrollIntoView({block:'nearest'})
-      }
-    }
-  }
   if(card.steps)teach(detail,card,add)
   const actions=add(detail,'div','','cardActions')
   add(actions,'a','Zpět na fyzickou hru').href='#fyzicka'
@@ -418,7 +377,6 @@ $('#cancelScan').onclick=stop
 $('#flip').onclick=()=>startCamera(facing==='user'?'environment':'user')
 $('#scan').onclick=openScanner
 function openScanner(){
-  detail.querySelector('video')?.pause()
   enableSound()
   message.textContent=''
   scanner.showModal()
