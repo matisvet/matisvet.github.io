@@ -15,7 +15,7 @@ try {
 <link rel="apple-touch-icon" href="192.png">
 <link rel="stylesheet" href="style.css?v=84">
 <link rel="stylesheet" href="teach.css?v=71">
-<link rel="stylesheet" href="night.css?v=88">
+<link rel="stylesheet" href="night.css?v=89">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -46,20 +46,13 @@ try {
 <span class="modeText">Fyzická verze<small>Máte desku a kartičky? Naskenujte QR kód nebo zadejte číslo kartičky.</small><span class="modeLink">Ke kartičkám <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
 <span class="modeArt art" aria-hidden="true"><img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt=""><span class="plus">+</span><span class="pi">π</span></span>
 </a>
-<a href="#digital">
-<span class="modeText">Online verze<small>Střídejte se na jednom zařízení nebo se připojte ke společné hře přes kód místnosti.</small><span class="modeLink">Vybrat způsob hry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
+<a href="#local">
+<span class="modeText">Online verze<small>Hrajte ve dvou až čtyřech na jednom telefonu, tabletu nebo počítači.</small><span class="modeLink">Vybrat hráče a kategorie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
 <span class="modeArt devices" aria-hidden="true">
 <span class="laptop"><img src="hraci-deska.svg?v=10" alt=""></span>
 <span class="phone"><img src="hraci-deska.svg?v=10" alt=""></span>
 <svg viewBox="0 0 42 42"><path d="M4 15Q21 0 38 15M10 22Q21 12 32 22M16 29Q21 25 26 29"/><circle cx="21" cy="36" r="1"/></svg>
 </span></a>
-</nav></section>
-<section id="digital" hidden>
-<div class="nightHero sectionHead"><div><span class="nightTag">DESKOVÁ HRA　·　2–4 HRÁČI</span><h1>Online verze</h1><p>Hoď kostkou, vyřeš příklad a předběhni soupeře.</p></div><img src="game-night.svg?v=87" alt=""><a class="back" href="#hra">← Zpět</a></div>
-<h2>Jak budete hrát?</h2>
-<nav aria-label="Způsob hry">
-<a href="#local"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="3"/><path d="M16 23v5m-6 0h12M11 14h10m-5-5v10"/></svg><span>Na jednom zařízení</span><small>Hrajte u jednoho stolu. Po každém tahu si předejte telefon nebo se vystřídejte u počítače.</small><strong>Vybrat hráče <b>→</b></strong></a>
-<a href="#online"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="10" height="17" rx="2"/><rect x="19" y="12" width="10" height="17" rx="2"/><path d="M9 6q7-6 14 0M13 9q3-3 6 0M7 25h2m14 0h2"/></svg><span>Každý na svém zařízení</span><small>Založ místnost a sdílej šestimístný kód s ostatními. Pokud už kód máš, připoj se k jejich hře.</small><strong>Otevřít místnosti <b>→</b></strong></a>
 </nav></section>
 <section id="play" hidden></section>
 <section id="home" hidden>
@@ -123,7 +116,7 @@ try {
   </div>
 </dialog>
 <div id="paper"></div>
-<script defer src="peerjs.min.js"></script>
+
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=88" type="module"></script>
+<script src="app.js?v=89" type="module"></script>
 </html>
