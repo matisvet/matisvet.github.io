@@ -245,6 +245,7 @@ function entranceGroups(ninth){
 }
 const admission='vypisky-zs-prijimacky'
 const pages=new Map()
+const redirects=new Map()
 const hues=[164,216,265,24,342,192,246,141,310]
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')
 for(const [code,groups] of [['zs',basic],['ss',secondary]]){
@@ -254,7 +255,7 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
  const grades=Array.from({length:4},(_,i)=>(code==='zs'?6:1)+i)
  const page=(id,title,back,extra={})=>pages.set(id,{root,school,groups,title,back,grades,gradeName,...extra})
  page(root,school,'vypisky')
- page(root+'-temata',school,'vypisky',{topics:true})
+ redirects.set(root+'-temata',root)
  for(const g of grades)page(root+'-'+g,gradeName(g),root,{grade:g})
  if(code==='ss')page(root+'-maturita','Příprava k maturitě',root,{review:true,groups:exam})
  if(code==='zs')for(const ninth of [true,false]){
@@ -268,10 +269,13 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
  for(const group of groups){
   const [key,title,,items]=group
   const topic=root+'-'+key
-  page(topic,title,root+'-temata',{group})
+  redirects.set(topic,root)
   for(const entry of items){
    const [g,name]=entry
-   const parents=[topic,root+'-'+g]
+   const parents=[root+'-'+g]
+   const old=topic+'-'+slug(name),target=parents[0]+'-'+slug(name)
+   redirects.set(old,target)
+   if(name==='Převody jednotek')for(const part of entry[2].split('|'))redirects.set(old+'-'+slug(part),target+'-'+slug(part))
    if(code==='ss'&&exam.some(section=>section[3].includes(entry)))parents.push(root+'-maturita')
    for(const parent of parents){
     const chapter=parent+'-'+slug(name)
@@ -289,7 +293,7 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
  }
 }
 const aliases={zlomky:'cisla-zlomky',procenta:'algebra-procenta',prevody:'mereni-prevody-jednotek',rovnice:'algebra-rovnice',funkce:'algebra-funkce'}
-for(const [key,path] of Object.entries(aliases))pages.set('vypisky-zs-'+key,pages.get('vypisky-zs-'+path))
+for(const [key,path] of Object.entries(aliases))redirects.set('vypisky-zs-'+key,redirects.get('vypisky-zs-'+path))
 function node(parent,tag,text='',cls=''){
  const e=document.createElement(tag)
  e.className=cls;e.textContent=text;parent.append(e)
@@ -312,14 +316,13 @@ const formerLessons={
  'vypisky-zs-mereni-rychlost-draha-a-cas':'vypisky-zs-mereni-prevody-jednotek-rychlost'
 }
 export function schoolRoute(id){
- if(Object.hasOwn(formerLessons,id)){
-  id=formerLessons[id]
-  history.replaceState(null,'','#'+id)
- }
- if(id==='vypisky-zs-prevody')id='vypisky-zs-mereni-prevody-jednotek'
+ const oldId=id
+ if(Object.hasOwn(formerLessons,id))id=formerLessons[id]
+ id=redirects.get(id)||id
+ if(id!==oldId)history.replaceState(null,'','#'+id)
  const data=pages.get(id)
  if(!data)return
- const {root,school,groups,title,back,grades,gradeName,grade,topics,group,entry,review,parents,admissions,ninth,examGrade}=data
+ const {root,school,groups,title,back,grades,gradeName,grade,group,entry,review,parents,admissions,ninth,examGrade}=data
  const box=document.getElementById(root)
  const main=box.querySelector('.schoolContent')
  main.replaceChildren()
@@ -332,24 +335,12 @@ export function schoolRoute(id){
   return root
  }
  if(back==='vypisky'){
-  const nav=node(main,'nav','','browseSwitch')
-  nav.setAttribute('aria-label','Řazení výpisků')
-  for(const [suffix,label] of [['','Podle ročníku'],['-temata','Podle tématu']]){
-   const link=node(nav,'a',label)
-   link.href='#'+root+suffix
-   if(root+suffix===id)link.setAttribute('aria-current','page')
-  }
-  const list=node(main,'div','','schoolList '+(topics?'topicList':'gradeList'))
-  if(topics)groups.forEach(([key,name,symbol,items],i)=>{
-   const preview=items.every(item=>item[3])?'Rozšiřující učivo':items.slice(0,3).map(item=>item[1]).join(', ')
-   tile(list,root+'-'+key,symbol,name,hues[i],preview+(items.length>3&&!items.every(item=>item[3])?'…':''))
-  })
-  else{
+  node(main,'p','V souladu s RVP','rvpLabel')
+  const list=node(main,'div','','schoolList gradeList')
    grades.forEach((g,i)=>tile(list,root+'-'+g,g+'.',root.endsWith('zs')?'třída':'ročník',hues[i]).setAttribute('aria-label',gradeName(g)))
    if(root.endsWith('ss'))tile(list,root+'-maturita','✓','Příprava k maturitě',hues[4]).className='reviewLink'
    else tile(list,admission,'✓','Příprava na přijímačky',hues[4]).className='reviewLink'
    node(main,'p','Rozdělení do ročníků je orientační. Každá škola může učivo probírat v jiném pořadí.','schoolNote')
-  }
  }else if(entry){
   if(entry[3])node(main,'p','Rozšiřující učivo','extensionLabel')
   const list=node(main,'ul','','chapterOutline')
@@ -365,8 +356,7 @@ export function schoolRoute(id){
    node(node(main,'div','','relatedChapters'),'a','← Všechny okruhy přijímaček').href='#'+back
    return root
   }
-  const links=node(main,'div','','relatedChapters')
-  for(const parent of parents.slice(0,2))if(parent!==back)node(links,'a',pages.get(parent).title+' →').href='#'+parent
+  if(parents[0]!==back)node(node(main,'div','','relatedChapters'),'a',pages.get(parents[0]).title+' →').href='#'+parents[0]
  }else{
   if(admissions){
    const nav=node(main,'nav','','browseSwitch')

@@ -719,3 +719,7 @@ body:has(#portal:not([hidden])) #searchBtn{display:none}
 .dark .schoolContent .extensionLabel{background:#403461;color:#ede2ff}
 .schoolNote a{text-decoration:underline;text-underline-offset:3px}
 .chapterGrid a,.chapterOutline li,.schoolList a{overflow-wrap:anywhere}
+
+.study .rvpLabel{width:fit-content;margin:0 auto 18px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:750;color:#095f50;background:#dcf6ec;padding:9px 18px;border-radius:30px}
+.dark .study .rvpLabel{color:#abf4dd;background:#163e38}
+.rvpLabel:before{content:'✓';font-size:19px}
