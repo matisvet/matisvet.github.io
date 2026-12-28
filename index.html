@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="style.css?v=56">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -29,6 +29,14 @@ try {
 <main>
 <section id="portal">
 <h1 class="menuHeading">Hlavní nabídka</h1>
+<div id="homeSearch" role="search">
+  <div class="searchBar">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" aria-label="Hledat na webu" aria-controls="homeHits" autocomplete="off" placeholder="Hledat téma, vzorec, kód…" enterkeyhint="search">
+    <button type="button" aria-label="Vyhledat" title="Vyhledat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div id="homeHits" hidden></div>
+</div>
 <nav class="choices" aria-label="Hlavní nabídka">
 <a href="#hra"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.6" d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01"/></svg><span>Desková hra<small>Procvičuj matematiku, sbírej body a hraj s ostatními.</small></span><i>Hra na jednom zařízení i online</i></a>
 <a href="#vypisky"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg><span>Výpisky<small>Pochop matematiku pomocí názorného vysvětlení, obrázků a řešených příkladů.</small></span><i>Učivo základních a středních škol</i></a>
@@ -165,5 +173,5 @@ try {
 <section id="boardView" hidden aria-label="Hrací deska"><img src="hraci-deska.svg?v=10" alt="Hrací deska Matematický svět"><button type="button" aria-label="Zavřít hrací desku" title="Zavřít (Esc)">×</button></section><div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=52" type="module"></script>
+<script src="app.js?v=56" type="module"></script>
 </html>

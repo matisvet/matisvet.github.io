@@ -570,9 +570,8 @@ themeButton.onclick=()=>{
 }
 const finder=$('#finder'), query=$('#finder input')
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-function showHits(){
+function showHits(query=$('#finder input'),hits=$('#hits')){
   const raw=query.value.trim(), term=fold(raw)
-  const hits=$('#hits')
   hits.replaceChildren()
   function hit(title,hash,category,extra='',action){
     if(!fold(title+' '+category+' '+extra).includes(term))return
@@ -580,7 +579,8 @@ function showHits(){
     a.href='#'+hash
     add(a,'small',category)
     a.onclick=()=>{
-      finder.close()
+      if(hits===homeHits)clearHomeSearch()
+      else finder.close()
       if(action)requestAnimationFrame(action)
     }
   }
@@ -615,8 +615,35 @@ $('#searchBtn').onclick=()=>{
   query.focus()
 }
 $('#finder button').onclick=()=>finder.close()
-query.oninput=showHits
+query.oninput=()=>showHits()
 query.onkeydown=e=>{if(e.key==='Enter')$('#hits a')?.click()}
+
+const homeQuery=$('#homeSearch input'),homeHits=$('#homeHits')
+function clearHomeSearch(){
+  homeQuery.value=''
+  homeHits.hidden=true
+  homeHits.replaceChildren()
+}
+function updateSearch(){
+  homeHits.hidden=!homeQuery.value.trim()
+  if(!homeHits.hidden)showHits(homeQuery,homeHits)
+  else homeHits.replaceChildren()
+}
+function submitSearch(){
+  if(!homeQuery.value.trim()){homeQuery.focus();return}
+  updateSearch()
+  homeHits.querySelector('a')?.click()
+}
+homeQuery.oninput=updateSearch
+homeQuery.onfocus=updateSearch
+homeQuery.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing)submitSearch()
+  if(e.key==='Escape')clearHomeSearch()
+  if(e.key==='ArrowDown'&&!homeHits.hidden){e.preventDefault();homeHits.querySelector('a')?.focus()}
+}
+$('#homeSearch button').onclick=submitSearch
+document.addEventListener('click',e=>{if(!e.target.closest('#homeSearch'))homeHits.hidden=true})
+window.addEventListener('hashchange',clearHomeSearch)
 
 function showRules(){
   const rules=$('#rules')
