@@ -2,7 +2,7 @@ import {colors,categories} from './engine.js?v=90'
 const prefix='matisvet-class91-'
 const random=()=>crypto.getRandomValues(new Uint32Array(1))[0]
 function qrLink(url){
-  const qr=new window.QRCode(5,0)
+  const qr=new window.QRCode(6,0)
   qr.addData(url)
   qr.make()
   const n=qr.modules.length+8
@@ -27,6 +27,7 @@ export function classroom({root,title,el,button,input,topics,start,answer,redraw
   const screen=text=>{title(text);return el(root,'div','','playBox gameSetup classBox')}
   function stop(){
     active=false
+    clearInterval(hello)
     clearTimeout(timer)
     peer?.destroy()
   }
@@ -36,44 +37,88 @@ export function classroom({root,title,el,button,input,topics,start,answer,redraw
     const box=screen('Třída')
     el(box,'p',reason)
     button(box,'Zkusit znovu',()=>location.reload(),'primary')
+    if(code)button(box,'Zadat jiný kód',()=>location.hash='trida')
   }
-  async function connect(teacher,nick){
+  let generation=0,hello,stage,confirmed=false
+  async function connect(teacher,nick,attempt=1){
+    const id=++generation
+    const current=()=>active&&id===generation
+    clearTimeout(timer)
+    clearInterval(hello)
+    peer?.destroy()
+    peer=null
     const box=screen(teacher?'Zakládám místnost…':'Připojuji se…')
-    el(box,'p','Nech tuto stránku otevřenou.')
-    timer=setTimeout(()=>failed('Spojení se nepodařilo. Ověř kód místnosti a připojení k internetu. Školní síť může blokovat přímé spojení.'),20000)
+    const status=el(box,'p','')
+    status.setAttribute('role','status')
+    function progress(step,text){
+      stage=step
+      status.textContent=(teacher?'':'Pokus '+attempt+' ze 2 · ')+text
+    }
+    function retry(){
+      if(!current())return
+      if(!teacher&&!confirmed&&attempt===1){
+        connect(false,nick,2)
+        return
+      }
+      if(confirmed)return failed('Přímé spojení s tabulí se přerušilo. Zkus se vrátit ze stejné karty prohlížeče.')
+      if(stage==='signal')return failed('Nepodařilo se kontaktovat službu PeerJS. Zkontroluj internet a otevři stránku v Safari, Chromu nebo Edge.')
+      if(stage==='confirm')return failed('Telefon se spojil s tabulí, ale nedostal potvrzení. Ověř, že tabule má stále otevřenou místnost a je na ní stejný kód.')
+      failed('Přímé spojení s tabulí se nepodařilo navázat. Nech místnost na tabuli otevřenou. Pokud jste na stejné Wi-Fi, může síť bránit spojení mezi zařízeními. Zkuste obě zařízení připojit k jiné společné síti.')
+    }
+    progress('signal','Připojuji se ke službě PeerJS…')
+    timer=setTimeout(retry,attempt===1?15000:22000)
     try{
       await loadPeer()
-      if(!active)return
-      peer=new window.Peer(teacher?prefix+room:undefined,{debug:0})
-      peer.on('error',e=>{
-        if(!active)return
-        if(teacher&&members.length&&['webrtc','peer-unavailable'].includes(e.type))return
-        failed(e.type==='unavailable-id'?'Tento kód se už používá. Založ novou místnost.':'Místnost není dostupná. Ověř připojení a kód od učitele.')
+      if(!current())return
+      if(!window.RTCPeerConnection)return failed('Tento prohlížeč nepodporuje přímé spojení. Otevři odkaz v Safari, Chromu nebo Edge.')
+      const client=peer=new window.Peer(teacher?prefix+room:undefined,{
+        debug:0,
+        config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}
       })
-      peer.on('connection',c=>{if(teacher&&active)accept(c);else c.close()})
-      peer.on('open',()=>{
-        if(!active)return
-        if(teacher){clearTimeout(timer);lobby()}
-        else join(nick)
+      let opened=false
+      client.on('error',e=>{
+        if(!current())return
+        if(teacher&&['webrtc','peer-unavailable','negotiation-failed'].includes(e.type))return
+        if(e.type==='unavailable-id')return failed('Tento kód se už používá. Založ novou místnost.')
+        if(e.type==='peer-unavailable'&&attempt===2)return failed('Místnost s kódem '+room+' není dostupná. Zkontroluj číslo na tabuli nebo naskenuj aktuální QR kód.')
+        if(opened&&e.type==='network')return
+        retry()
       })
-    }catch{failed('Nepodařilo se spustit spojení. Zkontroluj internet a obnov stránku.')}
-  }
-  function join(nick){
-    const key='class91-'+room
-    let token
-    try{token=sessionStorage.getItem(key)}catch{}
-    if(!token)token=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
-    const c=peer.connect(prefix+room,{reliable:true})
-    c.on('open',()=>c.send({nick,token}))
-    c.on('close',()=>failed('Učitel ukončil místnost nebo se přerušilo spojení. Pro návrat použij stejnou kartu prohlížeče.'))
-    c.on('error',()=>failed('Spojení s tabulí se přerušilo.'))
-    c.on('data',data=>{
-      if(!active)return
-      clearTimeout(timer)
-      if(data.reject){failed(data.reject);return}
-      try{sessionStorage.setItem(key,token);sessionStorage.setItem(key+'-nick',nick)}catch{}
-      phone(data,c)
-    })
+      client.on('disconnected',()=>{
+        if(!current()||client.destroyed||!opened)return
+        setTimeout(()=>{if(current()&&client.disconnected&&!client.destroyed)client.reconnect()},1500)
+      })
+      client.on('connection',c=>{if(teacher&&current())accept(c);else c.close()})
+      client.on('open',()=>{
+        if(!current()||opened)return
+        opened=true
+        if(teacher){clearTimeout(timer);lobby();return}
+        progress('direct','Navazuji přímé spojení s tabulí '+room+'…')
+        const key='class91-'+room
+        let token
+        try{token=sessionStorage.getItem(key)}catch{}
+        if(!token)token=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+        try{sessionStorage.setItem(key,token);sessionStorage.setItem(key+'-nick',nick)}catch{}
+        const c=client.connect(prefix+room,{reliable:true,serialization:'json'})
+        c.on('open',()=>{
+          if(!current())return
+          progress('confirm','Čekám na potvrzení přezdívky…')
+          const greet=()=>{if(current()&&c.open&&!confirmed)c.send({nick,token})}
+          greet()
+          hello=setInterval(greet,1900)
+        })
+        c.on('close',()=>{if(current()&&confirmed)failed('Učitel ukončil místnost nebo se přerušilo spojení. Pro návrat použij stejnou kartu prohlížeče.');else retry()})
+        c.on('error',retry)
+        c.on('data',data=>{
+          if(!current())return
+          clearInterval(hello)
+          clearTimeout(timer)
+          if(data.reject){failed(data.reject);return}
+          confirmed=true
+          phone(data,c)
+        })
+      })
+    }catch{retry()}
   }
   function phone(data,c){
     const {name,phase,text,unit,can,done,score,paused,round,topics,winner,solution,correct,turn}=data
@@ -183,7 +228,7 @@ export function classroom({root,title,el,button,input,topics,start,answer,redraw
     root.querySelector('.sectionHead button').textContent='Zavřít místnost'
     const grid=el(box,'div','','classLobby')
     const link=new URL(location.href)
-    link.search=''
+    link.search='?v=92'
     link.hash='trida-'+room
     const image=el(grid,'img')
     image.alt='QR kód pro připojení ke hře'

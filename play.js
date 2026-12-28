@@ -1,4 +1,4 @@
-import {classroom} from './classroom.js?v=91'
+import {classroom} from './classroom.js?v=92'
 let school
 ﻿import {game,questions,categories,colors} from './engine.js?v=90'
 const root=document.querySelector('#play')
