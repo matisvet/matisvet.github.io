@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=61">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden><a href="hraci-deska.svg?v=10" id="openBoard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Hrací deska</a>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -38,10 +38,35 @@ try {
   <div id="homeHits" hidden></div>
 </div>
 <nav class="choices" aria-label="Hlavní nabídka">
-<a href="#hra"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.6" d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01"/></svg><span>Desková hra<small>Procvičuj matematiku, sbírej body a hraj s ostatními.</small></span><i>Hra na jednom zařízení i online</i></a>
-<a href="#vypisky"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg><span>Výpisky<small>Pochop matematiku pomocí názorného vysvětlení, obrázků a řešených příkladů.</small></span><i>Učivo základních a středních škol</i></a>
-<a href="#listy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M8 11h.2M12 11h4M8 16h.2M12 16h4"/></svg><span>Pracovní listy<small>Procvičuj učivo.</small></span></a>
-<a href="#vzorce"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3Q4 3 4 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M17 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3M8 10h8m-6 7 3-10q.5-2 2-1"/></svg><span>Přehled vzorců<small>Najdi správný vzorec.</small></span></a>
+<a href="#hra"><span class="modeText">Desková hra<small>Hraj s kartičkami, na jednom zařízení nebo online.</small><span class="modeLink">Vybrat verzi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span><span class="modeArt art" aria-hidden="true"><img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt=""><span class="plus">+</span><span class="pi">π</span></span></a>
+<a href="#vypisky"><span class="modeText">Výpisky<small>Projdi si učivo krok za krokem a podívej se na řešené příklady.</small><span class="modeLink">Otevřít výpisky <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span><span class="modeArt subject" aria-hidden="true"><svg viewBox="0 0 300 220" style="stroke:none;fill:none"><ellipse cx="153" cy="196" rx="98" ry="10" fill="#16224d" opacity=".12"/><g transform="rotate(-7 150 110)">
+<rect x="34" y="58" width="232" height="122" rx="12" fill="#075a4b"/>
+<path fill="#48bf96" d="M44 45Q96 29 150 54Q204 29 256 45V169Q202 153 150 181Q98 153 44 169Z"/>
+<path fill="#fffdf3" d="M50 39Q105 28 150 52V172Q103 146 50 157Z"/>
+<path fill="#effff6" d="M250 39Q195 28 150 52V172Q197 146 250 157Z"/>
+<path stroke="#bce8d7" stroke-width="5" d="M150 52V171"/>
+<path stroke="#77bda6" stroke-width="6" stroke-linecap="round" d="M69 68q26-5 60 7M69 89q26-5 60 7M69 110q26-5 60 7M69 131q21-4 40 2M171 134q26-10 60-7"/>
+<path d="M175 110l21-45 32 37z" fill="#aaeaca" stroke="#078762" stroke-linejoin="round" stroke-width="4"/>
+<path fill="#ffad38" d="M214 36h18v50l-9-9-9 9Z"/></g><path fill="var(--accent)" d="M37 24q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15M270 132q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12"/><circle cx="251" cy="30" r="5" fill="#ffb632"/></svg></span></a>
+<a href="#listy"><span class="modeText">Pracovní listy<small>Procvič si učivo.</small><span class="modeLink">Vybrat list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span><span class="modeArt subject" aria-hidden="true"><svg viewBox="0 0 300 220" style="stroke:none;fill:none"><ellipse cx="153" cy="196" rx="98" ry="10" fill="#16224d" opacity=".12"/><g transform="rotate(-9 150 110)">
+<rect x="73" y="30" width="149" height="169" rx="13" fill="#aa5a1b"/><rect x="73" y="24" width="149" height="169" rx="13" fill="#f3a332"/>
+<rect x="84" y="35" width="127" height="146" rx="7" fill="#fffdf5"/>
+<rect x="113" y="17" width="70" height="27" rx="8" fill="#594273"/>
+<path d="M132 28h32" stroke="#dac6fa" stroke-width="6" stroke-linecap="round"/>
+<path d="M101 76l7 7 15-20M101 113l7 7 15-20" stroke="#159778" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M138 76h52m-52 37h52m-52 36h37" stroke="#b7a9cd" stroke-width="6" stroke-linecap="round"/>
+<rect x="101" y="140" width="17" height="17" rx="3" stroke="#b7a9cd" stroke-width="4"/></g>
+<g transform="rotate(32 225 117)"><rect x="212" y="49" width="25" height="121" rx="5" fill="#6242b7"/><path fill="#a389fe" d="M213 68h10v102h-10z"/><path fill="#ffd7a1" d="M212 167h25l-12 30z"/><path fill="#34254d" d="M220 185h10l-5 12z"/><rect x="212" y="45" width="25" height="18" rx="5" fill="#ff8093"/><path stroke="white" stroke-width="6" d="M212 65h25"/></g><path fill="var(--accent)" d="M37 24q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15M270 132q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12"/><circle cx="251" cy="30" r="5" fill="#ffb632"/></svg></span></a>
+<a href="#vzorce"><span class="modeText">Přehled vzorců<small>Najdi správný vzorec.</small><span class="modeLink">Najít vzorec <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span><span class="modeArt subject" aria-hidden="true"><svg viewBox="0 0 300 220" style="stroke:none;fill:none"><ellipse cx="153" cy="196" rx="98" ry="10" fill="#16224d" opacity=".12"/><g transform="rotate(7 150 110)">
+<rect x="45" y="39" width="211" height="142" rx="17" fill="#17427d"/>
+<rect x="45" y="32" width="211" height="142" rx="17" fill="#508fe0"/>
+<rect x="55" y="42" width="191" height="122" rx="10" fill="#153467"/>
+<path d="M78 60v85h73z" fill="#2a5590" stroke="#9cebd9" stroke-width="4" stroke-linejoin="round"/>
+<path d="M78 130h15v15" stroke="#9cebd9" stroke-width="3"/>
+<g fill="#fff" font-family="Georgia,serif" font-style="italic" font-size="21"><text x="64" y="109">a</text><text x="109" y="161">b</text><text x="121" y="100">c</text></g>
+<text x="129" y="82" textLength="104" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#ffdf8a">a² + b² = c²</text>
+<path stroke="#ffdf8a" stroke-width="3" d="M153 92h73"/></g>
+<circle cx="221" cy="162" r="33" fill="#69d8c6"/><text x="221" y="175" text-anchor="middle" fill="#143a6d" font-size="47" font-family="Georgia,serif">π</text><path fill="var(--accent)" d="M37 24q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15M270 132q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12"/><circle cx="251" cy="30" r="5" fill="#ffb632"/></svg></span></a>
 </nav>
 <details class="today"><summary><span class="modeText"><b id="dayName">Výzva dne</b><small>Každý den nová matematická úloha.</small><span class="modeLink"><span class="openDay">Vyřešit výzvu</span><span class="closeDay">Skrýt úlohu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span><span class="modeArt"><svg class="planet" aria-hidden="true" viewBox="0 0 310 210">
 <defs><linearGradient id="orb" x2=".8" y2="1"><stop stop-color="#eadbff"/><stop offset="1" stop-color="#9674ff"/></linearGradient><clipPath id="sphere"><circle cx="158" cy="106" r="73"/></clipPath></defs>
