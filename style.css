@@ -553,11 +553,11 @@ header #printBtn{font-size:12px;padding:8px}
 #portal nav.choices a:before,#portal nav.choices a:after{display:none}
 #portal nav.choices a svg:first-child,#portal .today summary svg{width:24px;height:24px;flex:none;color:var(--ink);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:none;padding:0}
 #portal nav.choices a:nth-child(-n+2) svg:first-child{width:30px;height:30px}
-#portal nav.choices a span{display:block;width:100%;min-width:0}
+#portal nav.choices a span{display:block;width:100%;min-width:0;text-align:center;text-wrap:balance}
 #portal nav.choices a small,#portal .today small,#portal nav.choices i{display:block;color:inherit;font:500 clamp(12px,1.8vw,15px)/1.4 Montserrat,sans-serif;letter-spacing:-.02em;margin:8px 0 0;opacity:.85}
 #portal nav.choices a:nth-child(-n+2) small{font-size:clamp(13px,1.9vw,16px);margin-top:11px}
-#portal nav.choices i{width:100%;color:var(--ink);margin:0;opacity:1}
-#portal nav.choices i:after{content:'→';float:right}
+#portal nav.choices i{position:relative;text-align:center;padding-inline:16px;width:100%;color:var(--ink);margin:0;opacity:1}
+#portal nav.choices i:after{content:'→';position:absolute;right:0;top:50%;transform:translateY(-50%)}
 #portal .today{background:#eee7ff;color:#402069;border-radius:16px;margin:12px 0 32px}
 #portal .today summary{cursor:pointer;list-style:none;padding:14px 13px;display:flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,17px);font-weight:700}
 #portal .today summary::-webkit-details-marker{display:none}
