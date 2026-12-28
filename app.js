@@ -54,15 +54,13 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
+// Tematické okruhy RVP ZV podle https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat/mat
 const schoolTopics=[
- ['cisla','Čísla a početní operace','±'],
- ['zlomky','Zlomky','½'],
- ['procenta','Procenta','%'],
- ['geometrie','Geometrie','△'],
- ['prevody','Převody jednotek','cm'],
- ['rovnice','Rovnice a nerovnice','≠'],
- ['funkce','Funkce a grafy','ƒ'],
- ['statistika','Pravděpodobnost a statistika','Σ']
+ ['cisla','Číslo a početní operace','±','Počítání, zlomky, desetinná čísla, mocniny a odmocniny'],
+ ['mereni','Měření a výpočty','cm','Převody jednotek, čas, délka, obsah a objem'],
+ ['geometrie','Geometrie v rovině a v prostoru','△','Úhly, rovinné útvary, konstrukce a tělesa'],
+ ['statistika','Statistika a pravděpodobnost','%','Tabulky, grafy, průměr a pravděpodobnost jevů'],
+ ['algebra','Algebra','x','Poměry, úměry, procenta, výrazy, rovnice, nerovnice a funkce']
 ]
 const schoolPages=new Map()
 const grades=$('#gradeList'),topics=$('#topicList')
@@ -77,7 +75,17 @@ function schoolLink(list,key,title,symbol,i){
  schoolPages.set(key,{title,list})
 }
 for(let i=1;i<=9;i++)schoolLink(grades,'vypisky-zs-'+i,i+'. třída',i+'.',i-1)
-schoolTopics.forEach(([key,title,symbol],i)=>schoolLink(topics,'vypisky-zs-'+key,title,symbol,i))
+schoolTopics.forEach(([key,title,symbol,examples],i)=>{
+ schoolLink(topics,'vypisky-zs-'+key,title,symbol,i)
+ const link=topics.lastElementChild
+ const copy=add(link,'div','')
+ copy.append(link.querySelector('b'))
+ add(copy,'small',examples)
+ link.removeAttribute('aria-label')
+})
+for(const [oldKey,key] of Object.entries({zlomky:'cisla',procenta:'algebra',prevody:'mereni',rovnice:'algebra',funkce:'algebra'})){
+ schoolPages.set('vypisky-zs-'+oldKey,schoolPages.get('vypisky-zs-'+key))
+}
 function showSchool(id){
  const selected=schoolPages.get(id)
  const byTopic=id==='vypisky-zs-temata'||selected?.list===topics
