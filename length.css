@@ -64,3 +64,12 @@ body:has(#vypisky-zs:not([hidden]) .lengthNotes) :is(#paper,.sectionHead,.screen
 .lenPage+.lenPage{break-before:page}
 .lenPage:before{content:'Matematický svět   /   6. třída   /   Převody jednotek   /   Délka';display:block;color:#12654f;font-weight:bold;border-bottom:2px solid #12654f;padding-bottom:8px}
 }
+.massNotes svg text{font:700 25px Arial;text-anchor:middle}
+.weights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto}
+.weights>div{background:var(--paper);padding:8px 4px;border-radius:12px}
+.weights>div>div{display:flex;align-items:center;justify-content:space-around;gap:3px;margin-top:5px}
+.weights button{padding:0;width:38px;height:40px;font-size:20px}
+#emptyPan{margin:12px auto 0}
+#weightSum{font-size:15px;font-weight:650}
+@media(max-width:620px){.weights{grid-template-columns:repeat(2,1fr)}}
+@media print{.massNotes .lenPage:before{content:'Matematický svět   /   6. třída   /   Převody jednotek   /   Hmotnost'}}

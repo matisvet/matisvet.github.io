@@ -1,4 +1,4 @@
-const version='matikarty-v79'
+const version='matikarty-v80'
 const fallback='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version)
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch(index,{cache:'reload'})
   const ids=await response.clone().json()
   await cache.put(index,response)
-  await cache.addAll(['./','karty/catalog.json?v=44','karty/guided.json?v=71','teach.css?v=71','teach.js?v=71','lessons.js','figures.js?v=71','index.html','hraci-deska.svg?v=10','app.js?v=79','school.js?v=79','length.js?v=79','length.css?v=79','delka.pdf?v=79','play.js?v=67','engine.js?v=31','peerjs.min.js','style.css?v=77','math-pattern.svg','gold.svg','blue.svg','green.svg','montserrat-latin.woff2','montserrat-latin-ext.woff2','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
+  await cache.addAll(['./','karty/catalog.json?v=44','karty/guided.json?v=71','teach.css?v=71','teach.js?v=71','lessons.js','figures.js?v=71','index.html','hraci-deska.svg?v=10','app.js?v=80','school.js?v=80','length.js?v=80','mass.js?v=80','hmotnost.pdf?v=80','length.css?v=80','delka.pdf?v=79','play.js?v=67','engine.js?v=31','peerjs.min.js','style.css?v=77','math-pattern.svg','gold.svg','blue.svg','green.svg','montserrat-latin.woff2','montserrat-latin-ext.woff2','qr.js?v=7','cards.mjs?v=18','manifest.webmanifest','logo.svg','192.png','512.png',...ids.map(id=>'karty/'+id+'.md')].map(path=>new Request(path,{cache:'reload'})))
   await cache.add(new Request(fallback,{signal:AbortSignal.timeout?.(4000)})).catch(()=>{})
   await self.skipWaiting()
 })()))

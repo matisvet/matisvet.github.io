@@ -1,4 +1,5 @@
-import {lengthLesson} from './length.js?v=79'
+import {massLesson} from './mass.js?v=80'
+import {lengthLesson} from './length.js?v=80'
 // Pořadí je orientační. ZŠ: https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat/mat
 // SŠ: https://edu.gov.cz/wp-content/uploads/2021/09/001_RVP_GYM_uplne_zneni.pdf
 // Každá položka je společná pro přehled podle ročníku i podle tématu.
@@ -276,7 +277,10 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
    for(const parent of parents){
     const chapter=parent+'-'+slug(name)
     page(chapter,name,parent,{entry,group,parents})
-    if(code==='zs'&&name==='Převody jednotek')page(chapter+'-delka','Délka',chapter,{lengthNote:true})
+    if(code==='zs'&&name==='Převody jednotek'){
+     page(chapter+'-delka','Délka',chapter,{lesson:lengthLesson})
+     page(chapter+'-hmotnost','Hmotnost',chapter,{lesson:massLesson})
+    }
    }
   }
  }
@@ -309,9 +313,9 @@ export function schoolRoute(id){
  box.querySelector('h1').textContent=title
  box.querySelector('.sectionPath').textContent=['Výpisky',back!=='vypisky'&&school,entry&&(examGrade?'Přijímačky po '+examGrade+'. třídě':pages.get(back).title)].filter(Boolean).join(' · ')
  box.querySelector('.back').href='#'+back
- if(data.lengthNote){
+ if(data.lesson){
   box.querySelector('.sectionPath').textContent='Výpisky · 6. třída · Převody jednotek'
-  lengthLesson(main)
+  data.lesson(main)
   return root
  }
  if(back==='vypisky'){
@@ -337,9 +341,9 @@ export function schoolRoute(id){
   if(entry[3])node(main,'p','Rozšiřující učivo','extensionLabel')
   const list=node(main,'ul','','chapterOutline')
   for(const part of entry[2].split('|')){
-   if(part==='Délka'&&pages.has(id+'-delka')){
+   if(pages.get(id+'-'+slug(part))?.lesson){
     const link=node(node(list,'li','','readyLength'),'a',part)
-    link.href='#'+id+'-delka'
+    link.href='#'+id+'-'+slug(part)
     node(link,'small','Otevřít →')
    }else node(list,'li',part)
   }

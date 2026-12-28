@@ -13,11 +13,11 @@ function shift(value,n=0){
  const clean=value.trim().replace(/(\d)[ \u00a0\u202f](?=\d{3}(?:[ \u00a0\u202f.,]|$))/g,'$1').replace(',','.')
  if(!/^(?:\d{1,12}(?:\.\d{1,9})?|\.\d{1,9})$/.test(clean))return null
  const [a,b='']=clean.split('.')
- const digits='0'.repeat(7)+a+b+'0'.repeat(6),i=7+a.length+n
+ const digits='0'.repeat(10)+a+b+'0'.repeat(9),i=10+a.length+n
  const decimals=digits.slice(i).replace(/0+$/,'')
  return digits.slice(0,i).replace(/^0+(?=\d)/,'')+(decimals?'.'+decimals:'')
 }
-const cz=s=>String(s).replace('.',',').replace(/^\d+/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,' '))
+export const cz=s=>String(s).replace('.',',').replace(/^\d+/,x=>x.replace(/\B(?=(\d{3})+(?!\d))/g,' '))
 const ticks=Array.from({length:101},(_,i)=>{
  const x=20+5*i
  return '<path d="M'+x+' 79v'+(i%10===0?32:i%5===0?23:14)+'"/>'+(i%10?'':'<text x="'+x+'" y="136">'+i/10+'</text>')
@@ -90,11 +90,14 @@ export function lengthLesson(main){
  range.oninput=measure
  buttons.forEach((b,i)=>b.onclick=()=>{range.value=+range.value+(i?1:-1);measure()})
  measure()
+ setupPractice(get,units,powers,questions)
+}
+export function setupPractice(get,units,powers,questions){
  const [value,from,swap,to]=get('.lenInputs').children
  function calc(){
   const a=+from.value,b=+to.value,res=get('#lenCalc'),v=shift(value.value)
   res.replaceChildren()
-  if(v===null){res.textContent='Zadej nezápornou délku, například 0,75.';return}
+  if(v===null){res.textContent='Zadej nezápornou hodnotu, například 0,75.';return}
   const out=shift(value.value,powers[a]-powers[b])
   const h=document.createElement('b')
   h.textContent=cz(v)+' '+units[a]+' = '+cz(out)+' '+units[b];res.append(h)
