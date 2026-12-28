@@ -197,6 +197,52 @@ const exam=[
  ['Analytická geometrie','Souřadnice bodů|Vektory|Přímka v rovině|Polohové a metrické úlohy'],
  ['Kombinatorika, pravděpodobnost a statistika','Kombinatorika|Pravděpodobnost|Statistika']
 ].map(([title,names])=>['',title,'',names.split('|').map(name=>secondary.flatMap(g=>g[3]).find(e=>e[1]===name))])
+// Výběr pro JPZ podle částí B1 a C1 specifikace pro školní rok 2026/2027.
+function entranceGroups(ninth){
+ const sections=[
+  ['Čísla a početní operace',[
+   ['Čísla a početní postupy','Celá a desetinná čísla|Porovnávání na číselné ose|Závorky a pořadí operací|Písemné výpočty a odhady'],
+   ['Dělitelnost','Dělitelé a násobky|Znaky dělitelnosti|Společný dělitel a násobek'],
+   ['Zlomky','Krácení a rozšiřování|Společný jmenovatel|Počítání se zlomky|Převod mezi zlomkem a desetinným číslem'],
+   ['Procenta','Vztah části a celku|Výpočet základu, části a počtu procent|Zdražení a slevy'],
+   ...(ninth?[
+    ['Mocniny a odmocniny','Druhé mocniny a odmocniny|Umocnění součinu a zlomku|Výrazy s mocninami a odmocninami'],
+    ['Finanční matematika','Úroková míra a jistina|Roční úrok a daň z úroku|Inflace a úvěry'],
+    ['Výrazy','Přepis slovního zadání|Dosazování|Úpravy mnohočlenů|Vytýkání a vzorce pro rozklad'],
+    ['Rovnice','Lineární rovnice|Úpravy obou stran|Počet řešení|Sestavení rovnice ze zadání|Zkouška výsledku'],
+    ['Soustavy rovnic','Dvě rovnice se dvěma neznámými|Dosazovací a sčítací metoda|Slovní úlohy|Zkouška v obou rovnicích']
+   ]:[])
+  ]],
+  ['Závislosti, vztahy a práce s daty',[
+   ['Poměry a měřítko','Krácení a rozšiřování poměru|Rozdělení celku|Postupný a převrácený poměr|Mapa a plán'],
+   ['Úměrnosti a trojčlenka','Přímá a nepřímá úměrnost|Výpočet neznámé hodnoty|Tabulka a graf|Trojčlenka'],
+   ['Tabulky a diagramy','Čtení a doplňování tabulek|Sloupcové a kruhové diagramy|Porovnání údajů'],
+   ['Práce s údaji','Aritmetický průměr|Dopočítání chybějící hodnoty'+(ninth?'|Četnost a statistický soubor':'')]
+  ]],
+  ['Geometrie v rovině a v prostoru',[
+   ['Převody jednotek','Délka a čas|Hmotnost|Obsah|Objem a litry'],
+   ['Úhly','Měření a rýsování|Stupně a minuty|Vedlejší a vrcholové úhly|Střídavé a souhlasné úhly|Úhly v trojúhelníku'],
+   ['Rovinné útvary','Trojúhelníky|Čtyřúhelníky|Obvody a obsahy|Rozdělení složených obrazců'],
+   ['Konstrukční úlohy','Náčrt a rozbor|Rovnoběžky a kolmice|Rýsování podle zadání|Kontrola všech podmínek'],
+   ['Shodnost a souměrnost','Věty o shodnosti trojúhelníků|Osová souměrnost|Středová souměrnost'],
+   ['Tělesa a jejich sítě','Krychle, kvádr a hranol|Povrch a objem|Sítě těles|Pohled shora, zepředu a z boku'],
+   ...(ninth?[
+    ['Pythagorova věta','Odvěsny a přepona|Dopočet strany trojúhelníku|Úhlopříčky v rovině a v tělesech'],
+    ['Kruh a kružnice','Poloměr a průměr|Délka kružnice a obsah kruhu|Tečny, sečny a průsečíky'],
+    ['Podobnost trojúhelníků','Podobné trojúhelníky|Poměr podobnosti|Dopočet délek'],
+    ['Válec a jehlan','Síť válce|Povrch a objem válce|Pohledy na jehlan']
+   ]:[])
+  ]],
+  ['Slovní a netradiční úlohy',[
+   ['Slovní úlohy','Výběr důležitých údajů|Schéma nebo tabulka|Postup po jednotlivých krocích|Kontrola odpovědi'],
+   ['Číselné a obrázkové řady','Hledání pravidla|Doplnění řady|Počet prvků v dalším obrazci'],
+   ['Logika a kombinatorika','Systematický výpis možností|Vylučování podle podmínek|Zdůvodnění řešení'],
+   ['Prostorová představivost','Stavby z kostek|Skryté části těles|Skládání a rozkládání obrazců']
+  ]]
+ ]
+ return sections.map(([title,items])=>['',title,'',items.map(([name,parts])=>[null,name,parts])])
+}
+const admission='vypisky-zs-prijimacky'
 const pages=new Map()
 const hues=[164,216,265,24,342,192,246,141,310]
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')
@@ -210,6 +256,14 @@ for(const [code,groups] of [['zs',basic],['ss',secondary]]){
  page(root+'-temata',school,'vypisky',{topics:true})
  for(const g of grades)page(root+'-'+g,gradeName(g),root,{grade:g})
  if(code==='ss')page(root+'-maturita','Příprava k maturitě',root,{review:true,groups:exam})
+ if(code==='zs')for(const ninth of [true,false]){
+  const key=ninth?admission:admission+'-7'
+  const groups=entranceGroups(ninth)
+  page(key,'Příprava na přijímačky',root,{groups,admissions:true,ninth})
+  for(const section of groups)for(const entry of section[3]){
+   page(key+'-'+slug(entry[1]),entry[1],key,{entry,parents:[],examGrade:ninth?9:7})
+  }
+ }
  for(const group of groups){
   const [key,title,,items]=group
   const topic=root+'-'+key
@@ -242,12 +296,12 @@ function tile(parent,target,symbol,name,hue,examples){
 export function schoolRoute(id){
  const data=pages.get(id)
  if(!data)return
- const {root,school,groups,title,back,grades,gradeName,grade,topics,group,entry,review,parents}=data
+ const {root,school,groups,title,back,grades,gradeName,grade,topics,group,entry,review,parents,admissions,ninth,examGrade}=data
  const box=document.getElementById(root)
  const main=box.querySelector('.schoolContent')
  main.replaceChildren()
  box.querySelector('h1').textContent=title
- box.querySelector('.sectionPath').textContent=['Výpisky',back!=='vypisky'&&school,entry&&pages.get(back).title].filter(Boolean).join(' · ')
+ box.querySelector('.sectionPath').textContent=['Výpisky',back!=='vypisky'&&school,entry&&(examGrade?'Přijímačky po '+examGrade+'. třídě':pages.get(back).title)].filter(Boolean).join(' · ')
  box.querySelector('.back').href='#'+back
  if(back==='vypisky'){
   const nav=node(main,'nav','','browseSwitch')
@@ -265,6 +319,7 @@ export function schoolRoute(id){
   else{
    grades.forEach((g,i)=>tile(list,root+'-'+g,g+'.',root.endsWith('zs')?'třída':'ročník',hues[i]).setAttribute('aria-label',gradeName(g)))
    if(root.endsWith('ss'))tile(list,root+'-maturita','✓','Příprava k maturitě',hues[4]).className='reviewLink'
+   else tile(list,admission,'✓','Příprava na přijímačky',hues[4]).className='reviewLink'
    node(main,'p','Rozdělení do ročníků je orientační. Každá škola může učivo probírat v jiném pořadí.','schoolNote')
   }
  }else if(entry){
@@ -272,9 +327,27 @@ export function schoolRoute(id){
   const list=node(main,'ul','','chapterOutline')
   for(const part of entry[2].split('|'))node(list,'li',part)
   node(main,'p','Podrobné výpisky k těmto částem připravujeme.','schoolNote')
+  if(examGrade){
+   node(node(main,'div','','relatedChapters'),'a','← Všechny okruhy přijímaček').href='#'+back
+   return root
+  }
   const links=node(main,'div','','relatedChapters')
   for(const parent of parents.slice(0,2))if(parent!==back)node(links,'a',pages.get(parent).title+' →').href='#'+parent
  }else{
+  if(admissions){
+   const nav=node(main,'nav','','browseSwitch')
+   nav.setAttribute('aria-label','Typ přijímací zkoušky')
+   for(const [suffix,label] of [['','Po 9. třídě'],['-7','Po 7. třídě']]){
+    const link=node(nav,'a',label)
+    link.href='#'+admission+suffix
+    if(admission+suffix===id)link.setAttribute('aria-current','page')
+   }
+   const note=node(main,'p','','schoolNote')
+   node(note,'b',ninth?'Čtyřleté maturitní obory':'Šestiletá gymnázia').style.color='inherit'
+   note.append(document.createElement('br'),'Přehled učiva podle ')
+   node(note,'a','specifikace CERMATu pro rok 2026/2027').href='https://prijimacky.cermat.gov.cz/menu/specifikace-pozadavku-k-jpz.html'
+   note.append('.')
+  }
   if(review){
    const note=node(main,'p','Devět okruhů pro didaktický test z matematiky. Některé kapitoly probírají látku i více do hloubky. Přesný rozsah uvádí ','schoolNote')
    node(note,'a','katalog CERMATu').href='https://maturita.cermat.gov.cz/menu/katalogy-pozadavku.html'
@@ -293,7 +366,7 @@ export function schoolRoute(id){
     link.href='#'+id+'-'+slug(name)
     const copy=node(link,'div')
     node(copy,'b',name)
-    if(!grade&&!review)node(copy,'small',gradeName(g))
+    if(!grade&&!review&&!admissions)node(copy,'small',gradeName(g))
     if(extra)node(copy,'small','Rozšiřující učivo','extensionLabel')
     node(link,'span','→').setAttribute('aria-hidden','true')
    }
