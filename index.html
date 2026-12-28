@@ -13,7 +13,7 @@ try {
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=72">
+<link rel="stylesheet" href="style.css?v=73">
 <link rel="stylesheet" href="teach.css?v=71">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden>
@@ -139,7 +139,14 @@ try {
 <circle cx="185" cy="23" r="5" fill="#ffb132"/></svg>
 <span>Střední škola</span><i aria-hidden="true">→</i></a>
 </nav></section>
-<section class="study" id="vypisky-zs" hidden><div class="row sectionHead mint"><div><span class="sectionPath">Výpisky</span><h1>Základní škola</h1></div><a class="back" href="#vypisky">Zpět</a></div></section>
+<section class="study" id="vypisky-zs" hidden><div class="row sectionHead mint"><div><span class="sectionPath">Výpisky</span><h1>Základní škola</h1></div><a class="back" href="#vypisky">Zpět</a></div>
+<div id="schoolBrowse">
+<nav class="browseSwitch" aria-label="Řazení výpisků"><a href="#vypisky-zs">Podle ročníku</a><a href="#vypisky-zs-temata">Podle tématu</a></nav>
+<div class="schoolList" id="gradeList"></div>
+<div class="schoolList" id="topicList" hidden></div>
+</div>
+<p id="schoolEmpty" hidden>Výpisky pro tuto část zatím připravujeme.</p>
+</section>
 <section class="study" id="vypisky-ss" hidden><div class="row sectionHead blue"><div><span class="sectionPath">Výpisky</span><h1>Střední škola</h1></div><a class="back" href="#vypisky">Zpět</a></div></section>
 <section class="study" id="listy" hidden><div class="row sectionHead gold"><div><h1>Pracovní listy</h1></div><a class="back" href="#">Domů</a></div></section>
 <section id="modes" hidden>
@@ -227,5 +234,5 @@ try {
 <div id="paper"></div>
 <script defer src="peerjs.min.js"></script>
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=72" type="module"></script>
+<script src="app.js?v=73" type="module"></script>
 </html>

@@ -54,12 +54,52 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
+const schoolTopics=[
+ ['cisla','Čísla a početní operace','±'],
+ ['zlomky','Zlomky','½'],
+ ['procenta','Procenta','%'],
+ ['geometrie','Geometrie','△'],
+ ['prevody','Převody jednotek','cm'],
+ ['rovnice','Rovnice a nerovnice','≠'],
+ ['funkce','Funkce a grafy','ƒ'],
+ ['statistika','Pravděpodobnost a statistika','Σ']
+]
+const schoolPages=new Map()
+const grades=$('#gradeList'),topics=$('#topicList')
+function schoolLink(list,key,title,symbol,i){
+ const link=add(list,'a','')
+ link.href='#'+key
+ link.style.setProperty('--h',[164,216,265,24,342,192,246,141,310][i])
+ const mark=add(link,'span',symbol)
+ if(list===topics)mark.setAttribute('aria-hidden','true')
+ add(link,'b',list===grades?'třída':title)
+ link.setAttribute('aria-label',title)
+ schoolPages.set(key,{title,list})
+}
+for(let i=1;i<=9;i++)schoolLink(grades,'vypisky-zs-'+i,i+'. třída',i+'.',i-1)
+schoolTopics.forEach(([key,title,symbol],i)=>schoolLink(topics,'vypisky-zs-'+key,title,symbol,i))
+function showSchool(id){
+ const selected=schoolPages.get(id)
+ const byTopic=id==='vypisky-zs-temata'||selected?.list===topics
+ const box=$('#vypisky-zs')
+ box.querySelector('h1').textContent=selected?.title||'Základní škola'
+ box.querySelector('.sectionPath').textContent=selected?'Výpisky · Základní škola':'Výpisky'
+ box.querySelector('.back').href=selected?(byTopic?'#vypisky-zs-temata':'#vypisky-zs'):'#vypisky'
+ $('#schoolBrowse').hidden=!!selected
+ $('#schoolEmpty').hidden=!selected
+ grades.hidden=byTopic
+ topics.hidden=!byTopic
+ for(const a of box.querySelectorAll('.browseSwitch a'))a.setAttribute('aria-current',a.hash==='#'+id?'page':'false')
+}
+
 function render() {
   const id=location.hash.slice(1)
   const card=cards.get(id)
   if (!video.hidden) stop()
   const sheet=id==='listy'||id==='listy-uhly'
   const routes=new Map([['vzorce','vzorce'],['hra','modes'],['digital','digital'],['fyzicka','home'],['local','play'],['online','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa'],['vypisky','vypisky'],['vypisky-zs','vypisky-zs'],['vypisky-ss','vypisky-ss']])
+  if(schoolPages.has(id)||id==='vypisky-zs-temata')routes.set(id,'vypisky-zs')
+  if(routes.get(id)==='vypisky-zs')showSchool(id)
   const page=card?'detail':sheet?'listy':routes.get(id)||'portal'
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
@@ -322,7 +362,8 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(location.hash==='#digital')location.hash='hra'
-  else if (['#vypisky-zs','#vypisky-ss'].includes(location.hash)) location.hash='vypisky'
+  else if (schoolPages.has(location.hash.slice(1))) location.hash=$('#vypisky-zs .back').hash
+  else if (['#vypisky-zs-temata','#vypisky-zs','#vypisky-ss'].includes(location.hash)) location.hash='vypisky'
   else if (['#hra','#vypisky','#listy','#listy-uhly'].includes(location.hash)) location.hash=''
 })
 
