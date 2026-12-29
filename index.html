@@ -15,7 +15,7 @@ try {
 <link rel="apple-touch-icon" href="192.png">
 <link rel="stylesheet" href="style.css?v=84">
 <link rel="stylesheet" href="teach.css?v=71">
-<link rel="stylesheet" href="night.css?v=91">
+<link rel="stylesheet" href="night.css?v=92">
 <header><a href="./"><img src="logo.svg" width="38" alt="">Matematický svět</a>
 <nav hidden>
 <button id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Tisk kartiček</button></nav>
@@ -47,13 +47,23 @@ try {
 <span class="modeArt art" aria-hidden="true"><img src="gold.svg" class="gold" alt=""><img src="blue.svg" class="blue" alt=""><img src="green.svg" class="green" alt=""><span class="plus">+</span><span class="pi">π</span></span>
 </a>
 <a href="#digital">
-<span class="modeText">Online verze<small>Hraj proti počítači, s kamarády na jednom zařízení nebo ve třídě.</small><span class="modeLink">Vybrat způsob hry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
+<span class="modeText">Online verze<small>Zatím připravujeme</small><span class="modeLink">Zadat přístupový kód <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
 <span class="modeArt devices" aria-hidden="true">
 <span class="laptop"><img src="hraci-deska.svg?v=10" alt=""></span>
 <span class="phone"><img src="hraci-deska.svg?v=10" alt=""></span>
 <svg viewBox="0 0 42 42"><path d="M4 15Q21 0 38 15M10 22Q21 12 32 22M16 29Q21 25 26 29"/><circle cx="21" cy="36" r="1"/></svg>
 </span></a>
 </nav></section>
+<section id="onlineGate" hidden>
+<a class="back" href="#hra">← Zpět</a>
+<div class="sectionHead"><div><span>Online verze</span><h1>Zatím připravujeme</h1></div></div>
+<label for="onlinePin">Zadej čtyřmístný přístupový kód</label>
+<form id="onlineEntry" autocomplete="off">
+<input id="onlinePin" type="password" inputmode="numeric" pattern="[0-9]{4}" required maxlength="4" placeholder="••••" aria-describedby="pinMessage">
+<button type="submit">Otevřít</button>
+</form>
+<p id="pinMessage" aria-live="polite"></p>
+</section>
 <section id="digital" hidden>
 <div class="nightHero sectionHead"><div><span class="nightTag">DESKOVÁ HRA　·　1–4 HRÁČI</span><h1>Online verze</h1><p>Hoď kostkou, vyřeš příklad a předběhni soupeře.</p></div><img src="game-night.svg?v=87" alt=""><a class="back" href="#hra">← Zpět</a></div>
 <h2>Jak budete hrát?</h2>
@@ -117,5 +127,5 @@ try {
 <div id="paper"></div>
 
 <script src="qr.js?v=7"></script>
-<script src="app.js?v=97" type="module"></script>
+<script src="app.js?v=98" type="module"></script>
 </html>

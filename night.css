@@ -66,3 +66,14 @@ main #digital nav .classTile{grid-column:1/-1;--btn:#97511a;--tone:#643512;backg
 #play.classMode .arena p{font-size:18px}
 #play.classMode .classBox output{font-size:26px;font-weight:800}
 @media(max-width:650px){.classLobby,.classSeats{grid-template-columns:1fr}.classLobby{text-align:center}.classLobby img{max-width:220px}}
+#onlineGate{max-width:520px;margin:32px auto;padding:clamp(20px,5vw,44px);border-radius:28px;background:linear-gradient(125deg,#201846,#5034a0);color:white}
+#onlineGate .back{color:white;display:inline-block;margin-bottom:32px}
+#onlineGate .sectionHead{background:none;color:white;padding:0;margin:0 0 24px}
+#onlineGate .sectionHead span{color:#ded3ff;font-weight:700}
+#onlineGate h1{font-size:clamp(26px,5vw,36px);color:white;margin:6px 0}
+#onlineGate label{color:white;font-size:16px}
+#onlineEntry{gap:8px;background:white;border:0}
+#onlineEntry:focus-within{outline:3px solid #c6b5ff}
+#onlinePin{background:white;color:#211742;letter-spacing:.35em;min-width:0;width:100%;font-size:21px;border:0}
+#onlineEntry button{width:auto;padding:0 18px;font:700 15px Montserrat,sans-serif;background:#633bb9;color:white}
+#pinMessage{color:#ffdfde;min-height:1.5em;margin:10px 0 0}

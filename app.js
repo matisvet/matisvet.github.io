@@ -54,6 +54,32 @@ async function read(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
+let onlineOpen=false
+const entry=$('#onlineEntry')
+const pin=$('#onlinePin')
+const pinMessage=$('#pinMessage')
+pin.oninput=()=>{pinMessage.textContent=''}
+entry.onsubmit=async event=>{
+  event.preventDefault()
+  const route=location.hash
+  const value=pin.value
+  const encode=s=>new TextEncoder().encode(s)
+  try {
+    const key=await crypto.subtle.importKey('raw',encode(value),'PBKDF2',false,['deriveBits'])
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode('6c7566167450b6bc439ccc96b73d44b3'),iterations:120000},key,256)
+    if(route!==location.hash||pin.value!==value||$('#onlineGate').hidden)return
+    const check=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')
+    if(check!=='ae9beaf786ece2610d3cb7d32c66271778c78740a71fbebb0093706dac1e6ff8'){
+      pinMessage.textContent='Kód není správný. Zkus to znovu.'
+      pin.select()
+      return
+    }
+    onlineOpen=true
+    render()
+  }catch{
+    pinMessage.textContent='Ověření se nezdařilo. Otevři web přes HTTPS a zkus to znovu.'
+  }
+}
 function render() {
   if(location.hash==='#online')history.replaceState(null,'','#digital')
   if(/^#(?:vypisky|listy|vzorce)(?:-|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
@@ -62,7 +88,12 @@ function render() {
   if (!video.hidden) stop()
   const routes=new Map([['hra','modes'],['fyzicka','home'],['digital','digital'],['solo','play'],['local','play'],['prevody','units'],['uhly','uhly'],['telesa','telesa']])
   if(/^trida(-[0-9]{6})?$/.test(id))routes.set(id,'play')
-  const page=card?'detail':routes.get(id)||'modes'
+  const destination=card?'detail':routes.get(id)||'modes'
+  const online=destination==='digital'||destination==='play'
+  if(!online)onlineOpen=false
+  const page=online&&!onlineOpen?'onlineGate':destination
+  entry.reset()
+  pinMessage.textContent=''
   for(const section of document.querySelectorAll('main>section')){
     section.hidden=section.id!==page && !(page==='home' && section.id==='game')
   }
@@ -72,8 +103,9 @@ function render() {
   $('header nav').hidden=!card && !['units','uhly','telesa'].includes(page)
   $('#printBtn').lastChild.textContent=card?'Tisk kartičky':'Tisk balíčku'
   message.textContent=''
-  enter(id,cards)
+  enter(page==='onlineGate'?'':id,cards)
   window.scrollTo(0,0)
+  if(page==='onlineGate')pin.focus({preventScroll:true})
   if(galleries[page])galleries[page].show()
   if (!card) { detail.replaceChildren();return }
   detail.replaceChildren()
@@ -164,7 +196,7 @@ async function playChime() {
   }
 }
 
-const codeInput = document.querySelector('form input')
+const codeInput = $('#number')
 codeInput.oninvalid = () => {
   message.textContent='Zadej celé číslo kartičky včetně velkého písmene, pomlčky a tří číslic, například U-001 nebo P-001.'
 }
@@ -185,9 +217,9 @@ function openCard(value, scanned=false) {
   if (scanned && location.hash==='#'+id) window.scrollTo(0,0)
   else if (scanned && !detail.hidden) location.replace('#'+id)
   else location.hash=id
-  $('form').reset()
+  codeInput.form.reset()
 }
-$('form').onsubmit=e=>{
+codeInput.form.onsubmit=e=>{
   e.preventDefault()
   openCard($('#number').value)
 }
@@ -330,7 +362,8 @@ try {
 
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
-  if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
+  if (!$('#onlineGate').hidden) location.hash='hra'
+  else if (['#prevody','#uhly','#telesa'].includes(location.hash)) location.hash='fyzicka'
   else if(['#digital','#fyzicka'].includes(location.hash))location.hash='hra'
 })
 
